@@ -110,12 +110,12 @@ A decision that lives only in chat is lost. Write a brief file before the final 
 
 - Location: `docs/` inside the repo the idea would change; `docs/` at the workspace root (the folder the session was started in) when there is no such repo yet or more than one. Create `docs/` if missing.
 - Name: `YYYY-MM-DD-HHMM_<short-topic-slug>_brief.md`.
-- Clock: read the date and time from the system clock (`date`, local time); never estimate it. The Date line (`YYYY-MM-DD HH:MM`) and every `[decided: ...]` tag (`YYYY-MM-DD`) use the same clock.
+- Clock: read the date and time from the system clock (`date`, local time); never estimate it. The Date line (`YYYY-MM-DD HH:MM`) uses it.
 
 The brief has an H1 title, a Date line, and these H2 sections:
 
 - **The idea:** what was proposed, who it is for, and what they are trying to do.
-- **Decisions and reasoning:** one decision per bullet, with the reason that survived challenge and who made it: `[decided: M, chat YYYY-MM-DD]` or `[proposed: agent]`.
+- **Decisions and reasoning:** one decision per bullet, with the reason that survived challenge, tagged `[decided]` or `[proposed]`. Never name who made it or when (core rule 17).
 - **Success:** the success metric and the guardrail metric, or `not set` with the reason.
 - **Cost:** effort, risk, blast radius, and whether it can be undone.
 - **Accepted risks:** one risk and its consequence per bullet; `None` when there are none.
