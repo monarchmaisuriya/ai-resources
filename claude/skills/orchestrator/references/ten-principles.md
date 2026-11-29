@@ -7,7 +7,7 @@ Every piece of work, whatever its type, is written and reviewed against these te
 | 1 | Start from the need | Does it say who this is for, what they are trying to do, and how we will know it worked? |
 | 2 | Stands on its own | Could someone who never saw the conversation understand it and act on it? |
 | 3 | Evidence over confidence | Is every important claim checked, and labelled verified, disproved, inferred, or unverified? |
-| 4 | Name the tradeoff | Does each choice show the options considered, what was given up, and who decided? |
+| 4 | Name the tradeoff | Does each choice show the options considered, what was given up, and whether it is settled or still open? |
 | 5 | Count the cost | Does it state the effort, the risk, and the blast radius, and is the process sized to them? |
 | 6 | One home for everything | Does each fact have one owner, each part one job, and each edge a clear contract, with fixes made where the fact lives? |
 | 7 | Simplest thing that works | Is this the fewest moving parts that meet a confirmed need? |
