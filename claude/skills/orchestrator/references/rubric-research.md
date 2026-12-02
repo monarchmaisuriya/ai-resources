@@ -71,6 +71,7 @@ The overall confidence cannot exceed the weakest evidence supporting a necessary
 
 - A recommendation depends on an unsupported, contradicted, or fabricated claim.
 - Citations do not support the claims attached to them.
+- A named reference (endpoint, table, column, field, key, model id, function, package, path, flag, or the like) is stated as fact but is missing, misspelled, or shaped differently at its source. Look each one up; one with no evidence and no `unverified` tag fails (core section 2.2).
 - Options were evaluated under materially different criteria.
 - A benchmark cannot be interpreted because the workload, baseline, units, or environment is missing.
 - A causal conclusion has no discriminating evidence against plausible alternatives.

@@ -51,6 +51,7 @@ For a plan, inspect happy path, sad path, concurrent use, deployment, rollback, 
 
 - The plan solves a different problem from the goal it states.
 - It depends on a current-system claim contradicted by source evidence.
+- A named reference (endpoint, table, column, field, key, model id, function, package, path, flag, or the like) is stated as fact but is missing, misspelled, or shaped differently at its source. Look each one up; one with no evidence and no `unverified` tag fails (core section 2.2).
 - A destructive or irreversible step lacks explicit approval and recovery handling.
 - A public contract or data migration can break mixed-version operation without a compatibility strategy.
 - A critical task has no observable done condition.
