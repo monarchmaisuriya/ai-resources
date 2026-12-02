@@ -42,6 +42,7 @@ Reject an ADR that merely documents a preference. A valid ADR makes the decision
 - A viable alternative was omitted or rejected using different criteria.
 - Material consequences, migration risk, or lock-in are hidden.
 - The decision relies on unverified evidence presented as fact.
+- A named reference (endpoint, table, column, field, key, model id, function, package, path, flag, or the like) is stated as fact but is missing, misspelled, or shaped differently at its source. Look each one up; one with no evidence and no `unverified` tag fails (core section 2.2).
 - Status or approval claims do not match reality.
 - The ADR contradicts an active ADR without explicitly superseding it.
 

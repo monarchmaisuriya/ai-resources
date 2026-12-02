@@ -95,6 +95,7 @@ Do not claim a test, build, linter, security scan, or runtime behavior passed un
 - A migration cannot preserve or recover data under a credible failure.
 - Failure handling can silently corrupt state or report success incorrectly.
 - Required compatibility is broken.
+- The change, its comments, docs, config, or pull request text names something (endpoint, column, field, key, model id, function, package, path, flag, environment variable, or the like) that is missing, misspelled, or shaped differently at its source. Look each one up, including names the compiler or tests would not catch (core section 2.2).
 - The change has no credible verification for its highest-risk behavior.
 - A local fix leaves the systemic cause intact and recurrence remains likely.
 
