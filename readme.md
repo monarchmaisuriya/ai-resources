@@ -9,6 +9,7 @@ A collection of reusable instructions, skills, and working playbooks for AI-assi
 - **[Reference library](claude/skills/orchestrator/references/)** — principles, design checklists, review rubrics, testing guidance, and a decision-record template.
 - **[Security audit resources](claude/skills/orchestrator/references/security-audit/README.md)** — audit workflows, domain-specific references, report schemas, and validation scripts.
 - **[Design playbook](claude/skills/orchestrator/references/design.md)**: interface design references copied unmodified from three open-source projects ([Hallmark](https://github.com/Nutlope/hallmark), MIT; [Impeccable](https://github.com/pbakaus/impeccable), Apache-2.0; [Design with Intent](https://github.com/ghaida/intent), CC0-1.0), with an [adaptations file](claude/skills/orchestrator/references/design/ADAPTATIONS.md) that says where the protocol's rules win. Each source folder carries its own licence file.
+- **[Simulate skill](claude/skills/simulate/SKILL.md)**: builds interactive, step-by-step simulations of how code behaves, or of what a PR, commit, or branch changes at runtime, rendered in the chat with an evidence tag on every step. Read-only.
 - **[Session modes](claude/skills/orchestrator/references/modes.md)**: a once-per-session choice between `minimal` (the default) and `maximal` that sets how much detail and how many check rounds the playbooks spend.
 
 ## Working playbooks
