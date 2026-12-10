@@ -21,16 +21,16 @@ Core rules, loaded every session. Step-by-step playbooks live in one skill, `orc
 | **Test** | "Write tests", "cover this", "is this tested", "audit the tests", "run the tests", a flaky test | Cover (test list, red before green), audit (what the suite would miss), or verify (run and print evidence lines) | `test` |
 | **Design** | "Design this page", "landing page", "redesign", "critique or audit the UI", "polish", an accessibility audit, a user flow, interface copy | Findings or a design direction from the copied design sources, under the adaptations file; anything that changes code then goes to Plan | `design` |
 | **Review** | "Review this", a plan, ADR (architecture decision record), research brief, diff or PR (pull request), a security audit, or M asks for a full review after a code ship | Review of that artifact against the rubric for its type and the ten principles; structural, factual, and decision-quality findings, no style nits; work an agent wrote is reviewed by a fresh reader that sees only the files, never this conversation | `review` |
-| **Simulate** | "Simulate", "step through", "what happens when ...", "show how X behaves at runtime", "what does this PR change at runtime"; run or compare the behaviour of code, a PR, a commit, or a branch | An interactive model of the behaviour in chat, every step tagged with its evidence; read-only | `simulate` skill |
+| **Visualise** | "Visualise", "Simulate", "step through", "what happens when ...", "show how X behaves at runtime", "what does this PR change at runtime"; run or compare the behaviour of code, a PR, a commit, or a branch; "map", "how is X built", "what depends on", "what does this PR touch" | An interactive picture in chat: a walk through the behaviour or a map of the structure, every step, box, and arrow tagged with its evidence; read-only | `visualise` skill |
 
-Before the first action in any lane except Answer, load the `orchestrator` skill and read that lane's file, `references/<lane>.md`, in full. The table's summary is not enough to act on. The skill's rule 5 also settles the session mode, `minimal` (the default) or `maximal`, once per session; `references/modes.md` in the skill says what each changes. The Simulate lane loads the separate `simulate` skill in place of a playbook; that skill sends the agent to `references/modes.md` for the session mode.
+Before the first action in any lane except Answer, load the `orchestrator` skill and read that lane's file, `references/<lane>.md`, in full. The table's summary is not enough to act on. The skill's rule 5 also settles the session mode, `minimal` (the default) or `maximal`, once per session; `references/modes.md` in the skill says what each changes. The Visualise lane loads the separate `visualise` skill in place of a playbook; that skill sends the agent to `references/modes.md` for the session mode.
 
 Lanes chain:
 
 - Research or Interrogate -> Plan -> Build (tests are written inside each part) -> fresh-reader check (offered) or Review (when M asks).
 - Build and Diagnose write their own tests (Build by its short form of cover mode, Diagnose by its Verify phase), and open the `test` playbook for the full rules; use the `test` playbook directly when M asks for tests, an audit, or a run.
 - Diagnose -> Plan when the fix is big.
-- Simulate -> Diagnose when the simulation shows a bug; Simulate -> Plan when it leads to a change.
+- Visualise -> Diagnose when the picture shows a bug; Visualise -> Plan when it leads to a change.
 - Design -> Plan -> Build when the design work changes code. Plan, Build, and Review read the `design` playbook themselves when their work touches a user interface.
 - When unsure, pick the heavier lane.
 - Never skip a lane to save time.
@@ -350,7 +350,7 @@ The objective is not to appear right, produce more activity, or defend the first
 
 ## 7. Playbooks
 
-All eight playbooks live in one skill, `orchestrator`. Its `SKILL.md` is an index only: it maps each lane to one file, `references/<lane>.md`, and tells the agent to read that whole file before the first action. This file decides the lane; the index only loads the playbook. The Simulate lane is the one exception: it uses the separate `simulate` skill, which reads `orchestrator` files by absolute path and is not one of the eight playbooks.
+All eight playbooks live in one skill, `orchestrator`. Its `SKILL.md` is an index only: it maps each lane to one file, `references/<lane>.md`, and tells the agent to read that whole file before the first action. This file decides the lane; the index only loads the playbook. The Visualise lane is the one exception: it uses the separate `visualise` skill, which reads `orchestrator` files by absolute path and is not one of the eight playbooks.
 
 The `design` playbook is different in one way: it holds no rules of its own. It routes to interface design references copied unmodified from three other projects, under `references/design/`, and one file, `references/design/ADAPTATIONS.md`, says where these core rules win.
 
