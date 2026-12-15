@@ -10,7 +10,7 @@ It holds no design rules of its own. The rules live in three source folders copi
 
 - **As the lane:** M asks for interface design work itself: a design direction, a critique or audit of an interface, an accessibility audit, a user flow, interface copy. The output is findings or a design direction, in the reply shape of core section 2.
 - **Inside another lane:** the plan, build, and review playbooks send you here when their work touches a user interface. Read this file, then return to that playbook's own steps.
-- **For visuals made for M:** before the first rendered HTML visual of a session (core section 2.4).
+- **For visuals made for M:** not the steps below. Core section 2.4 names what to read: the display tool's own guide, `ADAPTATIONS.md`, and the quality floor in the table below.
 
 Design work that changes code is never done from this playbook alone. It chains: Design -> Plan -> Build, with the sign-off and checks those playbooks require.
 

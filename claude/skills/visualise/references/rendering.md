@@ -8,7 +8,7 @@ Check which tools this session has, by name, before the first render. Use the hi
 
 | Rung | Use it when | How |
 | --- | --- | --- |
-| 1. Inline widget | A widget tool is present: in the Claude desktop app, `mcp__visualize__show_widget` (call `mcp__visualize__read_me` first) | An HTML fragment with its script, rendered in the chat |
+| 1. Inline widget | A widget or page tool is present: in the Claude desktop app, `mcp__visualize__show_widget` (call `mcp__visualize__read_me` first); in Paseo, `html_render` (call `html_guide` first) | An HTML fragment or page with its script, rendered in the chat |
 | 1b. Private artifact | The picture does not fit the widget limits below, and M said yes to the ask under "Artifact" | A page published with the `claude-artifacts` tools |
 | 2. Mermaid | No widget tool, and the surface is known to render Mermaid (core section 2.4) | Walk: a state or sequence diagram, plus the step table below. Map: a flowchart of the same boxes and arrows, plus the box list below |
 | 3. ASCII table | No widget tool, or you cannot tell, or you are a subagent | Walk: the table under "ASCII step table". Map: the list under "ASCII box list" |
@@ -19,7 +19,7 @@ Check which tools this session has, by name, before the first render. Use the hi
 ## Before the first widget of a session
 
 1. Call `mcp__visualize__read_me` with the modules the picture needs: `interactive` always, plus `diagram` for a map or any picture with boxes and arrows. Follow its rules; they are the design system of that surface.
-2. Read, in full: `~/.claude/skills/orchestrator/references/design.md`, `~/.claude/skills/orchestrator/references/design/ADAPTATIONS.md`, and the quality floor `~/.claude/skills/orchestrator/references/design/impeccable/reference/craft-floor.md` (core section 2.4). If a path cannot be read, continue with the `read_me` rules alone and say so.
+2. Read, in full: `~/.claude/skills/orchestrator/references/design/ADAPTATIONS.md` and the quality floor `~/.claude/skills/orchestrator/references/design/impeccable/reference/craft-floor.md` (core section 2.4). If a path cannot be read, continue with the tool's own guide alone and say so.
 
 ## Widget limits that shape the model
 
