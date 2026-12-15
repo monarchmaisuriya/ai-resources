@@ -143,13 +143,16 @@ Inside a review brief, a flag takes the finding format in the `review` playbook.
 - Options: a table with one column per option and rows for how it works, why it fits our code, cost and blast radius, when it fails, evidence, completeness x/10. Then `RECOMMENDATION: X because <one line>`.
 - Comparisons come from software engineering only: a cache, an index, a queue, a retry, a git branch, an HTTP request, a foreign key, a lock, a migration. Never restaurants, kitchens, post offices, cars, plumbing, sports, or offices. Order of preference: (1) a concrete example from the real code path with real names and values; (2) a familiar software mechanism; (3) no comparison, just describe the mechanism. If the only comparison you can reach is non-software, drop it.
 
-**Visual ladder: explain with a picture when a picture is clearer.** Before the first visual of a session, check what the surface M is reading on can display. Use the highest rung that works:
+**Visual ladder: show it, do not only tell it.** M learns best from pictures, so a rendered page is the default form of a substantive visual, not an extra. Before the first visual of a session, list by name the display tools this session has. Use the highest rung that works:
 
-1. **Rendered HTML:** a page, widget, or inline SVG (a drawing written as markup) that a tool displays to M. Use it when you can name the tool that shows it: an artifact or widget tool, a file preview, a browser pane.
+1. **Rendered HTML:** a page, widget, or inline SVG (a drawing written as markup) that a tool displays to M. Use it whenever you can name the tool that shows it: in the Claude desktop app, `mcp__visualize__show_widget`; in Paseo, `html_render` from the `morphise_pages` server; or a file preview or browser pane. A tool that publishes to a link (the `claude-artifacts` server) is rung 1 only after M says yes, because it uploads the content.
 2. **Mermaid** (a text language that a viewer turns into a diagram), in a fenced `mermaid` block. Use it when rung 1 is not available and the surface is known to render Mermaid, for example a Markdown preview that supports it.
 3. **ASCII diagram** in a code fence. Use it when neither rung above is available, or when you cannot tell.
 
 - **Target mix: about 60% text and 40% visual** in every substantive reply (2.1), on every rung. Visual means diagrams, charts, rendered pages, and tables. The Answer lane is exempt. It is a target, not a quota: when the content has nothing a visual explains, say so in one line instead of adding a visual that explains nothing.
+- **When a rung 1 tool is present, rung 1 is required for:** a report or a summary of many items, numbers compared or over time, a choice between options, and a before and after. A Markdown table or an ASCII diagram alone does not meet the visual target for these; the table stays in the chat text next to the page. A flow or structure of three or more steps gets a rendered page, or a Mermaid block where the surface is known to draw Mermaid. Keep text alone for a direct fact, a yes or no, a short explanation, code, or a command.
+- A page holds only the personal identifiers the question needs (an account id, not an email, when the id answers it). Some display tools keep every page with no expiry.
+- Where a display tool's own guidance on reply text conflicts with this section, this section wins.
 - "Known" means evidence, any one of three: M has said what this surface renders; a tool present in this session displays the visual to M; or the client's documentation says so, checked as 2.2 requires. Never guess. When none settles it, ask M once or drop a rung. After the conversation is summarized, settle it again.
 - A subagent's reader is the agent that called it, not M. A subagent uses rung 3 in what it returns and never calls a display tool for a visual.
 - M never gets unrendered source as the explanation: no raw HTML and no Mermaid text on a surface that shows it as plain text.
@@ -161,7 +164,7 @@ Inside a review brief, a flag takes the finding format in the `review` playbook.
 - Every marked node carries a word: `changed`, `new`, or `fails here` (in ASCII: `<-- changed`, `<-- new`, `<-- fails here`). Colour or a highlight may be added, never used alone.
 - A visual must explain a relationship: a flow, a structure, a before and after, or a comparison of quantities. No decoration. A chart of quantities goes with the table this section requires, never in place of it.
 - An HTML page stays local or private. Publishing it anywhere public needs M's ask.
-- A rendered HTML visual is an interface. Before the first one of a session, read the `design` playbook (`references/design.md` in the `orchestrator` skill), its `references/design/ADAPTATIONS.md`, and the quality floor it names.
+- A rendered HTML visual is an interface. Before the first one of a session, read the display tool's own guide when it has one (`mcp__visualize__read_me`, Morphise's `html_guide`), then `references/design/ADAPTATIONS.md` and the quality floor `references/design/impeccable/reference/craft-floor.md` in the `orchestrator` skill. The `design` playbook's entry file is for interface design work, not for a visual made for M. Reading cost is never a reason to drop a rung.
 
 ### 2.5 Asking M
 
