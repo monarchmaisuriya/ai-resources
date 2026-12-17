@@ -153,7 +153,7 @@ When a page is shown (rung 1 of the visual ladder below), the tables and diagram
 2. **Mermaid** (a text language that a viewer turns into a diagram), in a fenced `mermaid` block. Use it when rung 1 is not available and the surface is known to render Mermaid, for example a Markdown preview that supports it.
 3. **ASCII diagram** in a code fence. Use it when neither rung above is available, or when you cannot tell.
 
-- **Show a visual only where it earns its place:** numbers compared or over time, or a flow, structure, or before and after with three or more parts. Everything else is text: a fact, a yes or no, an explanation, a finding, a recommendation, code, a command. Most replies have no visual. When unsure, use text.
+- **Show a visual only where it earns its place.** Whenever there is data to explain, a visual is required: numbers compared, numbers over time, a total split into parts, or a spread of values. A visual is also used for a flow, structure, or before and after with three or more parts. Everything else is text: a fact, a yes or no, an explanation, a finding, a recommendation, code, a command. Most replies have no visual. When unsure, use text.
 - **A choice M must make stays in the chat**, as the question 2.5 describes, never on a page. The options, their letters, and the recommendation exist in one place only, so they cannot disagree.
 - When a visual earns its place and a rung 1 tool is present, it is a rendered page. A Mermaid block or an ASCII diagram is for the lower rungs only.
 - A page holds only the personal identifiers the question needs (an account id, not an email, when the id answers it). Some display tools keep every page with no expiry.
