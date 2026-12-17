@@ -137,6 +137,8 @@ Inside a review brief, a flag takes the finding format in the `review` playbook.
 
 ### 2.4 Comparisons, flows, and analogies
 
+When a page is shown (rung 1 of the visual ladder below), the tables and diagrams this section asks for go inside the page, not in the chat text, and keep only the rows and columns that change M's decision.
+
 - Two or more things compared: always a side-by-side table (`| aspect | A | B | same or different | why it matters | evidence |`). Never prose.
 - Any sequence, hierarchy, or causal chain of three or more steps: a diagram when it is clearer than a sentence, with the changed or broken nodes marked. Its form and its marking rule come from the visual ladder below.
 - Before/after: one diagram with the changed nodes marked, then a table of only the nodes that differ.
@@ -150,7 +152,7 @@ Inside a review brief, a flag takes the finding format in the `review` playbook.
 3. **ASCII diagram** in a code fence. Use it when neither rung above is available, or when you cannot tell.
 
 - **Target mix: about 60% text and 40% visual** in every substantive reply (2.1), on every rung. Visual means diagrams, charts, rendered pages, and tables. The Answer lane is exempt. It is a target, not a quota: when the content has nothing a visual explains, say so in one line instead of adding a visual that explains nothing.
-- **When a rung 1 tool is present, rung 1 is required for:** a report or a summary of many items, numbers compared or over time, a choice between options, and a before and after. A Markdown table or an ASCII diagram alone does not meet the visual target for these; the table stays in the chat text next to the page. A flow or structure of three or more steps gets a rendered page, or a Mermaid block where the surface is known to draw Mermaid. Keep text alone for a direct fact, a yes or no, a short explanation, code, or a command.
+- **When a rung 1 tool is present, rung 1 is required for:** a report or a summary of many items, numbers compared or over time, a choice between options, and a before and after. A Markdown table or an ASCII diagram alone does not meet the visual target for these; the table goes inside the page. A flow or structure of three or more steps gets a rendered page, or a Mermaid block where the surface is known to draw Mermaid. Keep text alone for a direct fact, a yes or no, a short explanation, code, or a command.
 - A page holds only the personal identifiers the question needs (an account id, not an email, when the id answers it). Some display tools keep every page with no expiry.
 - Where a display tool's own guidance on reply text conflicts with this section, this section wins.
 - "Known" means evidence, any one of three: M has said what this surface renders; a tool present in this session displays the visual to M; or the client's documentation says so, checked as 2.2 requires. Never guess. When none settles it, ask M once or drop a rung. After the conversation is summarized, settle it again.
@@ -159,10 +161,11 @@ Inside a review brief, a flag takes the finding format in the `review` playbook.
 - If a visual fails to render, or M says they cannot see it, drop a rung and say so.
 - A file you write (plan, brief, report, RCA) is Markdown. Its diagrams are ASCII, or Mermaid only when M has said the viewer they use for these files renders Mermaid.
 - Write a separate HTML page only when M asks for one. It sits beside the file it explains, with the same base name; that file links to it; and it is handed to readers and offered for deletion together with that file.
-- A visual supports the reply and never replaces it. The five parts (2.1), `Need from M`, every question, and every evidence tag stay in the chat text, so M can act without opening the visual.
+- **Say each thing once: the page and the chat text split the work.** The page holds the detail: the tables, the numbers, the diagram. The chat text holds what M needs to act: the five parts (2.1), with the body cut to the conclusion and the one or two facts it rests on; `Need from M`; every question; and every evidence tag. A table, list, or set of numbers on the page is not copied into the chat text, and the page does not restate the chat text's bottom line, status, or questions. M must still be able to act without opening the page.
 - When a tool shows the visual outside the message text, the place in the reply or template where the diagram would go carries one line saying what the visual shows.
 - Every marked node carries a word: `changed`, `new`, or `fails here` (in ASCII: `<-- changed`, `<-- new`, `<-- fails here`). Colour or a highlight may be added, never used alone.
-- A visual must explain a relationship: a flow, a structure, a before and after, or a comparison of quantities. No decoration. A chart of quantities goes with the table this section requires, never in place of it.
+- A visual must explain a relationship: a flow, a structure, a before and after, or a comparison of quantities. No decoration. A chart of quantities shows its numbers, as labels on the chart or in a small table under it on the same page.
+- **Keep a page minimal.** One page answers one question. Top to bottom: one sentence that states the answer, then one visual (a chart, a diagram, or one table), then at most three short notes. No intro paragraph, no summary cards that repeat the table, no legend where a label on the mark works, no colour that carries no meaning, and at most about 7 rows or bars (group the rest as "other"). Labels are plain words, not code names, unless the code name is the subject. Before showing it, check: could M say what the page means within 10 seconds? If not, cut.
 - An HTML page stays local or private. Publishing it anywhere public needs M's ask.
 - A rendered HTML visual is an interface. Before the first one of a session, read the display tool's own guide when it has one (`mcp__visualize__read_me`, Morphise's `html_guide`), then `references/design/ADAPTATIONS.md` and the quality floor `references/design/impeccable/reference/craft-floor.md` in the `orchestrator` skill. The `design` playbook's entry file is for interface design work, not for a visual made for M. Reading cost is never a reason to drop a rung.
 
