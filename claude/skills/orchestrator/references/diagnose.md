@@ -54,6 +54,7 @@ Match the write-up to the cost of the bug (principle 5). The phases are never sk
    - Code that neither M nor an agent working for M wrote (a third-party repo, downloaded files) is run only in a sandbox with all of these controls: no external network, an empty allowlisted environment, read-only target and tools, scratch-only writes, and explicit CPU, memory, process, file-size, disk, and time limits; if any control cannot be shown to hold, read it without running it.
    - When the fix is in, run the Ship check section of `references/build.md` before reporting (its plan lines are n/a when there is no plan).
 9. **Verify.** Recurrence test (with the fix in place, can the same cause produce the problem again?) = no. Add the test that proves the invariant. It must fail on the pre-fix code and pass on the fixed code; show the exact command and the result of both runs. When the test needs a level or test-double choice, write it by `references/test.md` (read it in full), cover mode, with the broken invariant as the first row of the test list. Never go green by weakening an assertion, skipping, retrying, or sleeping.
+   - After M releases the fix, read the same signal used in phase 2 over a window at least as long as the usual gap between past occurrences: a bug that appeared daily needs several clean days. Record the query, the window, and the result in the RCA's Prevention field. If the signal does not return to its baseline, the diagnosis is wrong: reopen the hypothesis ledger.
 10. **Prevent and report.** RCA (below).
 
 ## Hypothesis ledger (keep it current; include it in every message you send M while debugging)
@@ -85,6 +86,60 @@ At least two open until one is confirmed by a discriminating experiment (one who
 Read evidence literally: error type, constraint name, null field, timeout in ms. Logs: follow one request id across services; find the last good state. Diff and blame: what changed near the invariant.
 
 Guard against false patterns. State the suspected relationship before searching logs; a pattern found by open-ended searching is unconfirmed. Before reading a frequency as a cause, check the base rate (how often it happens anyway); a cluster alone is not a cause. Say where the confirmed explanation is known to break down, not only where it holds.
+
+### Reading live signals
+
+For a live symptom, read in this order. All of it is read-only (core rule 13).
+
+1. **Start time:** when did the error rate or latency first move? Read the metric at a resolution fine enough to show the step.
+2. **Changes at that time:** deploys, config or flag changes, dependency releases, traffic shape, scheduled jobs. A change in the same minutes is a lead, not proof.
+3. **Scope:** split the metric by one dimension at a time (endpoint, host, region, tenant, version). The dimension where only one value moved shows where the fault is.
+4. **One failing request end to end:** its trace first, then its logs by request id.
+5. **One good request from the same minutes,** for the differential.
+
+Run each query on a known-positive case first. Record each read as the query, the time window with its timezone, and the result.
+
+### Shrinking a failing case
+
+Example: a 40 MB import file fails, and the goal is the five lines that still fail.
+
+1. **Fix the failure signature first:** the exact error type and message. A shrunk case that fails differently is a new bug, not a smaller one.
+2. **Cut the input in half** and keep whichever half still fails with the same signature. If neither half fails alone, the failure needs parts of both: remove smaller chunks instead (quarters, then eighths).
+3. **Repeat** until removing any single remaining piece makes it pass.
+4. **Shrink the surroundings the same way:** config values, flags, dependencies, data rows, request steps.
+5. **Use the result twice:** it goes in the card's Reproduced field and becomes the red test.
+
+When the project uses a property-based testing tool, use the minimal example that tool reports.
+
+## When the symptom is slowness
+
+Slowness is a symptom like any other: reproduce it, measure it, then trace it. Example: "checkout is slow" becomes "p95 of POST /checkout is 4.1 s over 200 runs; budget 800 ms".
+
+1. **Measure first.** Record the median and p95 or p99, the input size, and the environment. An average hides the slow tail.
+2. **Find where the time goes before guessing.** Profile the slow request or read its trace spans. Split the total into CPU, database wait, network wait, and lock or queue wait.
+3. **Check the common generators first:** one query per item in a loop (count the queries per request); a query plan that scans the whole table (read the database's own plan output); work that grows with data size.
+4. **Change one thing,** then measure again with the same input and run count. Show before and after side by side.
+5. **Fix at the owner:** the query, the data model, or the algorithm. A cache in front of an unchanged slow path is a symptom fix. Add one only after the owner fix, as a planned performance feature whose invalidation owner is named.
+
+## Races and concurrency
+
+Example: two requests both read `stock = 1`, both see enough stock, and both write `stock = 0`. Two orders ship.
+
+1. **Name the shared state:** the row, key, file, or in-memory object both actors touch.
+2. **Write the breaking interleaving** as numbered steps per actor. The usual shapes: check then act; read then write (a lost update); two locks taken in opposite orders (a deadlock); a message handled twice or out of order.
+3. **Reproduce by forcing that order in a test.** A barrier or pause point holds actor A between its read and its write while actor B runs. Never rely on running the test many times.
+4. **Move the decision to the owner of the state:** an atomic conditional update, a unique constraint, a transaction at the right isolation level, locks taken in one fixed order, or an idempotency key. A sleep or a retry is the symptom fix.
+5. **The proving test** is the forced-order test from step 3, seen red before the fix.
+
+## Regression hunt
+
+Use this when there is a last known good version: "it worked in release 4.2 and fails on main".
+
+1. **Write a check script** for this one symptom. It exits 0 when the code is good and 1 when it is bad. Run it on the good and the bad commit first; if it does not return 0 then 1, fix the script.
+2. **Skip untestable commits:** the script exits 125 for a commit it cannot test, such as one that does not build. `git bisect run` treats 125 as skip, 1 to 127 (except 125) as bad, and any other non-zero code as abort.
+3. **Offer M a separate worktree for the bisect** (core rule 6), never M's checkout, because bisect checks out old commits. On yes: `git worktree add <path> <bad-commit>`, then inside it `git bisect start <bad> <good>` and `git bisect run <script>`.
+4. **Record and clean up:** quote the first bad commit and its diff, then `git bisect reset`. Offer M the removal of the worktree; do not remove it yourself.
+5. **Keep tracing.** The first bad commit is where the symptom appeared, not always the root cause. Trace from there (phase 4).
 
 ## Diagnosis card (required before proposing any fix; this is what M reads)
 

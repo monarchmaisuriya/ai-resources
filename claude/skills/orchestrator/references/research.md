@@ -112,6 +112,19 @@ Extra steps for this mode (steps 1 and 2 come before any searching):
    - When the options are unfamiliar, run small measured trials of several before recommending one, with a fixed end to the trial phase.
 6. **Stop for M's pick.** Once M picks, the next step is a written plan. Never write code from an options table alone.
 
+### Choosing a library or service
+
+When the options are libraries, frameworks, or hosted services, add these rows to the Options table. Check each row for the exact version and tag it.
+
+| Row | How to check |
+| --- | --- |
+| Maintenance | Dates of the last three releases; unanswered issues and pull requests; number of active maintainers |
+| Licence | The licence file shipped with that version; whether it allows our use and distribution |
+| Security record | Advisories for that version and how fast past ones were fixed (the dependencies section of `references/misuse-patterns.md`) |
+| Exit cost | How much of our code would call its API; whether one thin wrapper at a boundary would contain it |
+
+Keep "use what the lockfile already has" and "build it ourselves" as options when they are real.
+
 Open the generated file body with the H2 heading `## Options: <refocused problem statement>`, then:
 
 - **Bottom line:** <recommended approach and why, one or two sentences; confidence: high | medium | low, and why>

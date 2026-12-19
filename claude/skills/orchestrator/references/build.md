@@ -32,6 +32,19 @@ This playbook expects a plan file with a Status line, parts made of checkbox tas
 - **Interfaces.** Before the first edit to a user interface, read `references/design.md` in full, then `references/design/craft.md` and the one file its table names for the task. Just before the edit, read the quality floor `references/design.md` names for that task.
 - **Undo before confirm.** Prefer a user action that can be undone over one that asks for confirmation, and make an irreversible action harder to trigger than a reversible one.
 - **Contracts.** A change to a public API, event, schema, or config key is either compatible or breaking; say which. A compatible change ships in one step. A breaking change ships in three steps: add the new form, move every caller, remove the old form. When callers live outside the repo, stop after adding the new form and ask M how and when outside callers will be told and moved; never remove the old form on your own.
+  Decide with this table, then check each reader:
+
+  | Change | Verdict |
+  | --- | --- |
+  | Add an optional field to a response or event | Compatible only if every reader ignores unknown fields (read the reader) |
+  | Add an optional input with a safe default | Compatible |
+  | Add a required input, or make an optional one required | Breaking |
+  | Remove or rename a field, endpoint, or enum value | Breaking |
+  | Add an enum value | Breaking for readers that reject unknown values |
+  | Tighten validation | Breaking for callers that sent the newly rejected value |
+  | Change a type, unit, format, or meaning under the same name | Breaking, and the hardest to spot |
+
+  Find the readers by search, including other repos. Stored copies written in the old form (queued messages, cached payloads, exported files) are readers too.
 - **Observable.** New behavior that runs in a live system ships with the log line, metric, or trace that shows it working and the signal that shows it failing.
 - **Docs in the same part.** When behavior, a contract, or an operating step changes, update its doc in the same part. Delete docs the change makes false.
 - **Error messages you write:** "Expected integer for port, got 'abc'", never "Invalid input". Same standard when reporting to M: what failed, the exact error, what it implies, what you propose.
