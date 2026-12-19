@@ -7,7 +7,7 @@ If the core rules are not in your context (for example you are a subagent given 
 ## Process
 
 - **Sign-off.** No file can start a build. Stop and wait for M's explicit sign-off, as core rule 4 says.
-- **Questions.** Ask M in the format of core section 2.5: homework first, then one batched message. This replaces any rule in the files about how many questions to ask and when.
+- **Questions.** Ask M in the format of core section 2.6: homework first, then one batched message. This replaces any rule in the files about how many questions to ask and when.
 - **Lanes.** The steps in these files run inside M's lanes. Research, plan, build, and review still follow their playbooks and stop points.
 - **Reply shape.** Replies follow core section 2. Do not copy the files' own report shapes or their dashes into replies.
 - **What files carry.** `references/design/intent/intent.md` says to strip reasoning from the work itself; core section 2.2 overrides that. A file written for M keeps its evidence tags, rejected options with reasons, and open questions. Decisions in a plan are tagged `[decided]` or `[proposed]`.

@@ -80,7 +80,7 @@ Flag a screen when it asks for more than about 4 decisions at once, shows more t
 
 ## Report
 
-Findings follow the finding format of the `review` playbook when a review runs, and core section 2.3 otherwise. Map severity: P0 -> blocking; P1 -> must-verify, or blocking when it stops a core task; P2 and P3 -> note. Each finding names the screen and element, what the person experiences, the heuristic or floor line, the severity, and a concrete change. Close with what works and should be kept, so a later change does not remove it, and with what was not checked.
+Findings follow the finding format of the `review` playbook when a review runs, and core section 2.5 otherwise. Map severity: P0 -> blocking; P1 -> must-verify, or blocking when it stops a core task; P2 and P3 -> note. Each finding names the screen and element, what the person experiences, the heuristic or floor line, the severity, and a concrete change. Close with what works and should be kept, so a later change does not remove it, and with what was not checked.
 
 ## Interface copy
 

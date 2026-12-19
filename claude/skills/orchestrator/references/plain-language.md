@@ -1,9 +1,10 @@
----
-name: plain-writing
-description: Rewrite or check technical writing so an engineer new to the topic understands it on the first read. Use for "make this clearer", "simplify this", "plain English", "too dense", "rewrite for a newcomer", "check the readability", or before sending a plan, design doc, PR description, README, incident report, runbook, or code comment to other people. Writing mode rewrites the text; audit mode lists each hard line with a rewrite and changes nothing.
----
+# Plain language: the detail behind core section 2.3
 
-# Plain writing for engineering
+Core section 2.3 holds the rules for everything an agent writes: replies to M, questions, pages, plan and brief files, commit and PR text, code comments. This file holds the detail behind them. Read it, in full, when any of these applies:
+
+- M asks to make a text clearer, simpler, less dense, or plain English, to rewrite it for a newcomer, or to check or score its readability.
+- You write a document for other people: a plan, design doc, PR description, README, runbook, incident report, decision record, code comment, release notes, or a status update.
+- The final pass in core section 2.3 finds a passage you cannot fix in one rewrite.
 
 The reader is a software engineer who knows programming basics but not this system, its names, or its history. They read on a phone between other work. Every sentence must land on the first read.
 
@@ -172,4 +173,4 @@ Shape: the status or ask in the first line, then what changed since the last upd
 
 - Code, commands, log lines, error messages, and quoted text stay exactly as they are. The error message and log line shapes above apply to new ones you write in code, never to output you quote.
 - Do not change meaning to make a sentence simpler. When the plain version would be less accurate, keep the accurate one and say why.
-- M's core rules (`CLAUDE.md`) win where they differ from this file.
+- Core section 2.3 wins where it differs from this file.

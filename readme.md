@@ -8,9 +8,9 @@ A collection of reusable instructions, skills, and working playbooks for AI-assi
 - **[Orchestrator skill](claude/skills/orchestrator/SKILL.md)** — an index that routes requests to the relevant playbook rather than loading every reference at once.
 - **[Reference library](claude/skills/orchestrator/references/)** — principles, design checklists, review rubrics, testing guidance, and a decision-record template.
 - **[Security audit workflow](claude/skills/orchestrator/references/security-audit.md)**: a guidance mode and a full mode for auditing a codebase, with attack classes, validation, and report files.
-- **[Plain-writing skill](claude/skills/plain-writing/SKILL.md)**: rewrites or audits technical writing so an engineer new to the topic understands it on the first read.
+- **[Plain language](claude/skills/orchestrator/references/plain-language.md)**: the detail behind the protocol's plain-language rules (which apply to every reply), read for documents written for others and for clarity checks: shapes by document type and an audit mode that lists each hard line with a rewrite.
 - **[Design playbook](claude/skills/orchestrator/references/design.md)**: interface design files: a quality floor, page direction, critique and copy, project design files, native screens, and a set of UX reasoning files with [rules for using them](claude/skills/orchestrator/references/design/ADAPTATIONS.md).
-- **[Visualise skill](claude/skills/visualise/SKILL.md)**: builds interactive pictures of code in the chat: a walk (a step-by-step simulation of how code behaves, or of what a PR, commit, or branch changes at runtime) or a map (how code is put together, at one zoom level), with an evidence tag on every step, box, and arrow. Read-only.
+- **[Walks and maps](claude/skills/orchestrator/references/visualise.md)**: builds interactive pictures of code in the chat: a walk (a step-by-step simulation of how code behaves, or of what a PR, commit, or branch changes at runtime) or a map (how code is put together, at one zoom level), with an evidence tag on every step, box, and arrow. Read-only.
 - **[Session modes](claude/skills/orchestrator/references/modes.md)**: a once-per-session choice between `minimal` (the default) and `maximal` that sets how much detail and how many check rounds the playbooks spend.
 
 ## Working playbooks

@@ -1,6 +1,6 @@
 # Models: the walk view's engine, forms, step text, and evidence
 
-Read this file in full at workflow step 4 of `SKILL.md` when the view is a walk: behaviour over time. A map (structure at one level) follows `maps.md`; the evidence rules below apply to both.
+Read this file in full at step 4 of `references/visualise.md` when the view is a walk: behaviour over time. A map (structure at one level) follows `references/visualise/maps.md`; the evidence rules below apply to both.
 
 ## The engine shape
 
@@ -28,10 +28,10 @@ Every walk has, at least:
 
 - Back and Next. Back rebuilds from the start to step n minus 1, which the pure `step` function makes cheap;
 - one scenario picker or one input control, which also starts the run over; a "Start over" button in the detail card at the last step (the seed stays);
-- an "Ask about this step" button (`rendering.md`, "Reading the widget back");
-- in a comparison, Jump to the difference (`compare.md`).
+- an "Ask about this step" button (`references/visualise/rendering.md`, "Reading the widget back");
+- in a comparison, Jump to the difference (`references/visualise/compare.md`).
 
-Where each control sits, and how they group, is in `rendering.md`, "Widget layout".
+Where each control sits, and how they group, is in `references/visualise/rendering.md`, "Widget layout".
 
 Add when the question needs it: Play (one button whose label switches to Pause), speed, seed input, a toggle for a failure (a dependency down, a slow response), and the Predict toggle below.
 
@@ -47,14 +47,14 @@ A question about time (timeouts, retries, deadlines, races) uses a clock axis wi
 
 | Form | Pick it when the question is about | Shows | Typical controls |
 | --- | --- | --- | --- |
-| Architecture and dependencies | What fails, step by step, when one component is down. For how the code is built, use a map (`maps.md`) | Components as boxes, calls as arrows lit per step | Toggle a component down; pick an entry point |
+| Architecture and dependencies | What fails, step by step, when one component is down. For how the code is built, use a map (`references/visualise/maps.md`) | Components as boxes, calls as arrows lit per step | Toggle a component down; pick an entry point |
 | Sequence and API interactions | The order of calls and replies across services | Lanes per actor, messages appearing per step, payload on click | Inputs for the request; a slow or failing reply |
 | State machine | Which states exist and which events move between them | States, the current one marked, the transition taken per step | Event buttons; a scenario of events |
 | Request lifecycle | One request from entry to response, through middleware, handlers, and stores | A vertical path with the current stage marked and the request object at each stage | Inputs for headers and body; an auth or validation failure |
 | Data flow and transformations | How a value changes shape as it passes through functions | Each stage's input and output side by side | An input editor; a malformed input |
 | Distributed and concurrent interactions | Races, retries, timeouts, partial failure, ordering | Several actors with their own clocks, the interleaving chosen by the seed | Seed; concurrency level; failure toggles; retry budget |
 
-Too large for one widget: an overview widget plus one widget per sub-flow. Still too large: the artifact ask in `rendering.md`.
+Too large for one widget: an overview widget plus one widget per sub-flow. Still too large: the artifact ask in `references/visualise/rendering.md`.
 
 ## Writing steps
 
@@ -91,4 +91,4 @@ These six were used to test that the engine shape covers common cases. Use them 
 | Queue consumer with retries | queue, in-flight message, attempt count, visibility deadline | receive, handler ok, handler fail, timeout | backoff on the clock |
 | Read-through cache | cache entries with expiry, store | read, write, expire | TTL on the clock |
 | Two writers on one row | row value and version, two writers' local copies | read, write, commit | interleaving by seed |
-| A PR that changes a timeout | both sides of the consumer above | the same scenario on both | where the traces first differ (`compare.md`) |
+| A PR that changes a timeout | both sides of the consumer above | the same scenario on both | where the traces first differ (`references/visualise/compare.md`) |

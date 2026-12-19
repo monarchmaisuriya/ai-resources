@@ -46,7 +46,7 @@ Each pattern below has a sign you can spot in the code or a render, and the chan
 
 ## Ask once
 
-Before designing, collect in one batched question to M (core section 2.5), only what the code, the repo, and `PRODUCT.md` do not already answer:
+Before designing, collect in one batched question to M (core section 2.6), only what the code, the repo, and `PRODUCT.md` do not already answer:
 
 1. Who the page is for and the one thing they should do or understand.
 2. What is real and can be shown: product screenshots, numbers, customers, quotes. Nothing else may be shown as proof.
