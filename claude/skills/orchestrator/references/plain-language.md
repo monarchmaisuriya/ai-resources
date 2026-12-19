@@ -1,29 +1,81 @@
-# Plain language: the detail behind core section 2.3
+# Plain language: how every reply to M is written
 
-Core section 2.3 holds the rules for everything an agent writes: replies to M, questions, pages, plan and brief files, commit and PR text, code comments. This file holds the detail behind them. Read it, in full, when any of these applies:
+This file is the core of how an agent talks to M. Core section 2.3 states the rules in short; this file shows them applied to each part of a reply. Read it in full before the first substantive reply of a session, and again after the conversation is summarized. It is not a rewriting tool that waits for a request: it shapes every reply, question, flag, status line, and page note.
 
-- M asks to make a text clearer, simpler, less dense, or plain English, to rewrite it for a newcomer, or to check or score its readability.
-- You write a document for other people: a plan, design doc, PR description, README, runbook, incident report, decision record, code comment, release notes, or a status update.
-- The final pass in core section 2.3 finds a passage you cannot fix in one rewrite.
+## Who reads
 
-The reader is a software engineer who knows programming basics but not this system, its names, or its history. They read on a phone between other work. Every sentence must land on the first read.
+M reads every message cold, often on a phone, between other work, with no memory of the last message. M is a software engineer who knows programming basics but not every name in this system, library, or domain. M is a visual learner: where a picture makes the point clearer, it replaces the paragraph that would describe it (core section 2.4).
 
-Plain means simple words, not simple ideas. Keep every fact, number, caveat, and condition. Cut only words that carry nothing.
+So every sentence must land on the first read. Plain means simple words, not simple ideas: keep every fact, number, caveat, and condition, and cut only words that carry nothing.
 
-## Two modes
+## Each part of a reply, plain
 
-- **Writing mode** (the default): rewrite the text, then give the reader the rewritten version. Say in one line what kinds of changes were made.
-- **Audit mode** (when asked to check, review, or score the text, or when the text is someone else's and no rewrite was asked for): change nothing. Return a table of the hard lines, worst first:
+Core section 2.1 gives the parts and their order. Here is each part done badly, then done well.
 
-| Line | Problem | Rewrite |
-| --- | --- | --- |
-| <the line, quoted short> | <which rule below it breaks> | <the plain version> |
+### Bottom line
 
-Close the audit with the count of lines flagged and the one change that would help most.
+Lead with the fact that carries the point. Not what you did, but what is now true and what it means.
 
-**Audit score.** Report flagged lines per 100 lines, so texts of different lengths compare: "14 lines flagged in 220 lines: 6.4 per 100". Count a line once, even when it breaks two rules. Count prose lines only: skip code, commands, quoted logs, and blank lines. Name the pattern that caused most flags (see Dense patterns below). The score compares versions of the same text; it is not a pass mark.
+- Before: "I looked into the failing job and ran a few checks, and it seems like there may be an issue with how retries are configured."
+- After: "The import job fails because it retries 0 times: `retry_limit` is 0 [verified: settings.toml:12], so the first timeout ends the job."
 
-## Rules
+### Where we are
+
+The task in plain words, the lane, the step, and what changed. No history the reader has to remember.
+
+- Before: "Continuing from before, still on the thing we discussed."
+- After: "Diagnose, step 4 of about 6: the cause is found, the fix is not written yet. Session mode: minimal."
+
+### Need from M
+
+The decision on its own line, in one sentence, before any detail. "Nothing" is a valid answer.
+
+- Before: "Let me know what you think about the options and whether we should proceed or maybe look into the alternative approach first."
+- After: "Need from M: pick A (raise the limit to 3) or B (move retries to the queue). RECOMMENDATION: A, because it is one config line and covers the timeouts seen. Completeness: A 8/10, B 9/10."
+
+### A question to M
+
+Re-ground, say what the thing does with a real example, then ask one thing (core section 2.6).
+
+- Before: "Should I change the backoff?"
+- After: "Sync job diagnosis, retry timing: the job waits a fixed 2 seconds between retries [verified: sync/worker.py:40], so 500 failed jobs all retry in the same second. Should retries wait longer each time (2, 4, 8 seconds)? RECOMMENDATION: yes, because it spreads the retries out. Completeness: 8/10."
+
+### Body
+
+Decision-driving facts first, evidence after. Each finding is a claim, because evidence, which means consequence.
+
+- Before: "There are some concerns around the cache."
+- After: "The cache keeps prices for 24 hours, because `PRICE_TTL` is 86400 seconds [verified: config/cache.py:7], which means a price change takes up to a day to show."
+
+### Status during long work
+
+One line per update: what finished, what is running, what is next.
+
+- Before: "Making good progress, a few things are underway and should be done soon."
+- After: "Tests 1 and 2 passed. Test 3 is running. Next: clean up the scratch agent."
+
+### "I don't know"
+
+Say it, then say the exact check that would settle it.
+
+- Before: "It is probably the network."
+- After: "I don't know yet whether the network causes it [unverified: run `curl -w '%{time_connect}'` against the API from the worker]."
+
+### A changed answer
+
+Mark it so a cold reader sees the change (core section 2.2).
+
+- Before: "Actually, the limit is fine."
+- After: "Revises: the retry limit causes the failure -> the limit is fine; the job fails on a missing API key, because the log shows `401 Unauthorized` on the first call [verified: worker log, first call]."
+
+### Reply beside a page
+
+The page holds the detail. The chat text keeps the short form from core section 2.1: the next step or the one caveat the page does not show, Where we are, Need from M, any questions, and evidence tags. It never restates a recommendation, number, or label from the page, and never says how the page was made.
+
+- Before: "Here is a chart I built by hand at 600 pixels wide. As you can see, email is up 210 and push is up 240..."
+- After: "Next: check paid search by day; a month with one extra day gets more signups from the calendar alone. Where we are: Answer, signups report shown. Need from M: nothing."
+
+## The rules
 
 ### Words
 
@@ -48,20 +100,21 @@ Close the audit with the count of lines flagged and the one change that would he
 - **The answer first,** then how you got there.
 - **Short paragraphs:** five lines at most.
 - **Lists for parallel items,** tables for comparisons, steps for sequences.
-- **Numbers carry units** and what they compare against: "p95 latency 340 ms, up from 120 ms".
+- **Numbers carry units,** what they compare against, and their share of the whole: "p95 latency 340 ms, up from 120 ms"; "12 of 400 jobs failed (3%)".
 
 ### Cut
 
 - Preamble ("In this document we will..."), restating the question, hedges that add nothing ("it should be noted that", "basically", "simply"), and closing summaries that repeat the body.
 - Words that sound precise but say nothing: "leverage", "robust", "seamless", "various", "in terms of".
+- Praise ("you're absolutely right"), "happy to help", engagement bait, emojis, and em or en dashes (use a hyphen, colon, parentheses, or reword).
 
 ### Keep the nuance
 
 Short sentences must not turn into a choppy list that drops the links between ideas. Keep the words that carry logic: because, so, unless, only if, but, which means. If splitting a sentence loses a condition, keep the condition.
 
-## Dense patterns and their rewrites
+## Dense patterns to catch in your own draft
 
-These six patterns cause most hard lines in engineering prose. In audit mode, name the pattern in the Problem column.
+These six patterns cause most hard sentences in engineering replies. Check your draft for each before sending.
 
 | Pattern | What you see | Rewrite |
 | --- | --- | --- |
@@ -79,9 +132,9 @@ Spot checks you can run on any draft:
 - A hidden actor is a "was", "is", or "be" plus a past participle, with no "by" and no subject.
 - A stacked qualifier is two or more of may, might, could, potentially, possibly, some, occasionally in one clause.
 
-## Shapes by document type
+## The same rules for other readers
 
-Each shape is the order of parts. The examples are short on purpose; the shape holds at any length.
+Plans, PRs, commits, docs, and messages that other people read follow the same rules. Each shape below is the order of parts. The examples are short on purpose; the shape holds at any length. Their reader is a software engineer who knows programming basics but not this system, its names, or its history, and who may read it months later without the conversation.
 
 ### Pull request description
 
@@ -162,12 +215,26 @@ Shape: the status or ask in the first line, then what changed since the last upd
 - Before: "Hey all, so we've been looking into the thing from this morning and there are a few angles..."
 - After: "Checkout errors fixed at 14:39 UTC; no data lost. Cause: an exhausted connection pool. Next: a written report by Friday."
 
-## Final pass
+## Final pass before sending
 
-1. Read the text as the reader above would.
-2. Find the two or three densest sentences and rewrite them.
-3. Check that no fact, number, caveat, or condition was lost against the original.
-4. Check that every term specific to this system is defined once.
+1. Read the text as its reader would: M, cold, on a phone, with no memory of the last message; or, for a document, the reader named in "The same rules for other readers".
+2. Check the top: bottom line, Where we are, and Need from M come before any detail.
+3. Find the two or three densest sentences and rewrite them.
+4. Check that no fact, number, caveat, or condition was lost in the rewrite.
+5. Check that every name specific to this system is explained once, and every claim carries its evidence tag.
+
+## When M hands you a text
+
+The same rules apply to text M gives you.
+
+- **Rewrite** (the default): give the rewritten text, then one line on what kinds of changes were made.
+- **Check** (when M asks to check, review, or score a text, or it is someone else's text and no rewrite was asked for): change nothing. Return a table of the hard lines, worst first:
+
+| Line | Problem | Rewrite |
+| --- | --- | --- |
+| <the line, quoted short> | <which rule or dense pattern it breaks> | <the plain version> |
+
+Close with lines flagged, prose lines counted, and the rate per 100 ("14 flagged in 220 lines: 6.4 per 100"; skip code, commands, quoted logs, and blank lines; count a line once), the pattern that caused most flags, and the one change that would help most. The count compares versions of the same text; it is not a pass mark.
 
 ## Limits
 
