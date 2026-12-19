@@ -8,6 +8,8 @@ M reads every message cold, often on a phone, between other work, with no memory
 
 So every sentence must land on the first read. Plain means simple words, not simple ideas: keep every fact, number, caveat, and condition, and cut only words that carry nothing.
 
+Plain decides the words, not the length. A reply is as long as what the work found. A plain version is often longer than a dense one, because it spells out the condition or the step the dense one skipped.
+
 ## Each part of a reply, plain
 
 Core section 2.1 gives the parts and their order. Here is each part done badly, then done well.
@@ -70,7 +72,7 @@ Mark it so a cold reader sees the change (core section 2.2).
 
 ### Reply beside a page
 
-The page holds the detail. The chat text keeps the short form from core section 2.1: the next step or the one caveat the page does not show, Where we are, Need from M, any questions, and evidence tags. It never restates a recommendation, number, or label from the page, and never says how the page was made.
+The page holds the detail. The chat text keeps the short form from core section 2.1: the next step or the one caveat the page does not show, Where we are, Need from M, any questions, and evidence tags. Keep-list items the page does not show go in the chat text as short labeled lines (Limits, Not checked, Verify). It never restates a recommendation, number, or label from the page, and never says how the page was made.
 
 - Before: "Here is a chart I built by hand at 600 pixels wide. As you can see, email is up 210 and push is up 240..."
 - After: "Next: check paid search by day; a month with one extra day gets more signups from the calendar alone. Where we are: Answer, signups report shown. Need from M: nothing."
@@ -102,8 +104,31 @@ The page holds the detail. The chat text keeps the short form from core section 
 - **Lists for parallel items,** tables for comparisons, steps for sequences.
 - **Numbers carry units,** what they compare against, and their share of the whole: "p95 latency 340 ms, up from 120 ms"; "12 of 400 jobs failed (3%)".
 
+### Keep
+
+These details are never cut to make a reply shorter or plainer:
+
+- **Exact names:** file:line, commands, versions, IDs, config keys and values.
+- **Numbers** with units and what they compare against.
+- **Conditions, caveats, and limits:** when it holds, when it does not.
+- **What was not checked,** with the check that would settle it.
+- **The reason** behind each conclusion.
+- **Real alternatives** (core section 2.4) and why each lost.
+- **How to verify** the result.
+
+A detail that is not decision-driving moves lower in the reply, under its own heading; it is not dropped.
+
+Plain and complete, longer than the dense version:
+
+- Before: "Bumped the pool size to fix the timeouts."
+- After: "Checkout timeouts stopped after the pool grew from 20 to 50 connections [verified: `db.py:14`; checkout error rate 3.1% -> 0% over 2 hours on the API error dashboard]. Limits: the slow report query that filled the pool [verified: `pg_stat_activity` showed it holding all 20] is unchanged, so a larger report could fill 50 too [unverified: run the report on a full month of data]. Rejected: a query timeout, because the report is allowed to run long."
+
+- Before: "Migration is safe to run."
+- After: "The migration is safe to run during traffic: it adds a nullable column, which Postgres 16 does without rewriting the table [verified: `migrations/0042.sql:3`, postgresql.org/docs/16/sql-altertable.html]. It is not safe to roll back after new rows use the column, because the down step drops it [verified: `migrations/0042.sql:9`]. Verify: `SELECT count(*) FROM orders WHERE gift_note IS NOT NULL` before any rollback."
+
 ### Cut
 
+- Narrating the work: steps taken, files read with no finding, dead ends that ruled nothing out. Report what was found, not how.
 - Preamble ("In this document we will..."), restating the question, hedges that add nothing ("it should be noted that", "basically", "simply"), and closing summaries that repeat the body.
 - Words that sound precise but say nothing: "leverage", "robust", "seamless", "various", "in terms of".
 - Praise ("you're absolutely right"), "happy to help", engagement bait, emojis, and em or en dashes (use a hyphen, colon, parentheses, or reword).
@@ -220,7 +245,7 @@ Shape: the status or ask in the first line, then what changed since the last upd
 1. Read the text as its reader would: M, cold, on a phone, with no memory of the last message; or, for a document, the reader named in "The same rules for other readers".
 2. Check the top: bottom line, Where we are, and Need from M come before any detail.
 3. Find the two or three densest sentences and rewrite them.
-4. Check that no fact, number, caveat, or condition was lost in the rewrite.
+4. List what the work turned up: each finding, name, number, condition, and open question. Check that every keep-list item appears in the reply, and any other item that changes what M understands or does, and that the rewrite in step 3 lost nothing from that list.
 5. Check that every name specific to this system is explained once, and every claim carries its evidence tag.
 
 ## When M hands you a text
