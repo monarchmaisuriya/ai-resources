@@ -1,6 +1,6 @@
 # Compare: baseline against proposed
 
-Read this file in full at workflow step 5 of `SKILL.md`, when the input is a PR, a commit, or a branch. A walk compares behaviour (below); a map compares structure (the diff map in `maps.md`, rule 7), with the same baseline.
+Read this file in full at step 5 of `references/visualise.md`, when the input is a PR, a commit, or a branch. A walk compares behaviour (below); a map compares structure (the diff map in `references/visualise/maps.md`, rule 7), with the same baseline.
 
 ## Get both sides without touching M's checkout
 
@@ -28,9 +28,9 @@ Read-only, plus `git fetch`. Never `gh pr checkout`, `git checkout`, or `git swi
 
 - **One shared timeline**, one lane per side, on one clock. Two side-by-side columns only when the walk form is not time-based.
 - **The step unit.** Merge the two logs into one list by a stable merge: each side keeps its own log order; across sides, events are ordered by clock time; the event name only pairs an event on one side with the same event on the other. Two events on one side at the same clock time never swap. Next moves to the next item of that list, and both lanes show their state at that clock time. An event on one side only shows on its lane; the detail card states the other lane's state at that clock time in one plain line.
-- **Jump to the difference**, in the secondary control group (`rendering.md`, "Widget layout"), moves straight to the first divergence. When the outcomes are the same, the card says "Same outcome on both sides" and the jump goes to the first state difference instead.
+- **Jump to the difference**, in the secondary control group (`references/visualise/rendering.md`, "Widget layout"), moves straight to the first divergence. When the outcomes are the same, the card says "Same outcome on both sides" and the jump goes to the first state difference instead.
 - **Opening scenario.** The widget opens on a scenario whose outcome differs between the sides, the one that best shows what the change does. Reason: a reader who sees "both sides end the same" first concludes the change does nothing. Only when no scenario differs in outcome does it open on one that differs in state, and the watch line says so.
-- **Outcome.** Both outcomes show at step 0, as where the runs end (`rendering.md`, "Widget layout", rule 6), and again at the last step.
+- **Outcome.** Both outcomes show at step 0, as where the runs end (`references/visualise/rendering.md`, "Widget layout", rule 6), and again at the last step.
 - The point Jump to the difference lands on is marked in the widget with the word `differs here`, the only label for it, whether the difference is in outcome or in state (colour may be added) and named in the chat text with both `file:line` references.
 - States and transitions marked `added`, `removed`, or `changed`, as text.
 - A short table in the chat text: aspect, baseline, proposed, different?, why it matters (core section 2.4).
@@ -44,4 +44,4 @@ Run the scenarios the change touches, then its neighbours:
 - side effects: writes, calls, events, or logs that appear or disappear;
 - ordering: a different interleaving under the same seed, or a new race.
 
-Each one is written in the chat as a finding: claim, because evidence, which means consequence (core section 2.2). A finding that needs a fix goes to Diagnose or Plan (`SKILL.md`, "When it leads elsewhere").
+Each one is written in the chat as a finding: claim, because evidence, which means consequence (core section 2.2). A finding that needs a fix goes to Diagnose or Plan (`references/visualise.md`, "When it leads elsewhere").

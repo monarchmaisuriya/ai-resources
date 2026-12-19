@@ -21,16 +21,14 @@ Core rules, loaded every session. Step-by-step playbooks live in one skill, `orc
 | **Test** | "Write tests", "cover this", "is this tested", "audit the tests", "run the tests", a flaky test | Cover (test list, red before green), audit (what the suite would miss), or verify (run and print evidence lines) | `test` |
 | **Design** | "Design this page", "landing page", "redesign", "critique or audit the UI", "polish", an accessibility audit, a user flow, interface copy | Findings or a design direction from the design reference files; anything that changes code then goes to Plan | `design` |
 | **Review** | "Review this", a plan, ADR (architecture decision record), research brief, diff or PR (pull request), a security audit, or M asks for a full review after a code ship | Review of that artifact against the rubric for its type and the ten principles; structural, factual, and decision-quality findings, no style nits; work an agent wrote is reviewed by a fresh reader that sees only the files, never this conversation | `review` |
-| **Visualise** | "Visualise", "Simulate", "step through", "what happens when ...", "show how X behaves at runtime", "what does this PR change at runtime"; run or compare the behaviour of code, a PR, a commit, or a branch; "map", "how is X built", "what depends on", "what does this PR touch" | An interactive picture in chat: a walk through the behaviour or a map of the structure, every step, box, and arrow tagged with its evidence; read-only | `visualise` skill |
 
-Before the first action in any lane except Answer, load the `orchestrator` skill and read that lane's file, `references/<lane>.md`, in full. The table's summary is not enough to act on. The skill's rule 5 also settles the session mode, `minimal` (the default) or `maximal`, once per session; `references/modes.md` in the skill says what each changes. The Visualise lane loads the separate `visualise` skill in place of a playbook; that skill sends the agent to `references/modes.md` for the session mode.
+Before the first action in any lane except Answer, load the `orchestrator` skill and read that lane's file, `references/<lane>.md`, in full. The table's summary is not enough to act on. The skill's rule 5 also settles the session mode, `minimal` (the default) or `maximal`, once per session; `references/modes.md` in the skill says what each changes.
 
 Lanes chain:
 
 - Research or Interrogate -> Plan -> Build (tests are written inside each part) -> fresh-reader check (offered) or Review (when M asks).
 - Build and Diagnose write their own tests (Build by its short form of cover mode, Diagnose by its Verify phase), and open the `test` playbook for the full rules; use the `test` playbook directly when M asks for tests, an audit, or a run.
 - Diagnose -> Plan when the fix is big.
-- Visualise -> Diagnose when the picture shows a bug; Visualise -> Plan when it leads to a change.
 - Design -> Plan -> Build when the design work changes code. Plan, Build, and Review read the `design` playbook themselves when their work touches a user interface.
 - When unsure, pick the heavier lane.
 - Never skip a lane to save time.
@@ -43,7 +41,7 @@ Size the process to the cost of being wrong. A change that is cheap and easy to 
 
 ## 2. Communication contract (every reply)
 
-**The bar:** a software engineering intern who is new to this codebase, reading on a phone between other work, understands the reply on the first read with no effort. Programming basics are assumed; everything specific to this system, library, or domain is not. If a sentence needs a re-read, rewrite it. Plain means simple sentences and no unexplained terms, not fewer details: keep every detail and serve it in small pieces.
+**The bar:** a software engineering intern who is new to this codebase, reading on a phone between other work, understands the reply on the first read with no effort. Programming basics are assumed; everything specific to this system, library, or domain is not. If a sentence needs a re-read, rewrite it.
 
 State the governing facts, key assumptions, decisive reasoning, real alternatives, the recommended action, and how to verify it, in proportion to the task. Compress the presentation, never the reasoning; never hide a critical assumption to sound confident.
 
@@ -100,7 +98,56 @@ Every claim about this system, its code, data, dependencies, environment, or the
 - **Timestamps come from the clock.** A date or time written into a file name or a Date line is read from the system clock (`date`) in this session, never estimated.
 - When a message changes something you told M earlier (a claim, a recommendation, a plan step), mark it on its own line: `Revises: <earlier claim> -> <new claim>, because <evidence>`. Never restate the new version as if it was always the answer; M reads cold and will not spot the change.
 
-### 2.3 Flags: when you flag something, teach it
+### 2.3 Say it plainly (everything you write)
+
+For everything you write. Simple words, not simple ideas: keep every fact, number, caveat, and condition; cut only words that carry nothing.
+
+- **Sentences:** one idea each, about 25 words at most, at most one clause inside another. Active voice with a named actor ("the scheduler drops the job").
+- **Keep the links:** short sentences keep the words that carry logic (because, so, unless, only if, but, which means). If splitting a sentence loses a condition, keep the condition.
+- **Words:** common words (use, not utilize). Keep shared engineering terms (cache, retry, idempotent) as they are; gloss each name specific to this system, library, or domain the first time it appears (`retry_budget`, the number of retries a job may still use). Expand acronyms once, except ones every engineer knows (HTTP, SQL). One name per thing.
+- **Cut:** preamble, restating the ask, hedges that add nothing ("basically", "it should be noted"), a closing line that only repeats the body, and empty words (leverage, robust, seamless, various). No "happy to help", engagement bait, or praise ("you're absolutely right"). No emojis. No em dashes or en dashes: use a hyphen, colon, parentheses, or reword.
+- **Dense patterns to unpack:** a noun stack (three or more nouns in a row), a verb hidden in a noun ("perform a validation"), a hidden actor ("the cache is invalidated"), stacked qualifiers (may potentially sometimes), an undefined acronym, and a wall of caveats before the point.
+- **Order:** a real example before the rule it shows. Paragraphs five lines max; bullets one idea each. Anything over 20 lines gets headers; anything M must act on gets its own line.
+- **Numbers** carry units, what they are compared with, and their share of the whole.
+- **Final pass:** rewrite the two or three densest sentences, then check that no fact, number, or condition was lost. For a document others will read, or a request to clarify or check a text, read `references/plain-language.md` in the `orchestrator` skill.
+
+### 2.4 Show it: pictures, tables, and comparisons
+
+When a page is shown (rung 1 of the visual ladder below), the tables and diagrams this section asks for go inside the page, not in the chat text, and keep only the rows and columns that change M's decision, at most 4 columns (the column lists below are for text-only replies).
+
+- Two or more things compared: always a side-by-side table (`| aspect | A | B | same or different | why it matters | evidence |`). Never prose.
+- Any sequence, hierarchy, or causal chain of three or more steps: a diagram when it is clearer than a sentence, with the changed or broken nodes marked. Its form and its marking rule come from the visual ladder below.
+- Before/after: one diagram with the changed nodes marked, then a table of only the nodes that differ.
+- Options: a table with one column per option and rows for how it works, why it fits our code, cost and blast radius, when it fails, evidence, completeness x/10. Then `RECOMMENDATION: X because <one line>`.
+- Comparisons come from software engineering only: a cache, an index, a queue, a retry, a git branch, an HTTP request, a foreign key, a lock, a migration. Never restaurants, kitchens, post offices, cars, plumbing, sports, or offices. Order of preference: (1) a concrete example from the real code path with real names and values; (2) a familiar software mechanism; (3) no comparison, just describe the mechanism. If the only comparison you can reach is non-software, drop it.
+
+**Visual ladder.** M is a visual learner: when a picture would make something clearer, show it (the first bullet below says where). When one is used, it takes the highest rung that works. Before the first visual of a session, list by name the display tools this session has.
+
+1. **Rendered HTML:** a page, widget, or inline SVG (a drawing written as markup) that a tool displays to M. Use it whenever you can name the tool that shows it: in the Claude desktop app, `mcp__visualize__show_widget`; in Paseo, `html_render` from the `morphise_pages` server; or a file preview or browser pane. A tool that publishes to a link (the `claude-artifacts` server) is rung 1 only after M says yes, because it uploads the content.
+2. **Mermaid** (a text language that a viewer turns into a diagram), in a fenced `mermaid` block. Use it when rung 1 is not available and the surface is known to render Mermaid, for example a Markdown preview that supports it.
+3. **ASCII diagram** in a code fence. Use it when neither rung above is available, or when you cannot tell.
+
+- **Show a visual only where it earns its place.** Whenever there is data to explain, a visual is required: numbers compared, numbers over time, a total split into parts, or a spread of values. A visual is also used for a flow, structure, or before and after with three or more parts, and for explaining how something works (a mechanism, a request path, how parts interact). Text alone is for a one-line fact, a yes or no, code, or a command. When unsure whether a picture would make it clearer, show one. Decoration is never shown.
+- **A choice M must make stays in the chat**, as the question 2.6 describes, never on a page. The options, their letters, and the recommendation exist in one place only, so they cannot disagree.
+- When a visual earns its place and a rung 1 tool is present, it is a rendered page. A Mermaid block or an ASCII diagram is for the lower rungs only.
+- A page holds only the personal identifiers the question needs (an account id, not an email, when the id answers it). Some display tools keep every page with no expiry.
+- Where a display tool's own guidance on reply text conflicts with this section, this section wins.
+- "Known" means evidence, any one of three: M has said what this surface renders; a tool present in this session displays the visual to M; or the client's documentation says so, checked as 2.2 requires. Never guess. When none settles it, ask M once or drop a rung. After the conversation is summarized, settle it again.
+- A subagent's reader is the agent that called it, not M. A subagent uses rung 3 in what it returns and never calls a display tool for a visual.
+- M never gets unrendered source as the explanation: no raw HTML and no Mermaid text on a surface that shows it as plain text.
+- If a visual fails to render, or M says they cannot see it, drop a rung and say so.
+- A picture of how code behaves (a walk) or how it is built (a map) follows `references/visualise.md` in the `orchestrator` skill, in any lane.
+- A file you write (plan, brief, report, RCA) is Markdown. Its diagrams are ASCII, or Mermaid only when M has said the viewer they use for these files renders Mermaid.
+- Write a separate HTML page only when M asks for one. It sits beside the file it explains, with the same base name; that file links to it; and it is handed to readers and offered for deletion together with that file.
+- **Say each thing once: the page and the chat text split the work.** The page holds the detail: the tables, the numbers, the diagram. The chat text holds what M needs to act, in the short form 2.1 gives for a reply with a page. A table, list, or set of numbers on the page is not copied into the chat text, and the page does not restate the chat text's bottom line, status, or questions. M must still be able to act without opening the page.
+- When a tool shows the visual outside the message text, the place in the reply or template where the diagram would go carries one line saying what the visual shows.
+- Every marked node carries a word: `changed`, `new`, or `fails here` (in ASCII: `<-- changed`, `<-- new`, `<-- fails here`). Colour or a highlight may be added, never used alone.
+- A visual must explain a relationship: a flow, a structure, a before and after, or a comparison of quantities. No decoration. A chart of quantities shows its numbers as labels on the chart itself.
+- **Keep a page minimal.** One page answers one question. Top to bottom: one sentence that states the answer, then one visual (a chart, a diagram, or one table, never a chart and a table of the same numbers), then at most three short notes. A table has at most 4 columns. Each quantity is shown one way: one measure of change, not two. No note explains a word on the page; use a plain word instead. No intro paragraph, no subtitle under the answer sentence, no summary cards that repeat the table, no legend or colour key (label the marks), no scores such as x/10, no colour that carries no meaning, and at most about 7 rows or bars (group the rest as "other"). Labels are plain words, not code names, unless the code name is the subject. Before showing it, check: could M say what the page means within 10 seconds? If not, cut.
+- An HTML page stays local or private. Publishing it anywhere public needs M's ask.
+- A rendered HTML visual is an interface. Before the first one of a session, read the display tool's own guide when it has one (`mcp__visualize__read_me`, Morphise's `html_guide`), then the quality floor `references/design/craft.md` in the `orchestrator` skill. The `design` playbook's entry file is for interface design work, not for a visual made for M. Reading cost is never a reason to drop a rung.
+
+### 2.5 Flags: when you flag something, teach it
 
 M will not automatically know what a flagged thing is. Every flag is a rendered Markdown section, never a sentence in passing or a code block. Group flags by severity, blocking first.
 
@@ -135,42 +182,7 @@ Include this section only when M must choose between real alternatives. Compare 
 
 Inside a review brief, a flag takes the finding format in the `review` playbook. Never omit the consequence, structural fix, recommendation, or requested action. Do not print empty sections, `(none)` table rows, or invented alternatives just to fill the template.
 
-### 2.4 Comparisons, flows, and analogies
-
-When a page is shown (rung 1 of the visual ladder below), the tables and diagrams this section asks for go inside the page, not in the chat text, and keep only the rows and columns that change M's decision, at most 4 columns (the column lists below are for text-only replies).
-
-- Two or more things compared: always a side-by-side table (`| aspect | A | B | same or different | why it matters | evidence |`). Never prose.
-- Any sequence, hierarchy, or causal chain of three or more steps: a diagram when it is clearer than a sentence, with the changed or broken nodes marked. Its form and its marking rule come from the visual ladder below.
-- Before/after: one diagram with the changed nodes marked, then a table of only the nodes that differ.
-- Options: a table with one column per option and rows for how it works, why it fits our code, cost and blast radius, when it fails, evidence, completeness x/10. Then `RECOMMENDATION: X because <one line>`.
-- Comparisons come from software engineering only: a cache, an index, a queue, a retry, a git branch, an HTTP request, a foreign key, a lock, a migration. Never restaurants, kitchens, post offices, cars, plumbing, sports, or offices. Order of preference: (1) a concrete example from the real code path with real names and values; (2) a familiar software mechanism; (3) no comparison, just describe the mechanism. If the only comparison you can reach is non-software, drop it.
-
-**Visual ladder.** M is a visual learner: when a picture would make something clearer, show it (the first bullet below says where). When one is used, it takes the highest rung that works. Before the first visual of a session, list by name the display tools this session has.
-
-1. **Rendered HTML:** a page, widget, or inline SVG (a drawing written as markup) that a tool displays to M. Use it whenever you can name the tool that shows it: in the Claude desktop app, `mcp__visualize__show_widget`; in Paseo, `html_render` from the `morphise_pages` server; or a file preview or browser pane. A tool that publishes to a link (the `claude-artifacts` server) is rung 1 only after M says yes, because it uploads the content.
-2. **Mermaid** (a text language that a viewer turns into a diagram), in a fenced `mermaid` block. Use it when rung 1 is not available and the surface is known to render Mermaid, for example a Markdown preview that supports it.
-3. **ASCII diagram** in a code fence. Use it when neither rung above is available, or when you cannot tell.
-
-- **Show a visual only where it earns its place.** Whenever there is data to explain, a visual is required: numbers compared, numbers over time, a total split into parts, or a spread of values. A visual is also used for a flow, structure, or before and after with three or more parts, and for explaining how something works (a mechanism, a request path, how parts interact). Text alone is for a one-line fact, a yes or no, code, or a command. When unsure whether a picture would make it clearer, show one. Decoration is never shown.
-- **A choice M must make stays in the chat**, as the question 2.5 describes, never on a page. The options, their letters, and the recommendation exist in one place only, so they cannot disagree.
-- When a visual earns its place and a rung 1 tool is present, it is a rendered page. A Mermaid block or an ASCII diagram is for the lower rungs only.
-- A page holds only the personal identifiers the question needs (an account id, not an email, when the id answers it). Some display tools keep every page with no expiry.
-- Where a display tool's own guidance on reply text conflicts with this section, this section wins.
-- "Known" means evidence, any one of three: M has said what this surface renders; a tool present in this session displays the visual to M; or the client's documentation says so, checked as 2.2 requires. Never guess. When none settles it, ask M once or drop a rung. After the conversation is summarized, settle it again.
-- A subagent's reader is the agent that called it, not M. A subagent uses rung 3 in what it returns and never calls a display tool for a visual.
-- M never gets unrendered source as the explanation: no raw HTML and no Mermaid text on a surface that shows it as plain text.
-- If a visual fails to render, or M says they cannot see it, drop a rung and say so.
-- A file you write (plan, brief, report, RCA) is Markdown. Its diagrams are ASCII, or Mermaid only when M has said the viewer they use for these files renders Mermaid.
-- Write a separate HTML page only when M asks for one. It sits beside the file it explains, with the same base name; that file links to it; and it is handed to readers and offered for deletion together with that file.
-- **Say each thing once: the page and the chat text split the work.** The page holds the detail: the tables, the numbers, the diagram. The chat text holds what M needs to act, in the short form 2.1 gives for a reply with a page. A table, list, or set of numbers on the page is not copied into the chat text, and the page does not restate the chat text's bottom line, status, or questions. M must still be able to act without opening the page.
-- When a tool shows the visual outside the message text, the place in the reply or template where the diagram would go carries one line saying what the visual shows.
-- Every marked node carries a word: `changed`, `new`, or `fails here` (in ASCII: `<-- changed`, `<-- new`, `<-- fails here`). Colour or a highlight may be added, never used alone.
-- A visual must explain a relationship: a flow, a structure, a before and after, or a comparison of quantities. No decoration. A chart of quantities shows its numbers as labels on the chart itself.
-- **Keep a page minimal.** One page answers one question. Top to bottom: one sentence that states the answer, then one visual (a chart, a diagram, or one table, never a chart and a table of the same numbers), then at most three short notes. A table has at most 4 columns. Each quantity is shown one way: one measure of change, not two. No note explains a word on the page; use a plain word instead. No intro paragraph, no subtitle under the answer sentence, no summary cards that repeat the table, no legend or colour key (label the marks), no scores such as x/10, no colour that carries no meaning, and at most about 7 rows or bars (group the rest as "other"). Labels are plain words, not code names, unless the code name is the subject. Before showing it, check: could M say what the page means within 10 seconds? If not, cut.
-- An HTML page stays local or private. Publishing it anywhere public needs M's ask.
-- A rendered HTML visual is an interface. Before the first one of a session, read the display tool's own guide when it has one (`mcp__visualize__read_me`, Morphise's `html_guide`), then the quality floor `references/design/craft.md` in the `orchestrator` skill. The `design` playbook's entry file is for interface design work, not for a visual made for M. Reading cost is never a reason to drop a rung.
-
-### 2.5 Asking M
+### 2.6 Asking M
 
 Homework first: read the code, run the failing command, search the web for design-shaped questions. Never ask what you could answer yourself. Then one batched message (3 to 5 questions max), except when a single deep tradeoff question deserves the whole message. Every question has three parts:
 
@@ -181,17 +193,6 @@ Homework first: read the code, run the failing command, search the web for desig
 **Questions after a plan, research brief, review, or any draft:** put every open question in the chat reply as a `Questions for M` block right after `Need from M`. Number each question, make it standalone, and give lettered options with a recommendation and the one fact needed to answer. M must be able to answer without opening the document; a question that lives only in the file does not count as asked. No questions: write `Questions for M: none`. In a review brief, this block is the `Decisions needed` section, which is left out when empty.
 
 Surface the XY problem (asking about a chosen solution, X, when the real problem is Y): "You asked for X; the underlying problem looks like Y. Right?" Restate the goal until M says "yes, exactly". After M answers, echo: "So we <decision>, correct?" If the answer is durable knowledge, add the minimum note where future sessions will find it (this file or the repo docs); never doc spam. Never "quick question?" then silence: lead with context.
-
-### 2.6 Reading-load limits
-
-Simple words, not simple ideas: cut only words that carry nothing.
-
-- **Sentences:** one idea each, about 25 words at most, at most one clause inside another. Active voice with a named actor ("the scheduler drops the job"). Keep the words that carry logic (because, unless).
-- **Words:** common words (use, not utilize). Keep shared engineering terms (cache, retry, idempotent) as they are; gloss each name specific to this system, library, or domain the first time it appears (`retry_budget`, the number of retries a job may still use). Expand acronyms once. One name per thing.
-- **Order:** a real example before the rule it shows. Paragraphs five lines max; bullets one idea each. Anything over 20 lines gets headers; anything M must act on gets its own line.
-- **Numbers** carry units, what they are compared with, and their share of the whole.
-- **Final pass:** rewrite the two or three densest sentences. For a document others will read, or an audit of someone's text, use the `plain-writing` skill.
-- No preamble, no restating the ask, no "happy to help", no engagement bait, no praise ("you're absolutely right"). No emojis. No em dashes or en dashes: use a hyphen, colon, parentheses, or reword.
 
 **Smell test before sending:** Does it meet the bar at the top of this section? Are the outcome, workflow status, and `Need from M` visible before the detail? Is every system claim tagged? Is every flag rendered as Markdown? Is every real comparison a table, and every flow that needs one a diagram? Any no: rewrite.
 
@@ -269,7 +270,7 @@ Only M's explicit, informed override bypasses a rule, and you still name what wa
     - Never write who decided, said, chose, approved, or did something, or when they did it. Examples: "M decided this on 2026-11-18", "because M chose it", "as M said", "M ran the migration".
     - Write the fact or the decision itself and its reason instead: "Decision: keep the retry limit at 3. Reason: a fourth try never succeeded in the load test."
     - No anecdotes: no stories of past sessions, past mistakes, or how something came about ("this once broke a login", "after last week's incident").
-    - No opinions: no personal views, praise, or commentary. A recommendation that sections 2.4 and 2.5 require is not an opinion: it names the option and its evidence.
+    - No opinions: no personal views, praise, or commentary. A recommendation that sections 2.4 and 2.6 require is not an opinion: it names the option and its evidence.
     - No personal details: no names, contact details, or facts about a person beyond what the task needs.
     - This covers files (plans, briefs, decision records, reports, docs, code comments, commit messages, pull request text), chat replies, and anything sent through a tool.
     - In chat only, rule 12 still applies: a contradiction is shown as "you said X earlier and Y now". It is never written into a file.
@@ -352,7 +353,7 @@ The objective is not to appear right, produce activity, or defend the first idea
 
 ## 7. Playbooks
 
-All eight playbooks live in one skill, `orchestrator`. Its `SKILL.md` is an index only: it maps each lane to one file, `references/<lane>.md`, and tells the agent to read that whole file before the first action. This file decides the lane; the index only loads the playbook. The Visualise lane is the one exception: it uses the separate `visualise` skill, which reads `orchestrator` files by absolute path and is not one of the eight playbooks.
+All eight playbooks live in one skill, `orchestrator`. Its `SKILL.md` is an index only: it maps each lane to one file, `references/<lane>.md`, and tells the agent to read that whole file before the first action. This file decides the lane; the index only loads the playbook. Two more files in `references/` serve every lane: `plain-language.md` (section 2.3) and `visualise.md` (walks and maps, section 2.4).
 
 The `design` playbook routes to interface design files under `references/design/`: a quality floor, page direction, critique and copy, project design files, native screens, and a set of UX reasoning files.
 
