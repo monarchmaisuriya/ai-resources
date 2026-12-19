@@ -4,27 +4,23 @@ Read when a test passes on some runs and fails on others. This file does not fix
 
 ## Why not rerun it
 
-Luo et al. studied 201 commits that fix flaky tests across 51 open-source projects. 24% of the fixes changed the code under test, and 94% of those fixed a real bug there; the authors conclude that "Flaky tests should not simply be removed or disabled because they can help uncover bugs in the CUT" (finding F.12). 78% of flaky tests were flaky from the moment they were written (F.2), so a new test that flickers is the normal case, not bad luck.
+A flaky test often points at a real bug in the code under test, not only in the test. Rerunning it until it passes hides that bug. Most flaky tests are flaky from the day they are written, so a new test that flickers is the normal case, not bad luck.
 
-Source, read from the paper's text on 2026-10-24: Luo, Hariri, Eloussi, Marinov, An Empirical Analysis of Flaky Tests, FSE 2014. https://dl.acm.org/doi/10.1145/2635868.2635920
+## Root causes, most common first, and the experiment that confirms or kills each
 
-## Root causes (Table 2, the 201 inspected commits) and the experiment that confirms or kills each
-
-| Cause | Commits | What it looks like | One discriminating experiment | Usual fix (layer that owns the rule) |
-| --- | --- | --- | --- | --- |
-| Async wait | 74 | The test checks a result before an asynchronous step finished; often a fixed sleep | Vary the delay: make it much longer and much shorter; failure rate moves with it | Wait for the condition, not the clock (54% were fixed with an explicit wait on the event, F.8) |
-| Concurrency | 32 | Two threads touch the same memory; the result depends on scheduling | Run under a tool that raises context-switch frequency, or pin to one thread; 97% involved only memory objects and two threads (F.6) | A lock, deterministic ordering, or a changed condition; no single recipe (F.9) |
-| Test order dependency | 19 | Passes alone, fails after another test (or the reverse) | Run the test alone, then after each candidate test; 47% depended on an external resource such as a file or database row (F.7) | Clean shared state before and after (74% fixed this way, F.10) |
-| Resource leak | 11 | A connection, file handle, or temp file is not released; later tests starve | Count open handles or connections before and after the test | Release in teardown; the leak is usually in the code under test |
-| Network | 10 | The test reaches a real host | Cut the network; the test must fail deterministically, not sometimes | Stub the boundary; a contract test keeps the stub honest |
-| Time | 5 | Depends on wall-clock, time zones, or midnight | Freeze the clock to the boundary value (23:59:59, DST change, leap day) | Inject or freeze the clock |
-| IO | 4 | File system ordering, partial writes, encoding | Run on a fresh temp dir; list the directory the test assumes | Explicit ordering and encoding |
-| Randomness | 4 | Unseeded random input | Fix the seed; the test becomes deterministic or fails always | Seed or inject the generator |
-| Floating point | 3 | Equality on floats | Print the two values at full precision | Integers for money and ids; tolerance with a stated reason otherwise |
-| Unordered collections | 1 | Iterating a set or dict and asserting order | Compare as sets, or sort before comparing | Assert on the set, or sort |
-| Hard to classify | 40 | None of the above explains it | Collect ten runs with timestamps and environment; diff the first divergence | Depends on the finding |
-
-The counts are the "Total" column of Table 2 for the inspected commits. The paper reports percentages against the 161 classified commits (for example, 32 of 161 Concurrency commits is 20%); use counts rather than recomputing percentages.
+| Cause | What it looks like | One discriminating experiment | Usual fix (layer that owns the rule) |
+| --- | --- | --- | --- |
+| Async wait | The test checks a result before an asynchronous step finished; often a fixed sleep | Vary the delay: make it much longer and much shorter; failure rate moves with it | Wait for the condition, not the clock |
+| Concurrency | Two threads touch the same memory; the result depends on scheduling | Run under a tool that raises context-switch frequency, or pin to one thread; most cases involve two threads and shared memory | A lock, deterministic ordering, or a changed condition; no single recipe |
+| Test order dependency | Passes alone, fails after another test (or the reverse) | Run the test alone, then after each candidate test; about half depend on an outside resource such as a file or database row | Clean shared state before and after |
+| Resource leak | A connection, file handle, or temp file is not released; later tests starve | Count open handles or connections before and after the test | Release in teardown; the leak is usually in the code under test |
+| Network | The test reaches a real host | Cut the network; the test must fail deterministically, not sometimes | Stub the boundary; a contract test keeps the stub honest |
+| Time | Depends on wall-clock, time zones, or midnight | Freeze the clock to the boundary value (23:59:59, DST change, leap day) | Inject or freeze the clock |
+| IO | File system ordering, partial writes, encoding | Run on a fresh temp dir; list the directory the test assumes | Explicit ordering and encoding |
+| Randomness | Unseeded random input | Fix the seed; the test becomes deterministic or fails always | Seed or inject the generator |
+| Floating point | Equality on floats | Print the two values at full precision | Integers for money and ids; tolerance with a stated reason otherwise |
+| Unordered collections | Iterating a set or dict and asserting order | Compare as sets, or sort before comparing | Assert on the set, or sort |
+| Hard to classify | None of the above explains it | Collect ten runs with timestamps and environment; diff the first divergence | Depends on the finding |
 
 ## Starting block for the root-cause work
 
@@ -36,4 +32,4 @@ The counts are the "Total" column of Table 2 for the inspected commits. The pape
 
 ## Why trust matters more than compute
 
-Gruber and Fraser surveyed 335 professionals: flaky tests are "a common and serious problem", and developers worry less about the cost of re-running tests than about "the loss of trust in the test outcomes" (ICST 2022, https://arxiv.org/abs/2203.00483). A retried-to-green test costs a little compute and all of the suite's credibility.
+Developers worry less about the cost of rerunning tests than about losing trust in what the suite says. A test retried to green costs a little compute and all of the suite's credibility.

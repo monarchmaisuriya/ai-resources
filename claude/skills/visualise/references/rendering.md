@@ -19,7 +19,7 @@ Check which tools this session has, by name, before the first render. Use the hi
 ## Before the first widget of a session
 
 1. Call `mcp__visualize__read_me` with the modules the picture needs: `interactive` always, plus `diagram` for a map or any picture with boxes and arrows. Follow its rules; they are the design system of that surface.
-2. Read, in full: `~/.claude/skills/orchestrator/references/design/ADAPTATIONS.md` and the quality floor `~/.claude/skills/orchestrator/references/design/impeccable/reference/craft-floor.md` (core section 2.4). If a path cannot be read, continue with the tool's own guide alone and say so.
+2. Read, in full, the quality floor `~/.claude/skills/orchestrator/references/design/craft.md` (core section 2.4). If a path cannot be read, continue with the tool's own guide alone and say so.
 
 ## Widget limits that shape the model
 

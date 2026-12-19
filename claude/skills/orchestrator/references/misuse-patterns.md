@@ -12,7 +12,7 @@
 - IAM
 - LLM and agent tools
 
-Read the sections that match the code or the design in front of you. Each row is a pattern and what goes wrong. Ideas adapted from Trail of Bits Sharp Edges (https://github.com/trailofbits/skills/tree/main/plugins/sharp-edges).
+Read the sections that match the code or the design in front of you. Each row is a pattern and what goes wrong.
 
 ## Python
 

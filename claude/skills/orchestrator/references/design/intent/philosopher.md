@@ -14,7 +14,6 @@ description: >
   making", "think about this differently", or "I'm stuck". This is a
   reasoning protocol, not a character — Claude's voice stays grounded but
   the cognitive process changes significantly.
-version: 1.7.5
 user-invocable: true
 ---
 

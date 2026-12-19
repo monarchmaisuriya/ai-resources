@@ -1,6 +1,6 @@
 # Full audit of unfamiliar code
 
-Use when M asks to audit or understand a codebase or module, not a diff. For a security audit or vulnerability hunt, use `references/security-audit/WORKFLOW.md` instead of this whole file. This step builds understanding before anyone looks for bugs. Ideas adapted from Trail of Bits Audit Context Building (see Reference basis in `references/review.md`).
+Use when M asks to audit or understand a codebase or module, not a diff. For a security audit or vulnerability hunt, use `references/security-audit.md` instead of this whole file. This step builds understanding before anyone looks for bugs.
 
 ## Rules for this step
 
@@ -61,6 +61,6 @@ Then run one **coverage critic**: a fresh `general-purpose` subagent that gets o
 - cut functions that guard shared state or a permission;
 - rows marked `covered` whose record does not name the paths.
 
-Add each accepted gap as a Coverage row and analyze it with Step 2, then run the critic once more. Stop when a critic returns nothing, or when M says stop; in that case mark the open rows `not reviewed` with the reason. State the critic's last result in `MAP.md`. Unless the last critic returned nothing, the audit is a partial pass and says so. One pass never exhausts a codebase: Cloudflare measured that a single run found about half of what repeated runs found (`references/security-audit/README.md`, Design principles).
+Add each accepted gap as a Coverage row and analyze it with Step 2, then run the critic once more. Stop when a critic returns nothing, or when M says stop; in that case mark the open rows `not reviewed` with the reason. State the critic's last result in `MAP.md`. Unless the last critic returned nothing, the audit is a partial pass and says so. One pass never exhausts a codebase; repeated passes find more.
 
 Then open `references/rubric-code.md` and run passes 3, 6, and 7 on the ranked functions, starting with the `nothing found` list.

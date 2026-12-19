@@ -24,6 +24,7 @@ Research is decision-grade when its conclusion is traceable, reproducible, and n
 9. **Uncertainty and limits:** Confidence is stated and justified. Missing evidence, stale data, unresolved disagreement, and limits on generalization are explicit.
 10. **Recommendation proportionality:** The recommendation follows from the evidence, addresses tradeoffs, and names conditions that would change it. Research may conclude that evidence is insufficient.
 11. **Reproducibility:** Another reviewer can repeat the search, calculation, experiment, or comparison using the recorded sources and method.
+12. **Reads on the first pass:** A reader new to the topic understands each section on the first read. Sentences carry one idea and about 25 words at most; terms specific to this system are defined where they first appear; an example comes before an abstract rule. Flag each dense passage with a plain rewrite.
 
 Do not use source count as a substitute for quality. For any research brief, expect at least the minimum the brief's `## Method` section states, and never fewer than 5 credible sources with at least one primary. If fewer are available, require the brief to state that limitation.
 
@@ -79,4 +80,4 @@ The overall confidence cannot exceed the weakest evidence supporting a necessary
 
 ## How the ten principles map to these criteria
 
-Principle 1 is criterion 1; principle 2 is criteria 2 and 11; principle 3 is criteria 3, 5, and 6; principle 4 is criteria 4 and 10; principle 5 is checked under criteria 8 and 10 (what the recommendation costs here); principle 7 is criterion 2 (a method no bigger than the decision needs); principle 9 is criterion 11; principle 10 is criterion 9. Principles 6 and 8 do not apply to a research brief: verdict `n/a`.
+Principle 1 is criterion 1; principle 2 is criteria 2, 11, and 12; principle 3 is criteria 3, 5, and 6; principle 4 is criteria 4 and 10; principle 5 is checked under criteria 8 and 10 (what the recommendation costs here); principle 7 is criterion 2 (a method no bigger than the decision needs); principle 9 is criterion 11; principle 10 is criterion 9. Principles 6 and 8 do not apply to a research brief: verdict `n/a`.

@@ -10,8 +10,6 @@ Facts verified against official documentation on the date shown, unless a line i
 
 ## pytest-django
 
-Source: https://pytest-django.readthedocs.io/en/stable/helpers.html
-
 - A test or fixture that touches the database must request `db`, `transactional_db`, `django_db_reset_sequences`, or `django_db_serialized_rollback`, or carry `@pytest.mark.django_db`. Fixtures must request the fixture explicitly; the marker may not help inside a fixture because of fixture ordering.
 - `db`: each test runs inside a transaction that is rolled back at the end (same as `django.test.TestCase`). Fast; the default.
 - `transactional_db` (or `@pytest.mark.django_db(transaction=True)`): real transactions, so code that commits or relies on `on_commit` callbacks runs as in production. Slower; use only when the behavior needs it.
@@ -21,7 +19,7 @@ Source: https://pytest-django.readthedocs.io/en/stable/helpers.html
 ## Time and randomness in Python
 
 - Inject the clock or freeze it in the test. `freezegun` and `time-machine` are the common libraries [unverified: which one the project uses; check the lockfile].
-- Seed `random` or inject a `Random` instance; Hypothesis manages its own seeding and replays failures from its database (https://hypothesis.readthedocs.io/en/latest/tutorial/replaying-failures.html).
+- Seed `random` or inject a `Random` instance; Hypothesis manages its own seeding and replays failures from its database.
 
 ## JavaScript
 

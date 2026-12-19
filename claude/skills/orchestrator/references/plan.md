@@ -61,7 +61,7 @@ Then add these H2 sections in order:
   - When a diagram materially clarifies the target flow, hierarchy, sequence, or causal chain, include it and mark changed nodes.
   - Then work through `references/design-checklist.md` and add each item that applies; write `n/a` with a reason for each one that does not (a light plan uses item 1 only).
   - When the design adds a config value, an auth or token flow, an outbound fetch, a dependency, a Kubernetes manifest, an IAM permission, or an LLM tool, also read the matching section of `references/misuse-patterns.md`.
-  - When the change touches a user interface, read `references/design.md` in full, then `references/design/ADAPTATIONS.md` and the one source file it names for the task. Name the files you used in the Design section.
+  - When the change touches a user interface, read `references/design.md` in full, then `references/design/craft.md` and the one file its table names for the task. Name the files you used in the Design section.
   - Say how it behaves on empty and invalid input, retries, timeouts, partial failure, concurrent use, and recovery, or why each does not apply.
 - **Risks and mitigations:** a table with risk, likelihood, impact, mitigation, and how the failure would be noticed. Every `nothing found` assumption on the changed path becomes a row.
 - **Acceptance criteria:** one Given/When/Then statement per behavior.

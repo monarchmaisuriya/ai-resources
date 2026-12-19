@@ -5,7 +5,7 @@ Every piece of work, whatever its type, is written and reviewed against these te
 | # | Principle | The question |
 | --- | --- | --- |
 | 1 | Start from the need | Does it say who this is for, what they are trying to do, and how we will know it worked? |
-| 2 | Stands on its own | Could someone who never saw the conversation understand it and act on it? |
+| 2 | Stands on its own | Could someone who never saw the conversation understand it on the first read and act on it? |
 | 3 | Evidence over confidence | Is every important claim checked, and labelled verified, disproved, inferred, or unverified? |
 | 4 | Name the tradeoff | Does each choice show the options considered, what was given up, and whether it is settled or still open? |
 | 5 | Count the cost | Does it state the effort, the risk, and the blast radius, and is the process sized to them? |
