@@ -12,6 +12,38 @@ Every page is mainly one of three. Name the mode first; it sets the rules.
 | Doing a task | Working: an app screen, a dashboard, a form | Density, speed, and predictability; style stays quiet and consistent; no hero, no marketing copy |
 | Reading | Learning: docs, articles, help | Measure, hierarchy, navigation within the page, and search; nothing competes with the text |
 
+## Skeleton by mode
+
+The first screen is what shows before any scroll at a laptop size and at a phone size (for example 1280 by 720 and 390 by 844 CSS px). Check both.
+
+| Mode | Layout skeleton | On the first screen | Density |
+| --- | --- | --- | --- |
+| Deciding | One column of sections, each with one job; full-width bands are fine | The promise heading, one supporting sentence, the primary action, and a real view of the product | Low: one idea per section, generous space between sections |
+| Doing a task | App frame: navigation, a page header with the page title and its main action, then the work area (table, form, or detail) | The current object's name and state, the main action, and the first rows of real data | High: compact rows that still meet the target sizes in `references/design/craft.md`, aligned columns, numbers right-aligned |
+| Reading | A text column of 45 to 75 characters, an optional in-page contents list beside it on wide screens | The title, a one-line summary, the date or version, and the start of the text | Medium: space follows the heading levels, not decoration |
+
+Density rules that hold in every mode:
+
+- Space separates groups; borders and boxes are for real containers (a dialog, a table, a card that is itself a clickable object).
+- One primary action per view. Secondary actions are quieter, not just smaller.
+- In a doing page, a person scans before they read. Put the value they compare (status, amount, date) in a fixed column, not inside a sentence.
+- In a reading page, nothing moves or competes beside the text column while the person reads.
+
+## Failure patterns
+
+Each pattern below has a sign you can spot in the code or a render, and the change that fixes it.
+
+| Pattern | How to spot it | Change |
+| --- | --- | --- |
+| Generic hero | A large heading that could sit on any product ("Work smarter, together"), a stock or abstract image, two buttons of equal weight | State what the product does and for whom; show the real product; keep one primary action |
+| Card soup | Every section is a grid of same-sized cards with an icon, a title, and two lines; nothing is ranked | Decide which item matters most and give it more room; use a list or a table when items share fields |
+| Unlabelled chart | Axes with no units, a legend the reader must match by colour, no stated takeaway | Label the axes with units, label series on the lines or bars, and write the takeaway as the chart title |
+| Dashboard wall | Ten or more charts of equal size with no order | Lead with the two or three numbers the person acts on; move the rest behind a link or tab |
+| Feature list without results | "Real-time sync. AI insights. Integrations." | Tie each feature to what the visitor gets: "Edits appear for your whole team within a second" |
+| Fake proof | Logos, counts, or quotes with no source | Use real ones with their source, or leave a marked empty slot (see Ask once) |
+| Marketing inside the app | A hero banner or promotional copy on a task screen | Remove it; task screens show the work |
+| Hidden next step | The main action sits below a long introduction on a phone | Move the action into the first screen, and repeat it after the detail |
+
 ## Ask once
 
 Before designing, collect in one batched question to M (core section 2.5), only what the code, the repo, and `PRODUCT.md` do not already answer:
@@ -44,3 +76,5 @@ Re-read the page against `references/design/craft.md`, then check:
 - Every claim is real and traceable; any gap is a marked slot, not an invention.
 - There is one primary action per view.
 - The page works at 320px and at 1920px, in both colour modes if it has two, and with the keyboard alone.
+- No pattern from the Failure patterns table is present; if one is kept on purpose, the plan says why.
+- The first screen, at both laptop and phone size, holds what the Skeleton by mode table asks for.

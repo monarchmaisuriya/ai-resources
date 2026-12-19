@@ -13,20 +13,57 @@ Read this to judge an existing interface: a critique (is it good for its people 
 
 Use two passes when you can: one fresh subagent judges the screens with only the file paths and the purpose, while you run the audit. Compare the two before writing the report. Findings that only one pass found get a second look.
 
+## Walking a task flow
+
+Use this for step 3 of the critique. Write the walk down as a numbered list; each step is one screen or one decision.
+
+1. **Set the start.** Name the entry point (a link, a notification, a search) and what the person knows at that moment.
+2. **Set the goal.** One finished outcome, such as "invoice sent to the client", not "uses invoices".
+3. **For each step, ask four questions.** Will the person know what to do here? Will they see the control that does it? Will they connect the control's label to their goal? After acting, will they see that it worked?
+4. **Mark every "no".** Each one is a finding. Note the screen, the element, and what the person would most likely do instead.
+5. **Branch at each likely mistake.** Follow one wrong path per step: a wrong click, an invalid value, a lost connection. Check that the way back exists and keeps the work.
+6. **Repeat as a returning user.** Count the steps and clicks. A returning user who repeats the full first-time path is a fast-path finding.
+7. **Repeat with the keyboard alone and at 200% zoom.** Note any step that becomes impossible.
+8. **Record the end state.** What confirms success, and what the person can do next.
+
+## Worked example
+
+A short critique of a "Delete workspace" settings screen, to show the shape of a finding and of the report.
+
+**Purpose and mode.** Admins remove a workspace they no longer need. Mode: doing a task.
+
+**Walk.** Start: the admin opens Settings, then General. Goal: the workspace is gone and members are told.
+
+1. The "Delete workspace" button sits at the top of the page, styled as the primary blue button. The admin sees it, but so does anyone changing the workspace name.
+2. Clicking it opens a dialog titled "Are you sure?" with "Cancel" and "OK".
+3. After "OK", the page reloads to the home screen with no message.
+
+**Findings.**
+
+| Severity | Where | What the person experiences | Change |
+| --- | --- | --- | --- |
+| P1 | Settings, delete button | A destructive action is the most prominent control on a page used mostly for renaming (Errors are prevented) | Move it to a separate "Danger zone" section at the bottom, styled as destructive, not primary |
+| P1 | Delete dialog | "Are you sure?" and "OK" do not say what is lost: 14 projects, files, and member access (Error recovery, copy rules below) | Title "Delete Acme Marketing?"; body lists what is removed; button "Delete workspace"; ask the person to type the workspace name because the action cannot be undone |
+| P2 | After deletion | No confirmation; the admin cannot tell whether it worked or whether members were told (Status is visible) | Show "Acme Marketing was deleted. 6 members were notified." on the landing screen |
+
+**Keep.** The dialog traps focus and returns it on cancel. A later change must not lose that.
+
+**Not checked.** Behaviour on mobile widths and with a screen reader.
+
 ## Heuristics
 
-| Check | It fails when |
-| --- | --- |
-| Status is visible | An action gives no feedback, or a wait has no sign of progress |
-| Words match the user's world | Labels use internal names, codes, or system terms |
-| Control and exit | There is no undo, no cancel, or no way back without losing work |
-| Consistency | The same thing has two names, looks, or positions |
-| Errors are prevented | A destructive or costly action is one slip away |
-| Recognition over recall | The person must remember a value, a code, or a rule from elsewhere |
-| Fast paths | Frequent users have no shortcut, bulk action, or default |
-| Focus | Decoration or secondary content competes with the main task |
-| Error recovery | An error message does not say what happened and what to do |
-| Help in place | Needed guidance lives only in separate docs |
+| Check | It fails when | A symptom you can point at |
+| --- | --- | --- |
+| Status is visible | An action gives no feedback, or a wait has no sign of progress | "Save" is clicked and nothing changes for 3 seconds; the person clicks again and saves twice |
+| Words match the user's world | Labels use internal names, codes, or system terms | A filter labelled "SKU state: ARCHIVED_SOFT" on a shop owner's screen |
+| Control and exit | There is no undo, no cancel, or no way back without losing work | Closing a half-filled dialog with Escape discards every field with no warning |
+| Consistency | The same thing has two names, looks, or positions | "Workspace" in the menu, "Project" on the page title, for the same object |
+| Errors are prevented | A destructive or costly action is one slip away | "Delete all" sits next to "Download all", same size and colour |
+| Recognition over recall | The person must remember a value, a code, or a rule from elsewhere | Step 3 asks for the order number that was shown only on step 1 |
+| Fast paths | Frequent users have no shortcut, bulk action, or default | Archiving 40 messages takes 40 separate clicks |
+| Focus | Decoration or secondary content competes with the main task | A promotional banner sits between the search box and its results |
+| Error recovery | An error message does not say what happened and what to do | "Something went wrong (code 500)" with no retry and no saved input |
+| Help in place | Needed guidance lives only in separate docs | A field asks for a "tax ID" with no hint of its format or where to find it |
 
 ## Cognitive load
 
@@ -60,3 +97,24 @@ Words are part of the interface. Check and write them by these rules:
 - **Plain words,** short sentences, sentence case, no jargon the user does not use.
 - **Accessibility:** link text makes sense on its own; icons without text have a label; images have alt text that says what they show or are marked decorative.
 - **Localisation:** no text built from fragments; plurals and dates come from the locale; leave room for longer text.
+
+### Copy patterns, before and after
+
+| Situation | Before | After | Why |
+| --- | --- | --- | --- |
+| Field error | "Invalid input" | "Enter a phone number with the area code, such as 020 7946 0000" | Names the field's need and shows a valid value |
+| Server error | "Error 503" | "We could not save your changes. Your text is kept. Try again in a minute." | Says what happened, that work is safe, and what to do |
+| Permission error | "Access denied" | "Only workspace admins can change billing. Ask an admin to make this change." | Says who can act and the next step |
+| Empty, first use | "No data" | "No reports yet. Reports appear here after your first export. Create a report" | Says what will appear and gives the first step |
+| Empty, no results | "0 results" | "No orders match 'refund' in March. Clear the date filter" | Repeats the query and offers the likely fix |
+| Confirmation of an undoable action | Dialog: "Archive this chat?" | No dialog. Toast: "Chat archived. Undo" | Undo is cheaper for the person than a question |
+| Destructive and final | "Are you sure?" with "OK" | "Delete 3 files permanently?" Body: "They cannot be recovered." Button: "Delete files" | Names the object, the count, and the cost; the button repeats the verb |
+| Success | "Success!" | "Invoice sent to Dana Lee. Due 14 March." | Confirms the result with the details the person will check |
+| Long wait | "Loading..." | "Importing 1,200 contacts. About 2 minutes left." | Says what and how long |
+
+Rules for destructive actions, beyond the table:
+
+- The destructive button is never the default focus and never the primary colour.
+- When the action cannot be undone and the loss is large (many items, other people affected), ask the person to type the object's name or the count.
+- Put "Cancel" text on the safe button, not "No". The dialog is not a yes-or-no quiz.
+- After the action, say what was removed and who was told.

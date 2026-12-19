@@ -57,6 +57,9 @@ Then add these H2 sections in order:
   - A decision that is costly to reverse (a data model, a public contract, a vendor, a framework) also gets its own decision record: copy `references/adr-template.md` to `docs/adr/NNNN-short-title.md`, numbered in order with four digits starting at `0001`, in the repo that owns the decision, and link it here. Read `references/rubric-adr.md` first and write the record so it would pass it. A decision M has not yet made is recorded with status `proposed`.
   - Mark every assumption as an assumption, and carry it into every conclusion that depends on it.
 - **Cost and scope:** effort, and the time budget it must fit; what gets cut first if time runs out; risk (what could go wrong, how likely, how bad); blast radius (everything that reads, calls, or depends on what changes); and whether the change can be undone. Base the effort estimate on how similar past changes actually went (from git history or earlier plans), then adjust for this one; with no such record, label the estimate an assumption.
+  - Estimate each part, not the whole: a best, likely, and worst case in hours or days. Report the total as a range, never one number.
+  - A part whose worst case is far above its likely case (about three times or more) hides an unknown. Turn that unknown into a short, time-boxed trial part with its own done condition, and put it first.
+  - Name the one assumption that moves the estimate most.
 - **Design:** target behavior, data changes, contracts touched, and migrations.
   - When a diagram materially clarifies the target flow, hierarchy, sequence, or causal chain, include it and mark changed nodes.
   - Then work through `references/design-checklist.md` and add each item that applies; write `n/a` with a reason for each one that does not (a light plan uses item 1 only).
@@ -66,12 +69,26 @@ Then add these H2 sections in order:
 - **Risks and mitigations:** a table with risk, likelihood, impact, mitigation, and how the failure would be noticed. Every `nothing found` assumption on the changed path becomes a row.
 - **Acceptance criteria:** one Given/When/Then statement per behavior.
 - **Rollout and rollback:** flags (with the condition for removing each), ordering, the condition for entering and leaving each stage, abort conditions, the last known safe state, how to undo, and cleanup afterwards.
+  - **Stages:** a table with the stage, who is exposed (internal, 1%, 10%, 50%, all), how long it lasts, and the number that aborts it. Example: "10% for 24 hours; abort if checkout errors rise 0.5 points above the control group".
+  - **The flag:** read in one place and off by default. Parts includes a removal task with its trigger.
+  - **Side effects a rollback cannot undo:** name each one (rows written in a new format, emails sent, messages published, money moved). When any exists, either make the old code read the new format before the stage that writes it, or write the roll-forward fix path.
+  - **Who flips each stage:** production changes belong to M (core rule 13). Each stage lists the exact command or setting for M to apply.
 - **Parts:** open with a file table: path, create / change / delete, why. Include docs, schema, config, and test files. Then H3 per part, checkbox tasks, and one observable done condition per task. Each part is small enough to review alone (about a day of work or less) and carries its own tests and doc changes. A part is ready when an engineer with this file and the code it names can implement it without making a design choice.
 - **Independent check:** the result of the check (below).
 - **Changes made:** one line per shipped part.
 - **Open questions:** each unresolved decision or unknown, with who resolves it and how; or `None`.
 
 For a version, framework, or API migration, add a parity table under Design. Give it one row per behavior or contract and these columns: item, today, after, status (`same`, `renamed`, `changed`, `removed`, `new`, or `unknown`), why it matters, and evidence. Flag every changed, removed, or unknown row to M in the briefing's `Questions for M`: what it is, why it matters, and a recommendation. Resolve each unknown or get M's acceptance before implementation.
+For a schema or stored-data change, add a migration sequence under Design. Example: renaming `users.fullname` to `users.display_name` on a live table.
+
+1. **Expand:** add the new column, nullable, with no default that rewrites the table. Old code ignores it.
+2. **Dual write:** the code writes both columns. Reads stay on the old one.
+3. **Backfill:** fill old rows in small batches keyed by primary key, each batch in its own transaction. It is safe to rerun, and it pauses when replication lag or the error rate passes a stated number.
+4. **Verify:** a count of rows where the two columns differ returns zero.
+5. **Switch reads** to the new column. This is the last step that a code rollback alone can undo.
+6. **Contract:** stop writing the old column, then remove it in a later release.
+
+For each schema statement, check the database docs for the version in use: does it lock or rewrite the table? Name the point of no return under Rollout and rollback.
 
 Use diagrams to explain relationships, not to decorate the plan. Skip them for simple facts and short two-step changes. Keep side-by-side comparisons as tables.
 

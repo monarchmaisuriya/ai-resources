@@ -28,7 +28,7 @@ Cover ends with verify.
 - Prefer a little duplication to a helper that hides the setup; the reader must see inputs and expected outputs in the test body.
 - Failure messages name expected, actual, and the inputs; "assertion failed" is not a message.
 - Deterministic by construction: the clock, randomness, ordering, and the network are controlled inside the test, never retried around.
-- Tests touch local or CI resources only: never a production database, queue, bucket, or API. A connection string in a test that resolves to production stops the work: tell M.
+- Tests touch local or CI resources only: never a production database, queue, bucket, or API. A connection string in a test that resolves to production stops the work: tell M. One exception: a third-party sandbox or test mode, with test keys, in a job M approved (contract tests in `references/doubles-and-fixtures.md`).
 - Dummy principals, tenants, tokens, and secrets only. A real credential, token, or production identity in a fixture stops the work: tell M, even if it is expired.
 - Code that neither M nor an agent working for M wrote (a third-party repo, an audit target, downloaded files) runs only inside a sandbox with all of these controls: no external network, an empty allowlisted environment, read-only target and tools, scratch-only writes, explicit CPU, memory, process, file-size, disk, and time limits. If any control cannot be shown to hold in this session, do not run it: the evidence line is `DID NOT RUN` with the missing control named.
 - A security test stops at the minimum observed effect: the wrong return value, the unauthorized dummy record, the sanitizer report. No payload chains, no load generation, nothing past the first proof of the broken boundary.
@@ -77,6 +77,17 @@ Before the first test, read `references/test-quality.md`. For a framework that `
 9. **Verify mode**, then the report.
 
 Predict before each run: `Expect: fails with <message>` or `Expect: passes`. A wrong prediction is a surprise: say it, fix the model, then continue.
+
+### Testing a migration or backfill
+
+Example: a backfill that fills `display_name` from `fullname`.
+
+- **Realistic shapes:** run it on a local copy seeded with the shapes production holds: nulls, empty strings, the longest value, mixed Unicode forms, duplicates, and rows created while it runs.
+- **Rerun safety:** run it twice. The second run changes nothing.
+- **Resume safety:** stop it halfway and run it again. The end state equals one clean run.
+- **Real check, not exit code:** assert the reconciliation query from the plan (rows that differ = 0).
+- **Mixed versions:** when old and new code run side by side during rollout, run the old code against the migrated schema and the new code against the old schema.
+- **Batch sizing:** time it on a copy of realistic size and record rows per second.
 
 ## Mode: audit
 

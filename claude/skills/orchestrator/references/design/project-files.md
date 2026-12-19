@@ -28,6 +28,46 @@ Write it from what the code already does (scan mode) or, for a new project, from
 
 Every value in the file exists in the code, or is marked as proposed.
 
+## Reading an existing design system before adding to it
+
+Do this before proposing any new token, component, or page style. A new value that duplicates an old one is the most common way a system decays.
+
+1. **Find where values live.** Search for a token file (CSS custom properties on `:root`, a theme object, a design-tokens JSON file) and a component folder. Note the naming pattern.
+2. **List what exists for the job.** Before adding a colour, list every colour token by role. Before adding a component, search for one with the same purpose under another name (a "Modal" may already exist as "Dialog" or "Sheet").
+3. **Check how it is used, not only how it is defined.** Count uses of each token. A token defined but never used is a candidate to reuse or remove; a literal value used 30 times is a missing token.
+4. **Note the exceptions.** Search for literal hex values, px sizes off the scale, and inline styles. Each is either a gap in the system or a mistake; say which.
+5. **Reuse, then extend, then add.** Use an existing token or component if it fits. Add a variant to an existing component before making a new one. Add a new token only for a new role, and name the role.
+6. **Write down what you found** in the plan: the files read, the tokens and components reused, and any new value with its reason.
+
+## A minimal token set
+
+A small set that covers most screens. Names say the role; values are placeholders to replace with the project's own.
+
+| Group | Tokens | Note |
+| --- | --- | --- |
+| Colour | `color-surface`, `color-surface-raised`, `color-text`, `color-text-muted`, `color-border`, `color-accent`, `color-on-accent`, `color-focus`, `color-success`, `color-warning`, `color-danger` | Each has a light and a dark value; each text and surface pair is checked for contrast |
+| Space | `space-1` to `space-8` mapped to 4, 8, 12, 16, 24, 32, 48, 64 px | One scale for padding, margin, and gap |
+| Type | `font-body`, `font-heading`, `text-sm`, `text-base`, `text-lg`, `text-xl`, `text-2xl`, `leading-body`, `leading-heading` | `text-base` is at least 16px |
+| Shape | `radius-sm`, `radius-md`, `radius-full`, `border-width` | One radius per size of element |
+| Depth | `shadow-raised`, `shadow-overlay` | One light source |
+| Motion | `duration-fast`, `duration-base`, `easing-standard` | Durations within 150 to 300 ms; all set to near zero under reduced motion |
+
+In CSS, light and dark values can sit together:
+
+```css
+:root {
+  color-scheme: light dark;
+  --color-surface: light-dark(#ffffff, #121417);
+  --color-text: light-dark(#1b1d21, #e6e8eb);
+  --color-text-muted: light-dark(#5b616b, #a4abb6);
+  --color-accent: light-dark(#2457d6, #7fa3ff);
+  --space-2: 8px;
+  --space-4: 16px;
+}
+```
+
+In this sample, each text colour reaches at least 6:1 on its surface, and the accent reaches 6:1 against white. The values are placeholders: re-check every pair against `references/design/craft.md` after replacing them. `light-dark()` only works where `color-scheme` allows both modes.
+
 ## Pulling repeated styles into tokens and components
 
 1. List the repeated values and patterns, with where each appears and how often.
