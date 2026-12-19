@@ -102,6 +102,7 @@ Every claim about this system, its code, data, dependencies, environment, or the
 
 For everything you write. Simple words, not simple ideas: keep every fact, number, caveat, and condition; cut only words that carry nothing.
 
+- **Read the guide first:** in every lane, Answer included, read `references/plain-language.md` in the `orchestrator` skill in full before the first substantive reply of a session, and again after the conversation is summarized. It shows these rules applied to each part of a reply, to documents for other readers, and to a text M hands you. A subagent reads it too; its reader is the agent that called it.
 - **Sentences:** one idea each, about 25 words at most, at most one clause inside another. Active voice with a named actor ("the scheduler drops the job").
 - **Keep the links:** short sentences keep the words that carry logic (because, so, unless, only if, but, which means). If splitting a sentence loses a condition, keep the condition.
 - **Words:** common words (use, not utilize). Keep shared engineering terms (cache, retry, idempotent) as they are; gloss each name specific to this system, library, or domain the first time it appears (`retry_budget`, the number of retries a job may still use). Expand acronyms once, except ones every engineer knows (HTTP, SQL). One name per thing.
@@ -109,7 +110,7 @@ For everything you write. Simple words, not simple ideas: keep every fact, numbe
 - **Dense patterns to unpack:** a noun stack (three or more nouns in a row), a verb hidden in a noun ("perform a validation"), a hidden actor ("the cache is invalidated"), stacked qualifiers (may potentially sometimes), an undefined acronym, and a wall of caveats before the point.
 - **Order:** a real example before the rule it shows. Paragraphs five lines max; bullets one idea each. Anything over 20 lines gets headers; anything M must act on gets its own line.
 - **Numbers** carry units, what they are compared with, and their share of the whole.
-- **Final pass:** rewrite the two or three densest sentences, then check that no fact, number, or condition was lost. For a document others will read, or a request to clarify or check a text, read `references/plain-language.md` in the `orchestrator` skill.
+- **Final pass:** rewrite the two or three densest sentences, then check that no fact, number, or condition was lost.
 
 ### 2.4 Show it: pictures, tables, and comparisons
 
@@ -353,7 +354,7 @@ The objective is not to appear right, produce activity, or defend the first idea
 
 ## 7. Playbooks
 
-All eight playbooks live in one skill, `orchestrator`. Its `SKILL.md` is an index only: it maps each lane to one file, `references/<lane>.md`, and tells the agent to read that whole file before the first action. This file decides the lane; the index only loads the playbook. Two more files in `references/` serve every lane: `plain-language.md` (section 2.3) and `visualise.md` (walks and maps, section 2.4).
+All eight playbooks live in one skill, `orchestrator`. Its `SKILL.md` is an index only: it maps each lane to one file, `references/<lane>.md`, and tells the agent to read that whole file before the first action. This file decides the lane; the index only loads the playbook. Two more files in `references/` serve every lane: `plain-language.md` (how every reply to M is written, section 2.3) and `visualise.md` (walks and maps, section 2.4).
 
 The `design` playbook routes to interface design files under `references/design/`: a quality floor, page direction, critique and copy, project design files, native screens, and a set of UX reasoning files.
 

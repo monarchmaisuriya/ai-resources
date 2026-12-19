@@ -1,6 +1,6 @@
 ---
 name: orchestrator
-description: Index of M's eight working playbooks. Loads the one playbook that matches the request and nothing else. Use for any of these. Interrogate - "poke holes", "challenge my idea", "is this a good idea", "what am I missing". Research - "research", "look into", "which library", "compare X and Y", "how do others", "explore options". Plan - "plan this", work touching several files, a new feature, a refactor, a migration. Build - "implement", "go", "build it", "ship it", only after M approved a plan. Diagnose - "bug", "error", "broken", "failing", "slow", "why does", a pasted stack trace. Test - "write tests", "cover this", "is this tested", "audit the tests", "run the tests", a flaky test. Review - "review this", a plan, research brief, decision record, diff or PR, "security audit". Design - "design this page", "landing page", "redesign", "critique the UI", "audit the UI", "polish", "accessibility", "empty state", "user flow", "microcopy", "dark patterns". Also the shared files every lane uses: plain language - "make this clearer", "simplify this", "plain English", "too dense", "rewrite for a newcomer", "check the readability", or writing a plan, design doc, PR description, README, runbook, incident report, or code comment for others; walks and maps - "visualise", "simulate", "step through", "what happens when", "map", "how is X built", "what depends on", "what does this PR change or touch".
+description: Index of M's eight working playbooks. Loads the one playbook that matches the request, plus the plain-language guide once per session. Use for any of these. Interrogate - "poke holes", "challenge my idea", "is this a good idea", "what am I missing". Research - "research", "look into", "which library", "compare X and Y", "how do others", "explore options". Plan - "plan this", work touching several files, a new feature, a refactor, a migration. Build - "implement", "go", "build it", "ship it", only after M approved a plan. Diagnose - "bug", "error", "broken", "failing", "slow", "why does", a pasted stack trace. Test - "write tests", "cover this", "is this tested", "audit the tests", "run the tests", a flaky test. Review - "review this", a plan, research brief, decision record, diff or PR, "security audit". Design - "design this page", "landing page", "redesign", "critique the UI", "audit the UI", "polish", "accessibility", "empty state", "user flow", "microcopy", "dark patterns". Also the shared files every lane uses: plain language - how every reply to M is written, read before the first substantive reply of a session, and also for "make this clearer", "simplify this", "plain English", "too dense", "rewrite for a newcomer", "check the readability", or writing a plan, design doc, PR description, README, runbook, incident report, or code comment for others; walks and maps - "visualise", "simulate", "step through", "what happens when", "map", "how is X built", "what depends on", "what does this PR change or touch".
 ---
 
 # Orchestrator
@@ -15,7 +15,7 @@ This file is an index. It holds no rules of its own beyond the seven below. Ever
 4. Every path in a playbook is relative to this folder (the folder that holds this file). When a playbook hands a file to a subagent, turn the path into an absolute one, and tell the subagent the absolute path of this folder as the base for every `references/` path it will meet.
 5. Before the first playbook of a session, read `references/modes.md` in full and settle the session mode as it says. A subagent skips this rule.
 6. When a playbook says "core section" followed by a number, it means that section of M's core rules (`CLAUDE.md`, which the agent tool loads every session). If that file is not in your context, say so in your reply, and draw any diagram as ASCII in a code fence.
-7. Two files serve every lane and are not playbooks. A request for a walk or a map ("visualise", "simulate", "step through", "map", "what does this PR change or touch") reads `references/visualise.md` and stays in the Answer lane unless it needs another. A request to clarify or check a text reads `references/plain-language.md`.
+7. Two files serve every lane and are not playbooks. A request for a walk or a map ("visualise", "simulate", "step through", "map", "what does this PR change or touch") reads `references/visualise.md` and stays in the Answer lane unless it needs another. `references/plain-language.md` is read before the first substantive reply of every session, because it shapes how every reply to M is written (a subagent reads it too; its reader is the agent that called it); a request to clarify or check a text uses its last sections.
 
 ## Playbooks
 
@@ -32,7 +32,7 @@ This file is an index. It holds no rules of its own beyond the seven below. Ever
 
 ## Files the playbooks use
 
-Do not read these up front, except `references/modes.md`, which rule 5 reads first. A playbook names the others it needs.
+Do not read these up front, except `references/modes.md`, which rule 5 reads first, and `references/plain-language.md`, which rule 7 reads before the first substantive reply. A playbook names the others it needs.
 
 | File | Used by |
 | --- | --- |
@@ -52,7 +52,7 @@ Do not read these up front, except `references/modes.md`, which rule 5 reads fir
 | `references/flaky-tests.md` | test |
 | `references/full-audit.md` | review |
 | `references/security-audit.md` | review (security audit mode), `references/rubric-code.md` |
-| `references/plain-language.md` | every lane: the detail behind core section 2.3 (document shapes, audit mode) |
+| `references/plain-language.md` | every lane, before the first substantive reply: how every reply to M is written (core section 2.3), plus shapes for other readers and the text check |
 | `references/visualise.md` | every lane: walks and maps of code (core section 2.4); it names the files in `references/visualise/` |
 | `references/design/craft.md` | design, build, review, and every HTML visual for M (core section 2.4) |
 | `references/design/ADAPTATIONS.md` | design; read before any file under `references/design/intent/` |
