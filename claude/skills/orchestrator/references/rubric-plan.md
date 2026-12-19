@@ -25,6 +25,7 @@ A plan is executable when another engineer can follow it without inventing requi
 12. **Quality targets and tradeoffs:** Non-functional needs (speed, reliability, security, cost) are written as measurable scenarios. Each option says which quality it gives up. A change that crosses a trust boundary has a threat model.
 
 13. **Cost and scope:** The plan states the effort and the time budget, what gets cut first, the risk, the blast radius, and whether the change can be undone. The plan's size fits that cost: a light plan is a short plan for a cheap, easily undone change, and a full plan is everything else. A full plan chosen because the Status line names maximal session mode fits its cost.
+14. **Reads on the first pass:** A reader new to the topic understands each section on the first read. Sentences carry one idea and about 25 words at most; terms specific to this system are defined where they first appear; an example comes before an abstract rule. Flag each dense passage with a plain rewrite.
 
 Criteria 11 and 12 apply only when the plan changes something with users or a live system; otherwise the verdict is `n/a` with the reason. Criterion 13 applies in full to every full plan; for a light plan, check only that the light size fits the cost.
 
@@ -59,4 +60,4 @@ For a plan, inspect happy path, sad path, concurrent use, deployment, rollback, 
 
 ## How the ten principles map to these criteria
 
-Principle 1 is criteria 1 and 11; principle 2 is criterion 9; principle 3 is criterion 2; principle 4 is criteria 10 and 12; principle 5 is criterion 13; principle 6 is criterion 4; principle 7 is criterion 3; principle 8 is criterion 7; principle 9 is criterion 8; principle 10 is criterion 6.
+Principle 1 is criteria 1 and 11; principle 2 is criteria 9 and 14; principle 3 is criterion 2; principle 4 is criteria 10 and 12; principle 5 is criterion 13; principle 6 is criterion 4; principle 7 is criterion 3; principle 8 is criterion 7; principle 9 is criterion 8; principle 10 is criterion 6.

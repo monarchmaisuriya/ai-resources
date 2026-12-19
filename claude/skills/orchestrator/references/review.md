@@ -22,11 +22,7 @@ Write-time: authors write so the artifact would pass its rubric. Do not wait for
 
 ## Security audit mode
 
-For a security audit, pen test, or vulnerability hunt of a codebase, follow `references/security-audit/WORKFLOW.md`, a port of Cloudflare's security-audit skill. Read its "Adaptations for this skill" section first; it maps agents, gates the full run on M's yes, and maps verdicts into the review brief.
-
-- **Guidance mode** (a security question, one suspected bug, triage of a finding, a security review of a diff): use only the parts that fit. For a diff, run the code rubric in `references/rubric-code.md`; its Security pass already carries the upstream candidate gate and severity anchors, and step 7 of the shared workflow carries the refutation.
-- **Full audit mode** (explicit audit or pen test of a codebase, a comprehensive review, or report artifacts requested): run all six upstream phases in order, write the upstream artifacts, and run both validators.
-- If the ask could be either, ask one question before creating files.
+For a security audit, pen test, or vulnerability hunt of a codebase, follow `references/security-audit.md`. It has a guidance mode (one question, one suspected bug, a diff) and a full mode (a whole codebase, gated on M's yes), and it maps its verdicts into the review brief.
 
 Outside a security audit, to understand unfamiliar code before reviewing it, build the map in `references/full-audit.md`. A security audit does not use that file.
 
@@ -215,7 +211,7 @@ Read the one rubric that matches the artifact, in full, before step 5. Each file
 | ADR | `references/rubric-adr.md` |
 | Code | `references/rubric-code.md` |
 
-The code rubric also uses `references/misuse-patterns.md`, `references/full-audit.md`, and the files in `references/security-audit/`. Its interface pass uses `references/design.md` and the files it names.
+The code rubric also uses `references/misuse-patterns.md`, `references/full-audit.md`, and `references/security-audit.md`. Its interface pass uses `references/design.md` and the files it names.
 
 ## Risk prompts
 
@@ -346,7 +342,7 @@ A review is complete only when all applicable statements are true:
 - [ ] Every blocking and must-verify finding went to an independent refuter, and its outcome is applied; ruled-out candidates are listed under Ruled out.
 - [ ] Code: every blocking or note security finding passed the candidate gate and carries a security severity no higher than its demonstrated impact.
 - [ ] Code: every blocking security finding had a variant search, and its variants are folded into it.
-- [ ] Security audit (full mode): both upstream validators passed, Phase 5 ran on every retained record, and the report states the coverage limits.
+- [ ] Security audit (full mode): every confirmed finding passed both validating agents, every coverage row has a status, and the report states the coverage limits.
 - [ ] Unfamiliar-code map (`references/full-audit.md`): `MAP.md` lists every `nothing found` and every open question from the function files.
 - [ ] Related artifacts were checked for consistency when they exist.
 - [ ] Every violation has one severity and one structural owning-layer fix.
@@ -401,18 +397,3 @@ If a gate cannot be satisfied, do not pretend the review is complete. State whet
 
 - [verified] Request volume is entered.
 - [unverified] Storage retention and egress match production.
-
-
-## Reference basis
-
-Use project-specific rules first. These external references explain the review methods behind this playbook:
-
-- [Google Engineering Practices: What to look for in a code review](https://google.github.io/eng-practices/review/reviewer/looking-for.html)
-- [NIST Secure Software Development Framework 1.1](https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-218.pdf)
-- [ACM SIGSOFT Empirical Standards for Software Engineering](https://www2.sigsoft.org/EmpiricalStandards/)
-- [Michael Nygard: Documenting Architecture Decisions](https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions)
-- [Martin Fowler: Architecture Decision Record](https://martinfowler.com/bliki/ArchitectureDecisionRecord.html)
-- [Trail of Bits: Differential Review](https://github.com/trailofbits/skills/tree/main/plugins/differential-review)
-- [Trail of Bits: Audit Context Building](https://github.com/trailofbits/skills/tree/main/plugins/audit-context-building)
-- [Trail of Bits: Sharp Edges](https://github.com/trailofbits/skills/tree/main/plugins/sharp-edges)
-- [Cloudflare: security-audit-skill](https://github.com/cloudflare/security-audit-skill) (ported in `references/security-audit/`, MIT) and [Build your own vulnerability harness](https://blog.cloudflare.com/build-your-own-vulnerability-harness)

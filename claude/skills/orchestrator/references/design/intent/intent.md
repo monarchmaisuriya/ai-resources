@@ -8,7 +8,6 @@ description: >
   existing product's UX, or when the user asks about design intent,
   user experience strategy, ethical design, dark patterns, or design
   systems thinking.
-version: 1.7.5
 user-invocable: true
 ---
 

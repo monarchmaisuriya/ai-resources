@@ -40,7 +40,7 @@ Cover ends with verify.
   - A `DID NOT RUN` command proves nothing: never report its behavior as tested.
   - The one exception is a full suite M chose to leave to CI: it gets no `VERIFY:` line, and the report says `Full suite: left to CI by M`.
 
-Quality checklist, smells, and Beck's mistake list: `references/test-quality.md`. Doubles and fixtures: `references/doubles-and-fixtures.md`. Framework facts: `references/frameworks.md`.
+Quality checklist, smells, and common test-first mistakes: `references/test-quality.md`. Doubles and fixtures: `references/doubles-and-fixtures.md`. Framework facts: `references/frameworks.md`.
 
 ## Mode: cover
 

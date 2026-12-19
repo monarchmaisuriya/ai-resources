@@ -50,7 +50,7 @@ Do not read these up front, except `references/modes.md`, which rule 5 reads fir
 | `references/frameworks.md` | test |
 | `references/flaky-tests.md` | test |
 | `references/full-audit.md` | review |
-| `references/security-audit/WORKFLOW.md` | review (security audit mode) |
-| `references/security-audit/` (every other file) | named by `WORKFLOW.md` and `references/rubric-code.md`; inside that folder, file names are relative to it |
-| `references/design/ADAPTATIONS.md` | design; read first, every session |
-| `references/design/` (every other file) | named by `references/design.md`; three copied sources, each with its own licence file |
+| `references/security-audit.md` | review (security audit mode), `references/rubric-code.md` |
+| `references/design/craft.md` | design, build, review, and every HTML visual for M (core section 2.4) |
+| `references/design/ADAPTATIONS.md` | design; read before any file under `references/design/intent/` |
+| `references/design/` (every other file) | named by `references/design.md` |

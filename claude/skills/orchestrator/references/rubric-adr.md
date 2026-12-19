@@ -22,6 +22,7 @@ An ADR is an Architecture Decision Record: a durable record of one architectural
 9. **Delivery and transition:** Migration, compatibility, rollout, observability, rollback, and decommissioning are covered when the decision changes a live system.
 10. **Reversibility:** The ADR states whether the decision is reversible, the cost of reversal, lock-in risks, and the signals that would trigger reconsideration.
 11. **Lifecycle integrity:** Status, date, owners, approvers, supersedes/superseded-by links, and review conditions match reality. Proposed work is not written as accepted fact.
+12. **Reads on the first pass:** A reader new to the topic understands each section on the first read. Sentences carry one idea and about 25 words at most; terms specific to this system are defined where they first appear; an example comes before an abstract rule. Flag each dense passage with a plain rewrite.
 
 Reject an ADR that merely documents a preference. A valid ADR makes the decision and its consequences understandable to someone who was not in the discussion.
 
@@ -48,4 +49,4 @@ Reject an ADR that merely documents a preference. A valid ADR makes the decision
 
 ## How the ten principles map to these criteria
 
-Principle 1 is criterion 2; principle 2 is criteria 6 and 11; principle 3 is criterion 5; principle 4 is criteria 3, 4, and 7; principle 5 is criteria 7 and 10; principle 6 is criteria 1 and 8; principle 7 is criterion 4 (the current state stays an option); principle 8 is criteria 9 and 10; principle 9 is criterion 6; principle 10 is criterion 11.
+Principle 1 is criterion 2; principle 2 is criteria 6, 11, and 12; principle 3 is criterion 5; principle 4 is criteria 3, 4, and 7; principle 5 is criteria 7 and 10; principle 6 is criteria 1 and 8; principle 7 is criterion 4 (the current state stays an option); principle 8 is criteria 9 and 10; principle 9 is criterion 6; principle 10 is criterion 11.
