@@ -8,7 +8,7 @@ Every change is written against the ten principles in `references/ten-principles
 
 This playbook expects a plan file with a Status line, parts made of checkbox tasks with done conditions, acceptance criteria, a rollback step, a Changes made section, and for a user-facing change a success metric with the date it will be checked. If the plan lacks one of these, ask M where to record it.
 
-1. **Confirm sign-off.** If there is no approved plan, stop: this playbook does not start without one. Implement only after M's explicit sign-off on the plan ("yes, exactly", "approved", "go", "implement", "ship it"). "Looks good" or silence is not sign-off. If unsure, it was not: ask.
+1. **Confirm sign-off.** If there is no approved plan, stop: this playbook does not start without one. Implement only after M's explicit sign-off on the plan ("yes, exactly", "approved", "go", "implement", "ship it"). "Looks good" or silence is not sign-off. If unsure, it was not: ask. In autonomous execution mode, `references/modes.md` rule 8 replaces this wait.
 2. **Offer a worktree.** In a git repo, before the first file write, offer a separate checkout on its own branch so M's checkout stays untouched.
    - Name the base branch, the new branch, and any uncommitted or ignored files (`.env`, `node_modules`) that will be missing there.
    - Ask: this time, always for this repo, or no. Save an "always" answer where future sessions will find it (your memory, if you have one); otherwise remember it for the rest of the session.
@@ -89,7 +89,7 @@ Never go green by deleting or weakening an assertion; skipping, deselecting, or 
 - [ ] **Ten principles:** each one is met or its gap is named.
 - [ ] **Deviations:** scope creep and skipped steps are listed, or `none`.
 
-Any failure: tell M what failed and what you propose, wait for M's OK, then fix the cause and re-run. Never call the work done on a failed check, and never declare done until it passes or M accepts the named gaps (a proving command that did not run is never such a gap, except a full suite M left to CI).
+Any failure: tell M what failed and what you propose, wait for M's OK, then fix the cause and re-run. Never call the work done on a failed check, and never declare done until it passes or M accepts the named gaps (a proving command that did not run is never such a gap, except a full suite M left to CI). In autonomous execution mode, `references/modes.md` rule 12 replaces this wait.
 
 ## Done report
 
@@ -123,7 +123,7 @@ For a final ship, the `Need from M` field must include:
 - `Delete <plan path>, or keep it?`
 - If a worktree was made: `Remove worktree <path> and branch <name>?` with anything uncommitted or unmerged named first, because removal deletes it. If backups were made instead: `Delete the backup folder <path>, or keep it?`
 
-Wait for M's answers before doing any of them.
+Wait for M's answers before doing any of them. In autonomous execution mode, `references/modes.md` rule 14 replaces this wait.
 
 ## Stopping mid-task
 

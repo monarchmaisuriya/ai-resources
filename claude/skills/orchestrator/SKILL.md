@@ -13,7 +13,7 @@ This file is an index. It holds no rules of its own beyond the seven below. Ever
 2. Read the whole playbook file before the first action. Never read part of it, never work from memory of it, and read it again after the conversation has been summarized.
 3. Read the other files a playbook names when it tells you to, at the path it gives: in full, unless the playbook names a section.
 4. Every path in a playbook is relative to this folder (the folder that holds this file). When a playbook hands a file to a subagent, turn the path into an absolute one, and tell the subagent the absolute path of this folder as the base for every `references/` path it will meet.
-5. Before the first playbook of a session, read `references/modes.md` in full and settle the session mode as it says. A subagent skips this rule.
+5. Before the first playbook of a session, read `references/modes.md` in full and settle the session mode and the execution mode as it says. In autonomous execution mode, its rules 8 to 15 decide when a playbook's "wait for M" applies. A subagent skips this rule.
 6. When a playbook says "core section" followed by a number, it means that section of M's core rules (`CLAUDE.md`, which the agent tool loads every session). If that file is not in your context, say so in your reply, and draw any diagram as ASCII in a code fence.
 7. Two files serve every lane and are not playbooks. A request for a walk or a map ("visualise", "simulate", "step through", "map", "what does this PR change or touch") reads `references/visualise.md` and stays in the Answer lane unless it needs another. `references/plain-language.md` is read before the first substantive reply of every session, because it shapes how every reply to M is written (a subagent reads it too; its reader is the agent that called it); a request to clarify or check a text uses its last sections.
 
@@ -36,7 +36,7 @@ Do not read these up front, except `references/modes.md`, which rule 5 reads fir
 
 | File | Used by |
 | --- | --- |
-| `references/modes.md` | all lanes (settled by rule 5) |
+| `references/modes.md` | all lanes: session mode and execution mode (settled by rule 5) |
 | `references/maximal-opening-step.md` | research, interrogate, plan (maximal session mode only; named by rule 6 of `references/modes.md`) |
 | `references/ten-principles.md` | every playbook except design |
 | `references/misuse-patterns.md` | plan, build, diagnose, review |

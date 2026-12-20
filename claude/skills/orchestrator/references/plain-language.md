@@ -26,7 +26,7 @@ Lead with the fact that carries the point. Not what you did, but what is now tru
 The task in plain words, the lane, the step, and what changed. No history the reader has to remember.
 
 - Before: "Continuing from before, still on the thing we discussed."
-- After: "Diagnose, step 4 of about 6: the cause is found, the fix is not written yet. Session mode: minimal."
+- After: "Diagnose, step 4 of about 6: the cause is found, the fix is not written yet. Session mode: minimal, execution mode: interactive."
 
 ### Need from M
 

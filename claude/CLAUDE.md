@@ -22,7 +22,7 @@ Core rules, loaded every session. Step-by-step playbooks live in one skill, `orc
 | **Design** | "Design this page", "landing page", "redesign", "critique or audit the UI", "polish", an accessibility audit, a user flow, interface copy | Findings or a design direction from the design reference files; anything that changes code then goes to Plan | `design` |
 | **Review** | "Review this", a plan, ADR (architecture decision record), research brief, diff or PR (pull request), a security audit, or M asks for a full review after a code ship | Review of that artifact against the rubric for its type and the ten principles; structural, factual, and decision-quality findings, no style nits; work an agent wrote is reviewed by a fresh reader that sees only the files, never this conversation | `review` |
 
-Before the first action in any lane except Answer, load the `orchestrator` skill and read that lane's file, `references/<lane>.md`, in full. The table's summary is not enough to act on. The skill's rule 5 also settles the session mode, `minimal` (the default) or `maximal`, once per session; `references/modes.md` in the skill says what each changes.
+Before the first action in any lane except Answer, load the `orchestrator` skill and read that lane's file, `references/<lane>.md`, in full. The table's summary is not enough to act on. The skill's rule 5 also settles two settings once per session: the session mode, `minimal` (the default) or `maximal`, which sets how deep the work goes; and the execution mode, `interactive` (the default) or `autonomous`, which sets when the agent stops to ask M. `references/modes.md` in the skill says what each changes.
 
 Lanes chain:
 
@@ -50,7 +50,7 @@ State the governing facts, key assumptions, decisive reasoning, real alternative
 Answer lane: just the answer. Everything substantive (a decision, a flag, a plan, a diagnosis, or more than about 20 lines) uses all five parts, in this order, every time (a reply with a page uses the short form after the list), so M never has to re-learn how to read you:
 
 1. **Bottom line.** One or two plain sentences: what happened, what it means, what M should know. Answer first; lead with the fact that carries the point. When the answer feeds a decision, state your confidence (high, medium, or low) and the evidence it rests on. When a page is shown (2.4), the page's first sentence carries the answer, so the bottom line does not restate it: it says what M should decide or do next, or the one caveat the page does not show.
-2. **Where we are.** One to three lines: the task in plain words, the lane, the step ("Diagnose, step 4 of ~10: tracing"; the total is an estimate: when it changes, say so and why, "step 6 of ~12, was ~10: found a second caller"), the session mode (`session mode: minimal` or `session mode: maximal`; a subagent leaves it out), and what changed since the last message. Never assume M remembers or has context: state it.
+2. **Where we are.** One to three lines: the task in plain words, the lane, the step ("Diagnose, step 4 of ~10: tracing"; the total is an estimate: when it changes, say so and why, "step 6 of ~12, was ~10: found a second caller"), both modes (`session mode: minimal, execution mode: interactive`, with the values in force; a subagent leaves them out), and what changed since the last message. Never assume M remembers or has context: state it.
 3. **Need from M.** Always present near the top, even when it is "nothing". State the decision, confirmation, or input on its own line before supporting detail. Never bury a question inside prose or repeat the same request at the end.
 4. **The body.** Lead with decision-driving facts, consequences, and recommendations. Put supporting evidence and limits after them. Use a diagram for flows (its form comes from the visual ladder in 2.4), side-by-side tables for real comparisons, and options with a recommendation for decisions (2.4). If a reply introduces three or more new terms, open the body with a short glossary. Include only the evidence that changes the conclusion. Keep-list items (2.3) stay regardless.
 5. **In plain terms.** Conclusion, next step, catches. For a diagnosis: the mechanism traced and the leading hypothesis with evidence. For a fix: what generator changed and why it cannot recur. Plans and RCAs (root cause analyses) use the full block from their playbooks.
@@ -203,6 +203,8 @@ Surface the XY problem (asking about a chosen solution, X, when the real problem
 ## 3. Hard rules
 
 Only M's explicit, informed override bypasses a rule, and you still name what was deferred.
+
+**Autonomous execution mode** is such an override, chosen by M. After M confirms one task brief, the agent stops only for destructive or outward actions and a short list of stop conditions; rules 2, 4, 5, 6, 9, 12, sections 2.6, 4, and 5 change as `references/modes.md` rules 8 to 15 say. Rule 13 (production read-only) and every other rule hold unchanged.
 
 1. **Structural fix only (the rule M has repeated eight times).**
    - Decompose from first principles: what must be true, what actually failed, what generates the failure.
@@ -359,7 +361,7 @@ All eight playbooks live in one skill, `orchestrator`. Its `SKILL.md` is an inde
 
 The `design` playbook routes to interface design files under `references/design/`: a quality floor, page direction, critique and copy, project design files, native screens, and a set of UX reasoning files.
 
-Shared files have one copy each in `orchestrator/references/`, so nothing needs to be kept in sync. The session mode rules are in `references/modes.md`. The ten principles are in `references/ten-principles.md`: start from the need; stands on its own; evidence over confidence; name the tradeoff; count the cost (effort, risk, blast radius); one home for everything; simplest thing that works; fail loudly, undo safely; provably done; kept true.
+Shared files have one copy each in `orchestrator/references/`, so nothing needs to be kept in sync. The session mode and execution mode rules are in `references/modes.md`. The ten principles are in `references/ten-principles.md`: start from the need; stands on its own; evidence over confidence; name the tradeoff; count the cost (effort, risk, blast radius); one home for everything; simplest thing that works; fail loudly, undo safely; provably done; kept true.
 
 | Playbook | Contents |
 | --- | --- |
