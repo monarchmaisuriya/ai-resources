@@ -19,7 +19,7 @@ Every plan is written against the ten principles in `references/ten-principles.m
 5. **Present the chat briefing** (template below), then the In plain terms block.
    - Do not paste the plan file, the parts checkboxes, the full check result, or long diagram source or tables into chat.
    - Link the file.
-   - Wait for explicit sign-off ("yes, exactly", "approved", "go", "implement", "ship it"); "looks good" or silence is not sign-off.
+   - Wait for explicit sign-off ("yes, exactly", "approved", "go", "implement", "ship it"); "looks good" or silence is not sign-off. In autonomous execution mode, `references/modes.md` rule 8 (the confirmed task brief is the sign-off) replaces this wait.
    - Then set Status to `approved`, set any decision record M has now decided to `accepted`, and follow "After sign-off" (below).
 6. **Huge plans** (about 5 or more parts that do not depend on each other): in the briefing's `Questions for M`, offer to give each part to its own subagent, and wait for M's answer. Each dispatch names the part, the files it owns, the done condition, "fix the cause, not the symptom", what the subagent may not do without asking, and the absolute path of `references/plan.md`. Each subagent reads only that file's "After sign-off" section, follows its rules 2 to 5, and does not open `references/build.md`. The parent session does the sign-off check, the worktree offer, the write-scope rescan, and every plan-file update (the ticks, Status, and Changes made line in rule 3).
 
