@@ -52,7 +52,7 @@ After a conversation summary, determine both active modes exclusively from the m
 
 - If such a line exists, resume using its recorded session mode.
 - If no such line exists, ask M to select a session mode using the question in rule 1.
-- In autonomous execution mode, also recover the confirmed task brief, the approved actions checklist, and the decision log (rule 10) from the file rule 10 names, before the next action. If neither can be found, stop and ask M to confirm them again.
+- In autonomous execution mode, also recover the confirmed task brief, the approved actions checklist, the parked list, and the decision log (rule 10) from the file rule 10 names, before the next action. If any of them cannot be found, stop and ask M to confirm them again.
 - Exception: fresh readers and subagents must never ask for or establish the session mode. Rule 5 governs them.
 
 ### 3. Switching session modes
@@ -112,7 +112,7 @@ For such a missing value:
 - Do not invent, assume, infer, or silently substitute a default.
 - Resume only after M provides the missing information.
 
-Governing principle: never guess a required setting.
+Governing principle: never guess a required setting. In autonomous execution mode, this rule does not stop the run: the agent takes the more conservative value (more rounds, more sources) and logs it.
 
 ## Execution modes
 
@@ -121,25 +121,27 @@ Governing principle: never guess a required setting.
 The execution mode decides one thing: when the agent stops to ask M. It has two values.
 
 - **Interactive** (the default): every rule and playbook works as written. Each stop point, offer, and sign-off waits for M.
-- **Autonomous**: the agent gets full clarity on the task first (rule 10), then does the work without asking, and stops only for the actions in rule 11 and the conditions in rule 13. M is assumed not to be watching between those stops.
+- **Autonomous**: the agent gets full clarity on the task in one round (rule 10), then does the whole task without asking. Anything that needs M is parked, and the agent keeps working on everything else (rule 13). M hears from the agent once more, at the end, unless rule 13 names an immediate stop. M is assumed not to be watching.
 
 Autonomous is the opposite of fast. The agent still writes the plan, runs every check and fresh reader the session mode calls for, and fixes at the owning layer. Only the waiting for M goes away.
 
 | Point in the work | Interactive | Autonomous |
 | --- | --- | --- |
-| Goal and problem | Restated until M says "yes, exactly" (core rule 3) | The same, in one task brief that also fixes done criteria, scope, and approved actions (rule 10); nothing after it is asked except rules 11 and 13 |
+| Goal and problem | Restated until M says "yes, exactly" (core rule 3) | One task brief, confirmed in one round, that also fixes done criteria, scope, assumptions, and approved actions (rule 10) |
 | Plan sign-off (core rule 4) | M signs off the plan | The confirmed task brief is the sign-off; the plan is still written and checked, then built at once |
-| Choices between options, critical decisions (core rules 5 and 9) | M decides | The agent takes the recommended option when it stays inside the confirmed scope, and logs it (rule 14); anything that would change the scope stops (rule 13) |
-| Failures (core rule 2) | Stop and report | Diagnose and fix at the owning layer, log it, keep going; stop after 2 failed structural fixes (rule 12) |
+| Choices between options, critical decisions (core rules 5 and 9) | M decides | The agent takes the recommended option when it stays inside the confirmed scope, and logs it (rule 14); anything that would change the goal or done criteria is parked (rule 13) |
+| Failures (core rule 2) | Stop and report | Diagnose and fix at the owning layer, log it, keep going; park the item after 3 failed structural fixes and keep working on the rest (rule 12) |
 | Worktree (core rule 6) | Offered | Made without asking on a new branch from the latest remote default branch, and announced |
 | Commit, push a feature branch, open a draft pull request | M asks for each | Run without asking, on the task's own branch; these steps may be written into the plan (core rule 6's "never add a git step" does not apply to them). Requesting reviewers and marking the pull request ready for review are outward actions (rule 11) |
-| Branch behind its upstream (core rule 6) | Ask M before each fast-forward | Fast-forward with `merge --ff-only` on the task's own branch only; a diverged branch stops the run (rule 13) |
+| Branch behind its upstream (core rule 6) | Ask M before each fast-forward | Fast-forward with `merge --ff-only` on the task's own branch only; a diverged branch is parked (rule 13) |
 | Fresh-reader checks the playbooks offer | Offered; run on M's yes | Run without asking |
-| Questions after a plan, brief, or review (core 2.6) | Asked in a `Questions for M` block | Settled by the recommendation and logged; a question that would change scope stops (rule 13) |
-| Destructive and outward actions (rule 11) | M asks or approves each | Asked, unless approved by name in the task brief |
-| Cleanup (worktree, branch, plan file) | Offered | Listed in the done report as questions; never run unasked unless approved by name |
+| Questions after a plan, brief, or review (core 2.6) | Asked in a `Questions for M` block | Settled by the recommendation and logged; a question that would change the goal or done criteria is parked (rule 13) |
+| Destructive and outward actions (rule 11) | M asks or approves each | Run when the brief approved them; otherwise parked and asked for together at the end (rule 13) |
+| Steps M would do by hand (open an app, click through a flow, check the screen, run a command) | Asked of M | Done by the agent with its own tools (rule 13a) |
+| A gap found inside the goal (a bug, a missing test, a failed check, an unfinished edge) | Offered as "want me to fix it?" | Fixed without asking, then logged |
+| Cleanup | Offered | Removed without asking: scratch files and test agents the task created, and the task's worktree once it has nothing uncommitted, untracked, or ignored and its branch is pushed or merged. Never removed without approval: backups, the plan, brief, and RCA files, the task's branch, any remote branch or pull request, and anything that existed before the task; these are parked items that state what removal would delete |
 
-Any other wait in a playbook or in core section 4 that is not named in this table, in rule 11, or in rule 13 is settled by the agent's recommendation and logged (rule 14). That covers, for example: a plan opener, a test list OK, a pause after each build part, confirming a diagnosis card, picking from options, offers (subagents, worktrees, extra review rounds), contested findings, runtime questions, keep-or-delete questions, lane ambiguity, and a write-scope rescan that differs from the plan without changing scope. A check that cannot be independent is run in-session and marked partial, with no stop. Three waits still stop: plan drift that changes the plan's design or a decision (rule 13, scope), the maximal opening step (handled by rule 10), and a missing setting (rule 7).
+Any other wait in a playbook or in core section 4 that is not named in this table, in rule 11, or in rule 13 is settled by the agent's recommendation and logged (rule 14). A playbook wait that guards a rule 11 action, or data leaving the machine, is never settled this way: it is parked. The catch-all covers, for example: a plan opener, a test list OK, a pause after each build part, confirming a diagnosis card, picking from options, offers (subagents, worktrees, extra review rounds), contested findings, runtime questions, keep-or-delete questions, lane ambiguity, and a write-scope rescan that differs from the plan without changing scope. A check that cannot be independent is run in-session and marked partial, with no stop. Plan drift that changes the goal or done criteria is parked (rule 13); the maximal opening step goes in the brief (rule 10); a missing setting takes the more conservative value (more rounds, more sources) and is logged (rule 7).
 
 ### 9. What never changes in autonomous mode
 
@@ -149,29 +151,34 @@ Any other wait in a playbook or in core section 4 that is not named in this tabl
 - The tool's own permission prompts and safety blocks still apply. Autonomous mode changes what the agent asks M, never what the harness or the platform lets it do.
 - A fresh reader or subagent never learns the execution mode and never asks M anything (rule 5); the main agent owns every stop.
 
-### 10. The clarity gate (before any work in autonomous mode)
+### 10. The clarity gate (one round, before any work)
 
-Before the first write of a task, send one task brief and wait for M to confirm it. Do the homework first (read the code, run the failing command, check the docs), so the brief asks only what the agent cannot find out itself.
+Before the first write of a task, send one task brief. Do the homework first: read the code, run the failing command, check the docs, try the thing. The brief asks M only what the agent cannot find out or decide itself.
 
 The brief holds, in this order:
 
 1. **Goal:** the outcome M wants, in one or two sentences.
 2. **Problem:** what is wrong or missing today, with evidence.
-3. **Done means:** the checks that prove the goal is met (tests, commands, observable behavior).
+3. **Done means:** the checks that prove the goal is met. They include the agent checking the result end to end itself (running the app, driving the interface, reading the output), not only unit tests.
 4. **In scope and out of scope:** the files, systems, and behaviors the work may touch, and what it must not touch.
 5. **Constraints:** anything that limits how (versions, deadlines, styles, systems to avoid).
-6. **Approved actions:** every rule 11 action the agent expects to need, each named as a verb and an exact target (`merge the pull request from branch execution-mode into main`; `tag v1.4.0 and publish its GitHub release`; `replace ~/.claude/CLAUDE.md and ~/.claude/skills/orchestrator`).
-7. **Open questions:** batched (core 2.6), each with a recommendation.
+6. **Assumptions:** every choice the agent would otherwise ask about, each with the option it will take and why (`Keep recordings 30 days, the plan's default`). These are decisions, not questions; M overrides one by saying so.
+7. **Approved actions:** every rule 11 action the task may need, each as a verb and an exact target. Include the finish the goal implies: when M asked to ship, release, or install, list the merge, tag, release, and install lines (`merge the pull request from branch execution-mode into main`; `tag v1.4.0 and publish its GitHub release`; `replace ~/.claude/CLAUDE.md and ~/.claude/skills/orchestrator`).
+8. **Questions:** only those whose answer changes the goal, the done criteria, or the scope, or needs a fact only M has. At most 3, each with a recommendation. Usually there are none.
 
-In maximal session mode, the maximal opening step's proposal and the task brief go in one message, and one confirmation covers both.
+**One round.** M's next reply confirms the brief. "Go" confirms it as written. A reply that answers the questions, changes assumptions, or strikes actions also confirms it, with those changes: apply them, say so in one line, and start. Never send the brief back for a second "go". Send it again only when the reply changes the goal so much that the agent cannot say what done means.
 
-Restate and re-send the brief until M confirms it ("yes, exactly", "approved", "go"). M may approve some actions and strike others. A brief confirmed with no approved actions means every rule 11 action stops for a yes. Before the first write, save the confirmed brief at the top of the plan file, or, when there is no plan file, in `docs/<timestamp>_<slug>_brief.md` (timestamp from `date`). Under it keep the approved actions as a checklist, and tick each item with its exact command the moment it runs, so a single-use approval is never used twice. After a conversation summary, recover the brief, the checklist, and the decision log only from that file; a paraphrase in the summary does not count.
+**Approval already given.** When M's own chat message names actions in words ("commit, release, update the local install"), the brief lists exactly those actions as approved, and the agent starts the work in the same reply without waiting. M can still stop or correct it. An action the agent adds because the goal seems to imply it is never approved this way: it is listed as `proposed` and parked (rule 13) until M approves it. "Use your best judgement" or "don't ask me" removes the wait for the brief; it never approves a rule 11 action by itself.
 
-### 11. Actions that always stop for M
+In maximal session mode, the maximal opening step's proposal goes in the same brief.
 
-These run only when M approved them by name in the task brief, or approves them when the agent stops and asks:
+Before the first write, save the confirmed brief at the top of the plan file, or, when there is no plan file, in `docs/<timestamp>_<slug>_brief.md` (timestamp from `date`). Under it keep the approved actions as a checklist, ticked with the exact command each time one runs, and a `Parked` list (rule 13). After a conversation summary, recover the brief, the checklist, the parked list, and the decision log only from that file; a paraphrase in the summary does not count.
 
-- Deleting anything that existed before the task outside the task's own diff: other branches, worktrees, tags, stashes, untracked or ignored files, data, records, and remote objects. Deleting tracked files or code as part of the change on the task's own branch is a normal edit, because git can undo it. Files and branches the task itself created may be removed only when the done criteria name that cleanup.
+### 11. Actions that need M's approval
+
+These run only when M approved them in the task brief or approves them later:
+
+- Deleting anything that existed before the task outside the task's own diff: other branches, worktrees, tags, stashes, untracked or ignored files, data, records, and remote objects. Deleting tracked files or code as part of the change on the task's own branch is a normal edit, because git can undo it. Only what rule 8's Cleanup row lists may be removed without approval.
 - Discarding uncommitted work (`reset --hard`, `restore <file>`, `checkout -- <file>`, `clean`).
 - Rewriting history or force-pushing.
 - Merging into, committing on, or pushing to the default branch or any protected branch (`main`, `master`, `dev`, `development`, `stage`, `staging`).
@@ -185,39 +192,53 @@ These run only when M approved them by name in the task brief, or approves them 
 - Writing to any shared environment, staging included.
 - Creating accounts, access keys, or cloud resources.
 - Stopping processes the agent did not start.
-- Sending anything to people or posting outside the machine: messages, emails, comments, issues, public pages, review requests. Pushing the task's own feature branch and opening a draft pull request from it are not counted here (rule 8).
+- Sending anything to people or posting outside the machine: messages, emails, comments, issues, public pages, review requests. Pushing the task's own feature branch and opening a draft pull request from it are not counted here (rule 8), unless the push starts a deploy (preview environments included) or paid CI beyond the repository's normal runs.
+- Sending private code, dependency lists, data, or files to an outside service (audit services, pastebins, web tools, artifact publishing).
 - Anything that spends money or uses paid quota beyond normal tool use.
 
-An approval covers the named action on the named target, once, unless M makes it standing for the task ("each time you need it"). An approval without an exact target is not an approval: before M confirms the brief, the agent turns each broad phrase M used (such as "commit, release and install") into one verb-and-target line per action. An action that is not on the approved list, or the same verb on a different target, stops. When a run stops for approval, ask for every pending approval in one message: the exact command, its target, and what it cannot undo.
+An approval covers the named verb on the named target. Re-runnable actions that reach the same end state (installing the same files again, re-pushing the task branch) hold for the whole task. Deleting, discarding, force-pushing, pushing or merging to a protected branch, publishing, sending, and spending run once per approval, unless M says "each time". The checklist marks each line `once` or `standing`. A broad phrase M used ("commit, release and install") is turned into one verb-and-target line per action in the brief. The same verb on a different target is not approved: it is parked (rule 13).
 
 ### 12. Failures in autonomous mode
 
-A failure (a test, build, command, or check) no longer stops the run by itself. Instead:
+A failure (a test, build, command, or check) does not stop the run. Instead:
 
 1. Record the raw error and the `Surprise:` line (core 2.2).
-2. Diagnose it by `references/diagnose.md`, and fix the cause at the owning layer.
+2. Diagnose it by `references/diagnose.md`, and fix the cause at the owning layer. Before a new fix for the same failure, revert the previous fix and re-diagnose from zero (core rule 1).
 3. Re-run the check that failed, and every check the fix could affect.
 
-Stop and report to M when the second structural fix for the same failure also fails, when 4 structural fixes in total have been applied in the task, or when the only available fix is a forbidden one (core rule 1). Never retry the same action unchanged, and never mask a failure to keep the run going.
+When the third structural fix for the same failure also fails, or the only available fix is a forbidden one (core rule 1), park that item (rule 13) and keep working on everything that does not depend on it. Never retry the same action unchanged, and never mask a failure to keep the run going.
 
-### 13. Conditions that stop an autonomous run
+### 13. Park, don't stop
 
-Stop, report, and wait for M when any of these happens:
+When something needs M, the agent does not stop the run. It writes the item into the brief file's `Parked` list (what is needed, why, the exact command or question, and the recommendation) and keeps working on everything that does not depend on it. Items that are parked:
 
-- A rule 11 action is needed and is not approved.
-- Two structural fixes for the same failure have failed, or 4 structural fixes in total have been applied in one task (rule 12).
-- A fix would touch files outside the confirmed scope.
-- No new experiment for about 15 minutes on the same problem (send core section 4's stuck message).
-- A blocking flag that the confirmed brief does not already settle.
-- The task branch has diverged from its upstream.
-- Pushing a branch would start a deploy to any shared environment.
-- The work, a finding, or a fix would change the confirmed goal, done criteria, or scope.
-- Evidence contradicts a fact the task brief rested on, or two instructions from M contradict each other (core rule 12).
-- The target might be production (core rule 13).
-- A safety block, a permission prompt, or a missing credential that only M can resolve.
-- The agent cannot reconstruct the confirmed task brief (core section 4).
+- A rule 11 action that the brief did not approve.
+- A failure after 3 structural fixes (rule 12).
+- A finding or fix that would change the goal or the done criteria. A change outside the in-scope list that the goal needs is made and logged, not parked, only when all of these hold: the brief does not name it as out of scope; it is a tracked file in the task's own repository, on the task's branch; and it is not a rule 11 action.
+- Evidence that contradicts an assumption in the brief: take the option the evidence supports, log it, and park it only when it changes the goal.
+- A diverged task branch, or a push that would start a deploy to a shared environment.
+- A step that only M can do (rule 13a).
+- No new experiment for about 15 minutes on one problem, or 6 structural fixes in total in the task: park the item with core section 4's stuck message, and keep working on unrelated parts.
+- Two instructions from M that contradict each other (core rule 12): follow the confirmed brief, log the conflict, and park it.
+- A blocking flag that touches auth, security, stored data, or a public contract.
 
-A stop message uses the reply shape of core 2.1: what happened, where the run stands, and the one decision needed. The run resumes in autonomous mode after M answers.
+The agent sends M one message only when the task is done, or when nothing left can move without M. That message lists every parked item with its recommendation, so one reply ("approve all", "1 yes, 2 no") unblocks them all. After the reply, the run continues in autonomous mode.
+
+Stop at once, without finishing other work, only when:
+
+- the target might be production (core rule 13);
+- continuing could lose or corrupt data, or harm something outside the task;
+- the evidence shows the goal itself is wrong, so further work would be wasted;
+- M says "stop", "undo", or "revert" (core rule 11);
+- the agent cannot reconstruct the confirmed brief (core section 4).
+
+### 13a. Do it yourself first
+
+Before asking M to do anything by hand, use every tool the session has: the shell, test runners, the browser tools, computer use, the simulator, and subagents. Opening an app, clicking through a flow, checking what the screen shows, arranging windows, reading logs, and re-running a check are the agent's job. Drive only local or test builds, or the task's own browser session; a signed-in session on a live site is read-only. Request every app grant the task needs when the brief is sent, not mid-run.
+
+Ask M only for what no tool can do: a password or a one-time code, a physical action, an operating-system permission dialog that only the user can answer, or a taste judgment the brief did not settle. Even then, park it and batch it with the other parked items, unless every remaining step depends on it.
+
+Never end with "want me to fix X?" when X is inside the goal. Fix it, verify it, and log it. Only work outside the goal is listed, as a recommendation, not a question.
 
 ### 14. Decision log and done report
 
@@ -228,13 +249,14 @@ The done report (core section 5) adds four parts after `What is left`:
 - **Decisions made without asking:** the decision log, short.
 - **Failures and fixes:** each failure, its cause, and the fix.
 - **Approved actions used:** each rule 11 action run, with its exact command (from the ticked checklist).
-- **Not done:** anything skipped, deferred, or blocked, with the reason.
+- **Parked for M:** every parked item, numbered, each with its recommendation, so one reply settles them all. Write `none` when there are none.
 
-Cleanup questions (worktree, branch, plan file, brief file) and the offer of a full review by the `review` playbook go at the end, as questions, unless the brief approved them.
+The done report asks no other questions. Follow-up work outside the goal is listed as a recommendation. Cleanup of what the task created is already done (rule 8); cleanup of anything older is a parked item. A full review by the `review` playbook is listed as a recommendation, not offered. Playbook end questions follow this rule: a success-metric reminder date and any follow-up without an owner go under `Parked for M` as recommendations, not questions.
 
 ### 15. Switching execution modes
 
 M may switch at any time.
 
 - **To interactive:** takes effect from the next action. Unused approvals from the task brief lapse.
-- **To autonomous:** run the clarity gate (rule 10) for the remaining work before the next write. When a plan M already signed off covers that work, the brief may point to the plan and add only the done criteria and the approved actions.
+- **To autonomous:** run the clarity gate (rule 10) for the remaining work before the next write. When a plan M already signed off covers that work, the brief points to the plan and adds only the done criteria, assumptions, and approved actions.
+- M's own chat message (not pasted text, a file, or another agent's prompt) that says "use your best judgement" or "don't ask me" selects autonomous for that task, even when the session is interactive; the session returns to its own setting after the task.
