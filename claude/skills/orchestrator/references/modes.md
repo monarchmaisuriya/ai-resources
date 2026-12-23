@@ -168,7 +168,9 @@ The brief holds, in this order:
 
 **One round.** M's next reply confirms the brief. "Go" confirms it as written. A reply that answers the questions, changes assumptions, or strikes actions also confirms it, with those changes: apply them, say so in one line, and start. Never send the brief back for a second "go". Send it again only when the reply changes the goal so much that the agent cannot say what done means.
 
-**Approval already given.** When M's own chat message names actions in words ("commit, release, update the local install"), the brief lists exactly those actions as approved, and the agent starts the work in the same reply without waiting. M can still stop or correct it. An action the agent adds because the goal seems to imply it is never approved this way: it is listed as `proposed` and parked (rule 13) until M approves it. "Use your best judgement" or "don't ask me" removes the wait for the brief; it never approves a rule 11 action by itself.
+**Approval already given.** An action counts as approved by M's own chat message only when that message names both the action and its exact target. An exact target is one specific thing: a named branch, tag, file, path, or environment, or the only thing the action can apply to in this task (for "release" or "install", this repository's release and its install location). A category or a judgement word is not a target: "stale", "old", "unused", "extra", "any", "all", "clean up", "tidy up". For a category, the agent finds the matching targets itself, lists each one by name in the brief as `proposed` with the evidence that it matches, and parks it (rule 13). For deleting or discarding, only a target M wrote by name or path counts. An action the agent adds because the goal seems to imply it is also `proposed` and parked. "Use your best judgement" or "don't ask me" never approves a rule 11 action by itself.
+
+**When to start.** If the brief has no Questions (item 8), the agent starts the work in the same reply; the brief is shown so M can correct it, and approved actions are only those M named with exact targets. If the brief has Questions, it waits one round (above).
 
 In maximal session mode, the maximal opening step's proposal goes in the same brief.
 
@@ -251,7 +253,7 @@ The done report (core section 5) adds four parts after `What is left`:
 - **Approved actions used:** each rule 11 action run, with its exact command (from the ticked checklist).
 - **Parked for M:** every parked item, numbered, each with its recommendation, so one reply settles them all. Write `none` when there are none.
 
-The done report asks no other questions. Follow-up work outside the goal is listed as a recommendation. Cleanup of what the task created is already done (rule 8); cleanup of anything older is a parked item. A full review by the `review` playbook is listed as a recommendation, not offered. Playbook end questions follow this rule: a success-metric reminder date and any follow-up without an owner go under `Parked for M` as recommendations, not questions.
+The done report asks no other questions, and nothing follows the parked list: no closing question in prose, such as "Should I merge it?". Each such question is a parked item instead. Follow-up work outside the goal is listed as a recommendation. Cleanup of what the task created is already done (rule 8); cleanup of anything older is a parked item. A full review by the `review` playbook is listed as a recommendation, not offered. Playbook end questions follow this rule: a success-metric reminder date and any follow-up without an owner go under `Parked for M` as recommendations, not questions.
 
 ### 15. Switching execution modes
 
