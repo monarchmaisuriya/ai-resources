@@ -33,4 +33,10 @@ A collection of reusable instructions, skills, and working playbooks for AI-assi
 3. Read that playbook and the references it requests before starting work.
 4. Keep the orchestrator directory structure intact so relative reference paths continue to resolve.
 
+## Sharing with Codex and OpenCode
+
+- **Rules and skills:** Codex reads `~/.codex/AGENTS.md`, a symlink to `~/.claude/CLAUDE.md`, and the orchestrator skill through a symlink in `~/.agents/skills`.
+- **MCP servers:** `python3 scripts/sync-mcp.py` shows how the Codex and OpenCode MCP lists differ from Claude Code's (`~/.claude.json`); `--apply` writes the changes, with a backup of each file. Run it after adding, changing, or removing an MCP server in Claude Code. Sign-ins do not copy: sign in once per tool (`codex mcp login <name>`, `opencode mcp auth <name>`).
+- **Tests:** `python3 -m unittest scripts/test_sync_mcp.py`.
+
 This repository is a resource library, not a standalone application. Review instructions before incorporating them into an agent's configuration.
