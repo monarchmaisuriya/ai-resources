@@ -190,20 +190,29 @@ def plan(current, wanted, managed):
     return report
 
 
-def write_atomic(path, text, backup_dir, label):
-    stamp = time.strftime("%Y%m%d-%H%M%S")
+def back_up(path, backup_dir, label, stamp):
+    """Copy path into backup_dir and prove the copy is there and complete."""
     backup = os.path.join(backup_dir, f"{label}-before-mcp-sync-{stamp}{os.path.splitext(path)[1]}")
-    shutil.copy2(path, backup)
+    try:
+        os.makedirs(backup_dir, mode=0o700, exist_ok=True)
+        shutil.copy2(path, backup)
+        if os.path.getsize(backup) != os.path.getsize(path):
+            raise OSError(f"backup is {os.path.getsize(backup)} bytes, original is {os.path.getsize(path)}")
+    except OSError as e:
+        raise MirrorError(f"could not back up {path} to {backup}: {e}; nothing written")
+    return backup
+
+
+def write_atomic(path, text):
     mode = os.stat(path).st_mode & 0o777
     tmp = path + ".mcp-sync-tmp"
     with open(tmp, "w") as f:
         f.write(text)
     os.chmod(tmp, mode)
     os.replace(tmp, path)
-    return backup
 
 
-def sync_codex(path, servers, previous, apply, backup_dir):
+def sync_codex(path, servers, previous, apply):
     text = open(path).read()
     old = tomllib.loads(text)
     current = old.get("mcp_servers", {})
@@ -220,11 +229,11 @@ def sync_codex(path, servers, previous, apply, backup_dir):
         kept = {n: v for n, v in current.items() if n not in managed}
         if new.get("mcp_servers") != {**kept, **wanted}:
             raise MirrorError("codex: written servers do not match the mirror; nothing written")
-        report["backup"] = write_atomic(path, new_text, backup_dir, "codex-config")
+        report["new_text"] = new_text
     return report, set(wanted)
 
 
-def sync_opencode(path, servers, previous, apply, backup_dir):
+def sync_opencode(path, servers, previous, apply):
     text = open(path).read()
     try:
         old = json.loads(text)
@@ -240,11 +249,11 @@ def sync_opencode(path, servers, previous, apply, backup_dir):
         for n in managed:
             target.pop(n, None)
         target.update({n: wanted[n] for n in sorted(wanted)})
-        report["backup"] = write_atomic(path, json.dumps(new, indent=2, ensure_ascii=False) + "\n", backup_dir, "opencode-config")
+        report["new_text"] = json.dumps(new, indent=2, ensure_ascii=False) + "\n"
     return report, set(wanted)
 
 
-def main(argv=None):
+def build_parser():
     home = os.path.expanduser("~")
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--apply", action="store_true", help="write the changes (default: dry run)")
@@ -252,17 +261,29 @@ def main(argv=None):
     p.add_argument("--codex-config", default=os.path.join(home, ".codex", "config.toml"))
     p.add_argument("--opencode-config", default=os.path.join(home, ".config", "opencode", "opencode.jsonc"))
     p.add_argument("--state", default=os.path.join(home, ".config", "ai-resources", "mcp-mirror.json"))
-    p.add_argument("--backup-dir", default=os.path.join(home, ".Trash"))
-    a = p.parse_args(argv)
+    p.add_argument("--backup-dir", default=os.path.join(home, ".config", "ai-resources", "backups"))
+    return p
+
+
+def main(argv=None):
+    a = build_parser().parse_args(argv)
+    paths = {"codex": a.codex_config, "opencode": a.opencode_config}
 
     claude = json.load(open(a.claude_config)).get("mcpServers", {})
     servers = {n: s for n, s in claude.items() if n not in SKIP}
     state = json.load(open(a.state)) if os.path.exists(a.state) else {}
     try:
         results = {
-            "codex": sync_codex(a.codex_config, servers, set(state.get("codex", [])), a.apply, a.backup_dir),
-            "opencode": sync_opencode(a.opencode_config, servers, set(state.get("opencode", [])), a.apply, a.backup_dir),
+            "codex": sync_codex(a.codex_config, servers, set(state.get("codex", [])), a.apply),
+            "opencode": sync_opencode(a.opencode_config, servers, set(state.get("opencode", [])), a.apply),
         }
+        # Every backup is made and checked before any target is written.
+        stamp = time.strftime("%Y%m%d-%H%M%S")
+        changed = [t for t, (report, _) in results.items() if "new_text" in report]
+        for t in changed:
+            results[t][0]["backup"] = back_up(paths[t], a.backup_dir, f"{t}-config", stamp)
+        for t in changed:
+            write_atomic(paths[t], results[t][0].pop("new_text"))
     except MirrorError as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
