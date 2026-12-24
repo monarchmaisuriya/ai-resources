@@ -97,6 +97,41 @@ class SyncTest(unittest.TestCase):
         self.run_sync("--apply")
         self.assertEqual(before, (open(self.paths["codex"]).read(), open(self.paths["opencode"]).read()))
 
+    def test_backup_kept_and_matches_original(self):
+        self.run_sync("--apply")
+        backups = sorted(f for f in os.listdir(self.dir) if "-before-mcp-sync-" in f)
+        self.assertEqual(len(backups), 2)
+        codex_backup = next(f for f in backups if f.startswith("codex-config"))
+        self.assertEqual(open(os.path.join(self.dir, codex_backup)).read(), CODEX)
+
+    def test_default_backup_dir_is_not_trash(self):
+        default = sync_mcp.build_parser().get_default("backup_dir")
+        self.assertNotIn(".Trash", default)
+        self.assertTrue(default.endswith(os.path.join("ai-resources", "backups")))
+
+    def test_failed_backup_writes_nothing(self):
+        blocker = os.path.join(self.dir, "not-a-dir")
+        open(blocker, "w").write("x")
+        code = sync_mcp.main(["--claude-config", self.paths["claude"], "--codex-config", self.paths["codex"],
+                              "--opencode-config", self.paths["opencode"], "--state", self.paths["state"],
+                              "--backup-dir", blocker, "--apply"])
+        self.assertEqual(code, 1)
+        self.assertEqual(open(self.paths["codex"]).read(), CODEX)
+        self.assertEqual(self.opencode(), OPENCODE)
+
+    def test_no_target_written_when_second_backup_fails(self):
+        real_copy = sync_mcp.shutil.copy2
+        def copy_then_fail_on_opencode(src, dst):
+            if "opencode" in os.path.basename(dst):
+                raise OSError("disk full")
+            return real_copy(src, dst)
+        sync_mcp.shutil.copy2 = copy_then_fail_on_opencode
+        try:
+            self.assertEqual(self.run_sync("--apply"), 1)
+        finally:
+            sync_mcp.shutil.copy2 = real_copy
+        self.assertEqual(open(self.paths["codex"]).read(), CODEX)
+
     def test_rejects_mixed_variable(self):
         bad = json.loads(json.dumps(CLAUDE))
         bad["mcpServers"]["remote-token"]["headers"]["Authorization"] = "Bearer ${TOKEN}"
