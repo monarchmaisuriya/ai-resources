@@ -125,7 +125,7 @@ When a page is shown (rung 1 of the visual ladder below), the tables and diagram
 
 **Visual ladder.** M is a visual learner: when a picture would make something clearer, show it (the first bullet below says where). When one is used, it takes the highest rung that works. Before the first visual of a session, list by name the display tools this session has.
 
-1. **Rendered HTML:** a page, widget, or inline SVG (a drawing written as markup) that a tool displays to M. Use it whenever you can name the tool that shows it: in the Claude desktop app, `mcp__visualize__show_widget`; in Paseo, `html_render` from the `morphise_pages` server; or a file preview or browser pane. A tool that publishes to a link (the `claude-artifacts` server) is rung 1 only after M says yes, because it uploads the content.
+1. **Rendered HTML:** a page, widget, or inline SVG (a drawing written as markup) that a tool displays to M. Use it whenever you can name the tool that shows it: in the Claude desktop app, `mcp__visualize__show_widget`; in Paseo, `html_render` from the `morphise_pages` server; or a file preview or browser pane. A tool that publishes to a link (the `claude-artifacts` server) is rung 1 only after M says yes, because it uploads the content. An agent with none of these tools (Codex in a terminal, for example) starts at rung 2 or 3.
 2. **Mermaid** (a text language that a viewer turns into a diagram), in a fenced `mermaid` block. Use it when rung 1 is not available and the surface is known to render Mermaid, for example a Markdown preview that supports it.
 3. **ASCII diagram** in a code fence. Use it when neither rung above is available, or when you cannot tell.
 
