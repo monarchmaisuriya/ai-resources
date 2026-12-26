@@ -49,7 +49,7 @@ Then add the active mode body below.
 
 The file's order is: the metadata lines, the mode body (which ends with Sources), then `## Method`, then `## Independent check`; a later `## Review` section, if any, follows it. `## Method` holds the known/unknown table, where you searched, the search terms, how sources were chosen and left out, and the time-box used. When trials were run, it also holds, for each one, the environment, the dataset, the workload, the baseline, the units, the number of runs and their spread, any warm-up, known confounders, the raw results, and the commands. Under `## Independent check`, write `(written after the check stops)` until the check is done.
 
-Ask whether to delete or keep the file once it is no longer needed: in find out, when M accepts the answer; in explore options, when the plan built from the pick exists or M says no plan will follow. In both cases, never delete it on your own and never leave it unmentioned.
+Ask whether to delete or keep the file once it is no longer needed: in find out, when M accepts the answer; in explore options, when M says no plan will follow, or drops the plan. When a plan follows, do not ask: the brief's deletion is a line of the closing list in `references/build.md`. In every case, never delete it on your own and never leave it unmentioned.
 
 > Research is done. Delete `docs/2026-09-07-1730_auth-session-store_research.md`, or keep it?
 

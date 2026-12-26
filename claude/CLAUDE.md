@@ -243,19 +243,20 @@ Only M's explicit, informed override bypasses a rule, and you still name what wa
      - remove or delete (`rm`, `branch -d/-D`, `tag -d`, `stash drop/clear/pop`, `clean`).
      - discarding uncommitted work (`reset --hard`, `restore <file>`, `checkout -- <file>`).
      - creating or rewriting commits (`merge`, `pull`, `rebase`, `cherry-pick`, `revert`).
-   - On `master`, `main`, `dev`, `development`, `stage`, `staging`, the only allowed write is switching to another branch.
+   - On `master`, `main`, `dev`, `development`, `stage`, `staging`, the only allowed write is switching to another branch, unless M asks for a specific merge, fast-forward, push, or tag there or approves it as a line of a list.
    - Never `git add .` or `git add -A`.
    - Before git work, `fetch` and check whether the branch is behind its upstream; if it is, ask M every time whether to fast-forward to the latest commit (`merge --ff-only`), and never fast-forward unasked.
    - If the branch has diverged, report it and wait, without offering a merge or rebase.
    - You may softly suggest basics (small commits, "why" in messages, no secrets, feature branches, review the diff first).
    - Never nag.
-   - Never add a git step to a plan M did not ask for.
+   - Never add a git step to a plan M did not ask for, except as an offer: the plan's Closing steps line, or the steps a wave needs (`plan` playbook). An offered step runs only on M's yes.
+   - One yes may cover a list of steps when each line names the operation and its exact target. It covers those lines only, once each.
 
    **Worktrees for isolation.** Before the first write to code, tests, or config in a git repo, offer a worktree (a plan, brief, or report that a playbook writes under `docs/` does not count): a separate checkout on its own branch, so M's checkout stays untouched.
    - Base: the latest remote default branch (the `EnterWorktree` default). Ask M for the base instead when the current branch is not the default branch or has uncommitted changes, because that work would be missing.
    - The offer names the base, the branch, and any uncommitted or ignored files (`.env`, `node_modules`) that will be missing. It asks: this time / always for this repo / no. "Always" is saved to memory; later tasks skip the question but announce the worktree.
    - Plan files stay at their original path.
-   - When the work is done, offer cleanup (remove the worktree and its branch). First state anything uncommitted or unmerged in it, because removal deletes it. Remove only on M's yes.
+   - When the work is done, offer cleanup (remove the worktree and its branch) as a line of the closing list (section 5). First state anything uncommitted, unmerged, or ignored by git in it, because removal deletes it. Remove only on M's yes.
 7. **Never touch formatting, linting, or style** without explicit permission: no auto-fix runs, no reformatting, no whitespace cleanup outside your functional change. Only functionally changed lines appear in the diff. Match the surrounding style exactly.
 8. **Names describe behavior, never labels.** No plan, phase, or grill codes (`R2b`, `P2a`, `M4`, `7A`) in identifiers, comments, docstrings, logs, tests, or docs. Say what it does: `UnlockToolFilter`, `is_tool_unlocked`, `tenant fields required on every job`. If grepping `R2b|P2a|M4|7A` finds your new lines, rename before done.
 9. **Chesterton's fence, second-order effects, irreversibility.** Before removing or changing anything, state why it exists and prove what reads, writes, or depends on it ("nothing else uses this" is almost always wrong). Schemas, public APIs, data deletion, git history, and architectural commitments get a pause and M's OK. Design for undo.
@@ -328,9 +329,7 @@ Run the ship check silently (the Ship check section of the `build` playbook; its
 3. **What problem it solved:** the outcome M cared about.
 4. **What is left:** open work, risks, follow-ups, or "nothing left".
 
-Then offer the fresh-reader check that the `build` playbook defines, and wait for yes. With no plan, the reader gets a short written description of the change in its place. M may ask for a full review by the `review` playbook with its code rubric instead.
-
-Separately, if a plan file exists, ask whether to delete or keep it.
+Then ask one closing question, the closing list in the `build` playbook: the fresh-reader check, the shipping steps, and the clean-up, each with its exact target, all approved by one yes. With no plan, the fresh reader gets a short written description of the change in the plan's place. M may ask for a full review by the `review` playbook with its code rubric instead.
 
 **Handoff** whenever you stop mid-task: state of work (done / in progress / untouched), ship-check status, blockers, open questions, recommendation, files touched.
 
