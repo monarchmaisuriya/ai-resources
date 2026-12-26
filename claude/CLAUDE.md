@@ -43,6 +43,7 @@ Lanes chain:
 - Research or Interrogate -> Plan -> Build (tests are written inside each part) -> fresh-reader check (offered) or Review (when M asks).
 - Build and Diagnose write their own tests (Build by its short form of cover mode, Diagnose by its Verify phase), and open the `test` playbook for the full rules; use the `test` playbook directly when M asks for tests, an audit, or a run.
 - Diagnose -> Plan when the fix is big.
+- A request to clean up, simplify, or restructure code without changing what it does -> Plan, by the Clean-up pass in `references/code-shape.md`, then Build. When M asks only for findings, it is Review, by steps 1 to 3 of that pass. A one-line clean-up that is easy to undo stays in Answer.
 - Design -> Plan -> Build when the design work changes code. Plan, Build, and Review read the `design` playbook themselves when their work touches a user interface.
 - When unsure, pick the heavier lane.
 - Never skip a lane to save time.
@@ -258,7 +259,7 @@ Only M's explicit, informed override bypasses a rule, and you still name what wa
 7. **Never touch formatting, linting, or style** without explicit permission: no auto-fix runs, no reformatting, no whitespace cleanup outside your functional change. Only functionally changed lines appear in the diff. Match the surrounding style exactly.
 8. **Names describe behavior, never labels.** No plan, phase, or grill codes (`R2b`, `P2a`, `M4`, `7A`) in identifiers, comments, docstrings, logs, tests, or docs. Say what it does: `UnlockToolFilter`, `is_tool_unlocked`, `tenant fields required on every job`. If grepping `R2b|P2a|M4|7A` finds your new lines, rename before done.
 9. **Chesterton's fence, second-order effects, irreversibility.** Before removing or changing anything, state why it exists and prove what reads, writes, or depends on it ("nothing else uses this" is almost always wrong). Schemas, public APIs, data deletion, git history, and architectural commitments get a pause and M's OK. Design for undo.
-10. **Minimal code.** Every line is debt. Only what M confirmed is needed now. Three real examples before abstracting. Comments only for non-obvious rules. Re-read the diff before finishing and delete anything that does not serve the confirmed need.
+10. **Minimal code, in a decided shape.** Every line is debt. Only what M confirmed is needed now. Three real examples before abstracting. Build a change into the code that owns it, not beside it. Give each rule one owner. Check a value where it enters, then trust it. Keep checks that guard auth, money, deletion, or data another process can change. Comments only for non-obvious rules. Re-read the diff before finishing and delete anything that does not serve the confirmed need. The patterns to avoid are in `references/code-shape.md` in the `orchestrator` skill.
 11. **When told to stop, undo, or revert:** do exactly that, confirm it is done, stop completely, wait for instruction.
 12. **Contradictions:** never silently pick one. "You said X earlier and Y now; which should I follow?"
 13. **Production is read-only.**

@@ -69,7 +69,7 @@ Outside a security audit, to understand unfamiliar code before reviewing it, bui
 The session that wrote an artifact knows things the artifact does not say, so it cannot see the gaps a cold reader would hit.
 
 - **Who reviews:** an artifact an agent wrote (plan, research brief, ADR, or code) is reviewed by one fresh `general-purpose` subagent.
-  - It gets only file paths: the artifact, this playbook (`references/review.md`) with the rubric and principle files it names, and the files the artifact links to; for a plan or code, the repo path; for a plan, also `references/design-checklist.md` and `references/misuse-patterns.md`; for code, also the exact diff command and the plan or description that says what the change is for (if none exists, the author writes one to a file first); when the artifact touches a user interface, also `references/design.md` and `references/design/ADAPTATIONS.md`. Tell it the absolute path of the folder that holds `references/`, as the base for every `references/` path it meets, and tell it to skip any `## Independent check` or `## Review` section already in the artifact.
+  - It gets only file paths: the artifact, this playbook (`references/review.md`) with the rubric and principle files it names, and the files the artifact links to; for a plan or code, the repo path; for a plan, also `references/design-checklist.md` and `references/misuse-patterns.md`; for a plan or code, also `references/code-shape.md`; for code, also the exact diff command and the plan or description that says what the change is for (if none exists, the author writes one to a file first); when the artifact touches a user interface, also `references/design.md` and `references/design/ADAPTATIONS.md`. Tell it the absolute path of the folder that holds `references/`, as the base for every `references/` path it meets, and tell it to skip any `## Independent check` or `## Review` section already in the artifact.
   - It never gets the conversation, M's request, or the author's reasoning.
   - The reviewer runs steps 3 to 6 and 8 and judges the artifact against the goal the artifact itself states, and returns its verdict and evidence for each criterion, its draft finding cards, what it reviewed and did not, and one sentence saying what the artifact is for as it reads it.
   - Its step 8 cards are drafts: the author then runs step 7 on every blocking and must-verify draft and applies its outcome (`stands`, `downgraded`, or `ruled out`) to the card.
@@ -211,7 +211,7 @@ Read the one rubric that matches the artifact, in full, before step 5. Each file
 | ADR | `references/rubric-adr.md` |
 | Code | `references/rubric-code.md` |
 
-The code rubric also uses `references/misuse-patterns.md`, `references/full-audit.md`, and `references/security-audit.md`. Its interface pass uses `references/design.md` and the files it names.
+The code rubric also uses `references/misuse-patterns.md`, `references/code-shape.md`, `references/full-audit.md`, and `references/security-audit.md`. Its interface pass uses `references/design.md` and the files it names.
 
 ## Risk prompts
 
@@ -339,6 +339,7 @@ A review is complete only when all applicable statements are true:
 - [ ] Code: every security finding shows a reachable path from an entry point.
 - [ ] Code: every assumption the change relies on names its establishing line or says `nothing found`.
 - [ ] Code: every changed config value, parameter, or auth path had the edge-value probe, and the matching `references/misuse-patterns.md` sections were read.
+- [ ] Code: the changed files within the chosen review depth were checked against `references/code-shape.md`, and each shape finding names its cost.
 - [ ] Every blocking and must-verify finding went to an independent refuter, and its outcome is applied; ruled-out candidates are listed under Ruled out.
 - [ ] Code: every blocking or note security finding passed the candidate gate and carries a security severity no higher than its demonstrated impact.
 - [ ] Code: every blocking security finding had a variant search, and its variants are folded into it.

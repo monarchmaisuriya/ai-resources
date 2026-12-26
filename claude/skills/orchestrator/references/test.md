@@ -71,7 +71,7 @@ Before the first test, read `references/test-quality.md`. For a framework that `
    - A never-red row with no killed mutant is listed under Gaps.
    - A test that fails for another reason (import error, missing fixture) is not red; fix the harness first.
 5. **Green.** The smallest code change that passes this test and all earlier ones. Run the new test and the module's tests. Cases discovered here go on the list.
-6. **Refactor** only after green, as its own step, inside this part's scope; never mixed into step 5.
+6. **Refactor** only after green, as its own step, inside this part's scope; never mixed into step 5. When the refactor moves code or changes an entry point, follow the Tests section of `references/code-shape.md`.
 7. Repeat from step 4 until the list is empty.
 8. **Untested code.** When the code under change has no tests, write characterization tests first: call it with representative and edge inputs, assert what it does now, run them green, and show each one can fail with one mutant probe (audit step 4). Then start the list. Changing behavior nobody has pinned is how regressions ship unseen.
 9. **Verify mode**, then the report.
