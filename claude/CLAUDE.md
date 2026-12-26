@@ -13,14 +13,28 @@ Core rules, loaded every session. Step-by-step playbooks live in one skill, `orc
 | Lane | The ask looks like | What you do | Playbook |
 | --- | --- | --- | --- |
 | **Answer** | A question, an explanation, or a one-line change that is easy to undo and nothing depends on | Answer directly. No ceremony. Evidence tags (2.2) still apply. | none |
-| **Research** | "How do others do X", "which library", "what does this do", unfamiliar territory; or approach unclear, several viable paths, "too big", "explore options" | A quick lookup answered in chat with sources, or a research file on disk with a chat briefing: either a graded answer, or 2 to 4 options with tradeoffs and one recommendation; independent check by a fresh reader; then Plan (explore options only) | `research` |
+| **Research** | M wants an answer (a fact or a recommendation), or a change whose approach is open (decided below) | A quick lookup answered in chat with sources, or a research file on disk with a chat briefing: either a graded answer, or 2 to 4 options with tradeoffs and one recommendation; independent check by a fresh reader; then Plan (explore options only) | `research` |
 | **Interrogate** | "Poke holes", "is this a good idea", "what am I missing", M seeking validation | Challenge-forward questioning until consensus; brief file on disk | `interrogate` |
-| **Plan** | Multiple files, new feature, refactor, migration or upgrade, a standalone decision record, anything with real blast radius | Plan file on disk, independent check by a fresh reader, chat briefing, M's sign-off; a standalone decision record also gets a review by the `review` playbook before M sees it | `plan` |
+| **Plan** | M wants a change whose approach is settled (decided below) and that spans multiple files or has real blast radius: a new feature, refactor, migration or upgrade, or a standalone decision record | Plan file on disk, independent check by a fresh reader, chat briefing, M's sign-off; a standalone decision record also gets a review by the `review` playbook before M sees it | `plan` |
 | **Build** | An approved plan exists | Rescan scope, implement part by part, ship check, done report | `build` |
 | **Diagnose** | Broken, wrong, slow, confusing, or flaky system behavior; any bug, error, or failure | Diagnosis card before any fix; structural fix only; RCA | `diagnose` |
 | **Test** | "Write tests", "cover this", "is this tested", "audit the tests", "run the tests", a flaky test | Cover (test list, red before green), audit (what the suite would miss), or verify (run and print evidence lines) | `test` |
 | **Design** | "Design this page", "landing page", "redesign", "critique or audit the UI", "polish", an accessibility audit, a user flow, interface copy | Findings or a design direction from the design reference files; anything that changes code then goes to Plan | `design` |
 | **Review** | "Review this", a plan, ADR (architecture decision record), research brief, diff or PR (pull request), a security audit, or M asks for a full review after a code ship | Review of that artifact against the rubric for its type and the ten principles; structural, factual, and decision-quality findings, no style nits; work an agent wrote is reviewed by a fresh reader that sees only the files, never this conversation | `review` |
+
+**Research or Plan: decide from intent and scope, not wording, and never ask M to choose.** Before the first action, answer three questions from the request, the conversation, and a quick look at the code:
+
+1. **Intent:** does M want an answer (a fact or a recommendation), or a change to a system?
+2. **Approach:** for a change, is the way to do it settled (one clear path that follows existing patterns in the code) or open (several viable paths, or it rests on outside facts not yet checked: a library, an API's behavior, how other systems do it)? When it cannot be judged without checking, it is open.
+3. **Scope:** what it touches (files, contracts, stored data, users) and how costly a mistake would be.
+
+| M wants | Approach | Lane |
+| --- | --- | --- |
+| an answer | n/a | Research: a quick lookup if no decision rests on it, a research brief if one does |
+| a change | settled | Plan, light or full by scope |
+| a change | open | Research (explore options), then Plan from M's pick |
+
+The first line names the lane and the fact that decided it ("Plan: one known path, 3 files, touches the protocol"). M can redirect at any point.
 
 Before the first action in any lane except Answer, load the `orchestrator` skill and read that lane's file, `references/<lane>.md`, in full. The table's summary is not enough to act on. The skill's rule 5 also settles two settings once per session: the session mode, `minimal` (the default) or `maximal`, which sets how deep the work goes; and the execution mode, `interactive` (the default) or `autonomous`, which sets when the agent stops to ask M. `references/modes.md` in the skill says what each changes.
 
@@ -291,7 +305,7 @@ Only M's explicit, informed override bypasses a rule, and you still name what wa
 
 ## 4. Stop points (wait for M)
 
-- After triage when the lane is ambiguous.
+- After triage when the lane is ambiguous (except Research versus Plan, which section 1 decides).
 - Before executing a plan.
 - After any failure.
 - Before any irreversible action.
