@@ -21,7 +21,14 @@ Every plan is written against the ten principles in `references/ten-principles.m
    - Link the file.
    - Wait for explicit sign-off ("yes, exactly", "approved", "go", "implement", "ship it"); "looks good" or silence is not sign-off. In autonomous execution mode, `references/modes.md` rule 8 (the confirmed task brief is the sign-off) replaces this wait.
    - Then set Status to `approved`, set any decision record M has now decided to `accepted`, and follow "After sign-off" (below).
-6. **Huge plans** (about 5 or more parts that do not depend on each other): in the briefing's `Questions for M`, offer to give each part to its own subagent, and wait for M's answer. Each dispatch names the part, the files it owns, the done condition, "fix the cause, not the symptom", what the subagent may not do without asking, and the absolute path of `references/plan.md`. Each subagent reads only that file's "After sign-off" section, follows its rules 2 to 5, and does not open `references/build.md`. The parent session does the sign-off check, the worktree offer, the write-scope rescan, and every plan-file update (the ticks, Status, and Changes made line in rule 3).
+6. **Offer a wave only when every condition below holds.** A wave is a group of parts built at the same time, each by its own subagent. Building in order is the default. The conditions:
+   - The project is a git repo, and the work happens on a branch that is not protected (core rule 6).
+   - The plan starts with a walking skeleton, after any trial part (see Parts), which passes its test and is committed before the wave starts; or the plan says why no skeleton applies.
+   - About 5 or more later parts do not depend on each other.
+   - Inside a wave, no part needs another part's result, and no two parts change the same file. You change files that several parts need (a schema, constants, config) yourself, before the wave.
+   - A wave holds at most 3 parts, of similar size. Further parts go into a later wave.
+
+   Make the offer as option C of the run question in the briefing. Name the git steps it needs: a commit of the skeleton and of the shared files, when there are any, one commit per part on its own temporary branch, and a merge of each part into the work branch. Give the exact name of the work branch and of each part's branch (`<work branch>-<short part name>`). M's yes to option C approves those steps for this plan only. `references/build.md`, "Running a wave", says how to run it.
 
 ## Light plan or full plan
 
@@ -44,7 +51,8 @@ Start every plan with an H1 title, `# <Plan title>`, followed by:
 - Date: 2026-09-04 14:30
 - Status: planning | approved | in progress (part 2 of 5) | blocked (waiting on M) | done; light | full, because <reason>
 - Repos: <names>   Folders: <in scope>   Files: <paths expected to change>
-- Subagents: none | one per part (list which)
+- Subagents: none | waves (list the parts in each)
+- Closing steps: the shipping steps to offer when the work is built, in order, each with its target (for example: commit, push branch `retry-limit`, open a pull request into `main`, merge it); or `none`
 
 Then add these H2 sections in order:
 
@@ -75,6 +83,11 @@ Then add these H2 sections in order:
   - **Side effects a rollback cannot undo:** name each one (rows written in a new format, emails sent, messages published, money moved). When any exists, either make the old code read the new format before the stage that writes it, or write the roll-forward fix path.
   - **Who flips each stage:** production changes belong to M (core rule 13). Each stage lists the exact command or setting for M to apply.
 - **Parts:** open with a file table: path, create / change / delete, why. Include docs, schema, config, and test files. Then H3 per part, checkbox tasks, and one observable done condition per task. Each part is small enough to review alone (about a day of work or less) and carries its own tests and doc changes. A part is ready when an engineer with this file and the code it names can implement it without making a design choice.
+  - **Walking skeleton first.** When the change crosses two or more layers or processes that must work together, Part 1 is a walking skeleton: the thinnest path that runs through all of them, in its final place, with one test that runs the whole path. Example: one contact goes from the import file to the database to the page. It is permanent code that later parts extend, not a prototype. In an existing system, it is the thinnest new path through the layers already there.
+    - A short trial part that answers an unknown the skeleton depends on comes before it.
+    - On a live system the skeleton follows the plan's rollout: it stays behind the flag until its stage.
+    - Write `Walking skeleton: n/a` and the reason when it does not apply: a light plan, one layer, or documents only.
+  - **What each part needs.** In a plan with two or more parts, each part opens with `Depends on: <parts, or none>`. When a wave is offered, each part also lists `Owns: <files only this part changes>` and `Promises: <what other parts may rely on: a function, a field, a format; or none>`.
 - **Independent check:** the result of the check (below).
 - **Changes made:** one line per shipped part.
 - **Open questions:** each unresolved decision or unknown, with who resolves it and how; or `None`.
@@ -93,9 +106,7 @@ For each schema statement, check the database docs for the version in use: does 
 
 Use diagrams to explain relationships, not to decorate the plan. Skip them for simple facts and short two-step changes. Keep side-by-side comparisons as tables.
 
-**Keep it live.** After each part, update the file as "After sign-off" rule 3 says. The file is the source of truth for progress. When the work finishes, ask M whether to delete or keep it; never delete it on your own and never leave it unmentioned.
-
-> Work is done. Delete `docs/2026-09-04-1430_add-auth_plan.md`, or keep it?
+**Keep it live.** After each part, update the file as "After sign-off" rule 3 says. The file is the source of truth for progress. When the work finishes, its deletion is one line of the closing list in `references/build.md`; never delete it on your own and never leave it unmentioned.
 
 ## Independent check
 
@@ -117,12 +128,17 @@ Implementation follows `references/build.md`: read it in full before the first e
 
 The plan file now drives the work. Whoever implements it follows these rules; a different session or a subagent is given this file's absolute path so it can read them:
 
-1. **One part at a time, in the order the plan gives.** The one exception: when M accepted the offer in step 6, independent parts run at the same time, each in its own subagent, and rules 2 to 5 still apply to each. Before starting a part, re-read the files it names; if they no longer match what the plan says is true today, stop, tell M, and update the plan before going on. A change to the Design or the Decision needs M's sign-off again.
+1. **One part at a time, in the order the plan gives.** The one exception: when M chose a wave, its parts run at the same time, each in its own subagent, and rules 2, 4, 5 and 7 apply to each. The lead does rule 3. Before starting a part, re-read the files it names; if they no longer match what the plan says is true today, stop, tell M, and update the plan before going on. A change to the Design or the Decision needs M's sign-off again.
 2. **A part is done only when every done condition is observed**: run the command, read the output, and show it. Print one line per proving command: `VERIFY: ran <exact command>: PASS | FAIL | DID NOT RUN (exit <code>; <runner summary line>)`. A part that changes behavior ships with a test that failed before the change and passes after it.
-3. **Pause after each part** for M to look, unless M said to run all parts. Then tick its boxes, update Status, and add one line under Changes made.
+3. **Pause after each part** for M to look, unless M chose to run without pauses or in a wave. Then tick its boxes, update Status, and add one line under Changes made.
 4. **Make no design choice the plan did not make.** A choice the plan left open goes back to M as a question, and the answer is written into the plan's Decision section, tagged `[decided]`.
 5. **Stop on any failure.** Tell M the exact error, what you think caused it, and what you propose, then wait.
-6. **When the last part is done**, close by the final-ship list in the Done report section of `references/build.md`. Set Status to `done` only after any fresh-reader fixes have landed.
+6. **When the last part is done**, close by the closing list in the Done report section of `references/build.md`. Set Status to `done` only after any fresh-reader fixes have landed.
+7. **If you build one part of a wave,** the lead (the session that started you) gave you a start commit, a branch name, and the files you own.
+   - Work only in your own worktree. First run `git switch -c <branch> <start commit>`, then check that `git rev-parse HEAD` prints the start commit. If either fails, stop and tell the lead.
+   - Change only the files you own. If the part needs another file, stop and tell the lead.
+   - When every done condition is observed, commit the part to your branch. Do not merge, push, or edit the plan file.
+   - Where these rules say to tell M or ask M, tell the lead instead.
 
 ## Presenting the plan
 
@@ -132,9 +148,9 @@ Open with the H2 heading `## Briefing: <plan title>`, then:
 
 - **Bottom line:** <decision in 1-2 sentences; confidence: high | medium | low, and why>
 - **Where we are:** checked plan at `<path>`; status: planning; waiting on sign-off
-- **Need from M:** sign off to start Part 1, or request changes.
+- **Need from M:** sign off and pick how the parts run (question 1), or request changes. For a plan with one part: sign off, or request changes.
 
-Next, a `Questions for M` block: every open question, numbered and standalone, with lettered options and a recommendation, so M can answer without opening the file. With none, write `Questions for M: none`.
+Next, a `Questions for M` block: every open question, numbered and standalone, with lettered options and a recommendation, so M can answer without opening the file. With none, write `Questions for M: none`. In a plan with two or more parts, question 1 is always how the parts run: A, in order without pauses (a failure still stops the work); B, in order with a pause after each part; C, in a wave, only when step 6 allows it. Recommend one with its reason. When M signs off without picking, use B.
 
 Follow with short labeled paragraphs for:
 

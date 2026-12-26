@@ -19,8 +19,8 @@ This playbook expects a plan file with a Status line, parts made of checkbox tas
 
 ## While writing
 
-- **One part at a time**, in the plan's order (unless M agreed that independent parts run at once, each in its own subagent).
-  - Pause for M after each part unless M said to run without pausing.
+- **One part at a time**, in the plan's order, unless M chose a wave (see "Running a wave").
+  - Pause for M after each part unless M chose to run without pauses. A sign-off that does not say means pause.
   - After each part: run the ship check and send a done report for that part.
   - Then update the plan file: tick the part's boxes, set Status to `in progress (part N of <total>)`, `blocked (waiting on M)`, or `done`, and add a line under Changes made (`<date>, part N: <what shipped>`).
   - A part blocked on M's answer stays blocked; go on to the next part only if it does not depend on the blocked one, and say so.
@@ -75,6 +75,18 @@ Never go green by deleting or weakening an assertion; skipping, deselecting, or 
 - For an auth or ownership rule, test with two dummy users and show the outsider is rejected on every path that reaches the data.
 - Code that neither M nor an agent working for M wrote (a third-party repo, downloaded files) is run only in a sandbox with all of these controls: no external network, an empty allowlisted environment, read-only target and tools, scratch-only writes, and explicit CPU, memory, process, file-size, disk, and time limits. If any control cannot be shown to hold, do not run it and say so.
 
+## Running a wave
+
+Only when M chose it at sign-off. You are the lead.
+
+1. **Build the walking skeleton yourself.** Run its test, then make the shared-file changes the plan names. Commit both on the work branch. The latest commit on that branch is now the start commit. Skip what the plan says does not apply.
+2. **Start one subagent per part,** at most 3 at once, each in its own worktree, made by the tool's isolation option or by `git worktree add --detach <path> <start commit>` (without `--detach` and with a branch, the subagent's first step would fail because the branch exists). Name the ignored files the part needs to run its tests (`.env`, `node_modules`) and how its worktree gets them; when it cannot get them, do not start the wave: tell M, and build in order with a pause after each part. Give each one the plan's absolute path, its part, the files it owns, its done conditions, the start commit, its branch name (`<work branch>-<short part name>`), and the absolute path of `references/plan.md`. Tell it to read only that file's "After sign-off" section and follow rules 2, 4, 5 and 7, to fix the cause and not the symptom, and not to open this file.
+3. **Join one part at a time.** Check that the part's diff touches only the files it owns, merge its branch into the work branch, then run the full test suite and the ship check for that part. Merge the next part only after both pass. If it fails, stop (core rule 2) and name that part's merge as the first suspect.
+4. **When a merge conflicts,** a wave condition was false. Run `git merge --abort` and stop (core rule 2).
+5. **When a subagent reports a failure or a question,** stop and tell M, as "After sign-off" rules 4 and 5 say. The one exception is a subagent that could not reach the start commit: build that part yourself, in order. **When a subagent ends early without a report,** check its part against the done conditions and finish it yourself. Never start a replacement.
+6. **Update the plan file yourself** after each merge. A later wave starts from the commit that holds all merged parts.
+7. **Put each part's worktree and branch on the closing list.** A tool may lock the worktrees it makes; run `git worktree unlock <path>` before removing one.
+
 ## Ship check (run before the done report; show it to M only when a line fails)
 
 - [ ] **Plan:** matches the confirmed plan and part checkboxes, with evidence.
@@ -99,7 +111,7 @@ After the ship check passes, open with the H2 heading `## Implementation: <shipp
 
 - **Bottom line:** <what now works or what part shipped>
 - **Where we are:** <part N of total | full implementation done>; ship check passed or named gap accepted.
-- **Need from M:** for a part, look at it and approve or change the next part (`nothing` when M said to run all parts); for the final ship, the questions below. The final ship is the report sent when every part is ticked; a part parked while waiting on M is not shipped.
+- **Need from M:** for a part, look at it and approve or change the next part (`nothing` when M said to run all parts); for the final ship, the closing list below. The final ship is the report sent when every part is ticked; a part parked while waiting on M is not shipped.
 
 Follow with H3 sections:
 
@@ -113,19 +125,37 @@ Follow with H3 sections:
 
 End with `## In plain terms`: two or three sentences for someone who reads nothing else, saying what M gets now and any catch. Do not repeat `Need from M`.
 
-For a final ship, the `Need from M` field must include:
+For a final ship, `Need from M` asks one question: the closing list. It is a numbered table with one row per step: the action, its exact target, and what it changes or deletes. List only steps that apply, in this order:
 
-- `Have a fresh reader check the diff against the plan and the ten principles?` M's yes also approves fixing what the reader finds. Then:
-  - Launch one fresh `general-purpose` subagent with only these, as absolute paths: the repo path, the exact diff command, the plan path, and this skill's `references/ten-principles.md`, `references/misuse-patterns.md`, and `references/code-shape.md`. When there is no plan (a small change made outside one), first write a short description of what the change is for to a file and pass that in place of the plan path.
-  - The diff command: in git, `git diff <base>` for tracked changes plus the list of new untracked files, where `<base>` is the commit that was checked out when the build began (nothing has been committed since). Outside git, `diff -ru <backup-folder> <project-folder>`.
-  - It reports each place the diff breaks an acceptance criterion or a principle, with `file:line` and a severity: `blocking` (wrong behavior, data loss, or an unsafe change), `must-verify` (one check settles it), or `note`.
-  - Re-read every location a blocking finding cites before answering it. Fix what is valid, with a test, then follow the build row of `references/modes.md`: it says whether another reader runs and when M is asked.
-  - Tell M what you fixed, and what you contested and why.
-- For a user-facing change: `The success metric is due to be checked on <date>. How do you want to be reminded?`
-- `Delete <plan path>, or keep it?`
-- If a worktree was made: `Remove worktree <path> and branch <name>?` with anything uncommitted or unmerged named first, because removal deletes it. If backups were made instead: `Delete the backup folder <path>, or keep it?`
+1. The fresh-reader check of the diff (below). A yes also approves fixing what it finds.
+2. The shipping steps named on the plan's Closing steps line, or asked for by M in this task: commit, push, pull request, merge, tag, release, install, fast-forward. When there are none, add one line under the table: `Not listed: commit, push, or merge, because none was asked for.`
+3. Clean-up of what this task made: worktrees, branches, scratch files, backups, the research brief, and the plan file. Give each full path, and name anything uncommitted, unmerged, or ignored by git that a removal would delete (`git status --short --ignored`; `git worktree remove` deletes ignored files without a warning). For a file git does not track, write "not in git, cannot be recovered". When git tracks the plan or brief, put its deletion before the commit step.
+   - Never list the removal of the only copy of the work. List a worktree only when an earlier step, or one already done, commits its changes to a branch that stays or is merged. List a branch only when its commits are merged by then. Otherwise keep it, and say so and why under the table.
 
-Wait for M's answers before doing any of them. In autonomous execution mode, `references/modes.md` rule 14 replaces this wait.
+End with: `Run steps 1 to <N>? Reply "yes" for all, or name the steps to leave out.`
+
+How one yes works:
+
+- It covers exactly the listed actions on the listed targets, once each. A target that does not exist yet is named by how the list makes it ("the pull request step 3 opens").
+- Leaving out a step also leaves out the steps that need it. Say which.
+- Run the steps in order and check each result before the next. When a step fails, stop there, run none of the rest, and tell M what ran, what failed, and what is left.
+- After the fresh-reader check, go on only when every blocking and must-verify finding is fixed and the ship check passes again. Stop, and show M what changed, when a blocking finding was fixed, a finding is contested, or a fix changes the plan's Design or Decision. After that stop, send the list again with the steps that did not run, and wait for a new yes.
+- Merge only when the pull request's required checks have passed. Wait while they run; when the repo has none, say so in the merge row. Fast-forward only to the commit this list made; if the remote branch has moved further, stop.
+- Before each deletion, look at the target again, ignored files included. If it holds anything the list did not name, stop.
+- Delete a backup only after the install it protects has been checked.
+- A step that writes to production is never on the list (core rule 13). Before listing a push, merge, tag, or release, check whether it starts a production deploy: read the CI and deploy config, the README, and the deployments and webhooks the git host shows. A repo with no deploy config is not proof, because a hosting service can deploy from its own settings. When it does deploy, or a sign of a deploy stays unexplained, or you cannot read the git host's records, leave it off and give M the command instead.
+
+For a user-facing change, ask one more question, because it needs a date and not a yes: `The success metric is due to be checked on <date>. How do you want to be reminded?`
+
+Wait for M's answer before running any step. In autonomous execution mode there is no closing question: `references/modes.md` rule 14 replaces it.
+
+### Fresh-reader check
+
+- Launch one fresh `general-purpose` subagent with only these, as absolute paths: the repo path, the exact diff command, the plan path, and this skill's `references/ten-principles.md`, `references/misuse-patterns.md`, and `references/code-shape.md`. When there is no plan (a small change made outside one), first write a short description of what the change is for to a file and pass that in place of the plan path.
+- The diff command: in git, `git diff <base>` for tracked changes plus the list of new untracked files, where `<base>` is the commit that was checked out when the build began (this also covers anything committed since). Outside git, `diff -ru <backup-folder> <project-folder>`.
+- It reports each place the diff breaks an acceptance criterion or a principle, with `file:line` and a severity: `blocking` (wrong behavior, data loss, or an unsafe change), `must-verify` (one check settles it), or `note`.
+- Re-read every location a blocking finding cites before answering it. Fix what is valid, with a test, then follow the build row of `references/modes.md`: it says whether another reader runs and when M is asked.
+- Tell M what you fixed, and what you contested and why.
 
 ## Stopping mid-task
 
