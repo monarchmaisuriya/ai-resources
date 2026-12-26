@@ -9,7 +9,7 @@ This file is an index. It holds no rules of its own beyond the seven below. Ever
 
 ## How to use it
 
-1. Use the lane M's core rules already chose, and use the table below only to find its file. If M named a playbook, use that one. Only when no lane was chosen, pick from the table, and ask M if two fit or none fits.
+1. Use the lane M's core rules already chose, and use the table below only to find its file. If M named a playbook, use that one. Only when no lane was chosen, pick from the table, and ask M if two fit or none fits, except Research versus Plan, which core section 1 decides without asking.
 2. Read the whole playbook file before the first action. Never read part of it, never work from memory of it, and read it again after the conversation has been summarized.
 3. Read the other files a playbook names when it tells you to, at the path it gives: in full, unless the playbook names a section.
 4. Every path in a playbook is relative to this folder (the folder that holds this file). When a playbook hands a file to a subagent, turn the path into an absolute one, and tell the subagent the absolute path of this folder as the base for every `references/` path it will meet.
