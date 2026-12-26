@@ -27,6 +27,7 @@ This playbook expects a plan file with a Status line, parts made of checkbox tas
 - **Keep parts small.** If a part grows past about a day of work or cannot be checked alone, stop and propose a split to M.
 - **Predict, then act.** One line, `Expect: <outcome>`, before any action that could fail. After at most 3 actions (an action is one edit or one command), check against reality: run it, read it, confirm. A todo list is not a check. When the result differs, say `Surprise: expected X, got Y`, and fix your understanding before the next action.
 - **Fix the cause, not the symptom.** Change the layer that owns the rule. Never ship a try/except that swallows, a special case for one id, a wrapper that returns a default, a retry that masks flakiness, a cache that hides stale data, a duplicate check "to be safe", a guard that skips a broken path, a null-default downstream of bad data, a sleep for a race, or a flag that hides a broken path. Recurrence test: with your change in place, can the same cause produce the problem again? The answer must be no.
+- **Build it in, not beside.** Before the first edit to code, read `references/code-shape.md`. Change the code that owns the behavior; do not add a second path next to it. If the right shape is larger than the plan allows, stop and ask M.
 - **No sunk cost.** When new evidence undermines the plan, stop and re-decide with M, ignoring the effort already spent.
 - **Safe by default.** A new config value or security parameter is validated where it loads: a safe default, a minimum and a maximum, and `0`, empty, or `None` never mean "off" or "forever". Security failures raise; they are not returned as a value the caller can ignore. When writing Python or JavaScript/TypeScript, or touching config, auth, outbound fetches, dependencies, Kubernetes, IAM, or LLM tools, check the matching section of `references/misuse-patterns.md`.
 - **Interfaces.** Before the first edit to a user interface, read `references/design.md` in full, then `references/design/craft.md` and the one file its table names for the task. Just before the edit, read the quality floor `references/design.md` names for that task.
@@ -84,6 +85,7 @@ Never go green by deleting or weakening an assertion; skipping, deselecting, or 
 - [ ] **Observable and undoable:** live behavior has its signal; the rollback step in the plan still works.
 - [ ] **Docs:** changed behavior, contracts, and operating steps are documented in this part.
 - [ ] **Clean:** no leftover junk, dead code, work-in-progress comments, or debug prints.
+- [ ] **Shape:** no new path beside an old one, no new copy of a rule, no layer that fails the deletion test, no value checked again after its boundary, except checks that guard auth, money, deletion, or data another process can change (`references/code-shape.md`).
 - [ ] **Names:** behavior only; no plan or phase codes.
 - [ ] **Formatting:** only functionally changed lines differ.
 - [ ] **Ten principles:** each one is met or its gap is named.
@@ -114,7 +116,7 @@ End with `## In plain terms`: two or three sentences for someone who reads nothi
 For a final ship, the `Need from M` field must include:
 
 - `Have a fresh reader check the diff against the plan and the ten principles?` M's yes also approves fixing what the reader finds. Then:
-  - Launch one fresh `general-purpose` subagent with only these, as absolute paths: the repo path, the exact diff command, the plan path, and this skill's `references/ten-principles.md` and `references/misuse-patterns.md`. When there is no plan (a small change made outside one), first write a short description of what the change is for to a file and pass that in place of the plan path.
+  - Launch one fresh `general-purpose` subagent with only these, as absolute paths: the repo path, the exact diff command, the plan path, and this skill's `references/ten-principles.md`, `references/misuse-patterns.md`, and `references/code-shape.md`. When there is no plan (a small change made outside one), first write a short description of what the change is for to a file and pass that in place of the plan path.
   - The diff command: in git, `git diff <base>` for tracked changes plus the list of new untracked files, where `<base>` is the commit that was checked out when the build began (nothing has been committed since). Outside git, `diff -ru <backup-folder> <project-folder>`.
   - It reports each place the diff breaks an acceptance criterion or a principle, with `file:line` and a severity: `blocking` (wrong behavior, data loss, or an unsafe change), `must-verify` (one check settles it), or `note`.
   - Re-read every location a blocking finding cites before answering it. Fix what is valid, with a test, then follow the build row of `references/modes.md`: it says whether another reader runs and when M is asked.

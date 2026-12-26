@@ -14,7 +14,7 @@ A plan is executable when another engineer can follow it without inventing requi
 1. **Goal fidelity:** The plan solves the problem it states (the author separately checks that this matches what was asked). Success, users, non-goals, and constraints are explicit.
 2. **Current-system accuracy:** Claims about existing behavior, files, dependencies, and data flow match the repository and documentation.
 3. **Scope and cohesion:** Every part contributes to the goal. Unrelated cleanup and speculative work are excluded.
-4. **Architecture and dependency direction:** Work belongs in the owning layer. Contracts are defined before dependents. Existing patterns are reused when they fit.
+4. **Architecture and dependency direction:** Work belongs in the owning layer. Contracts are defined before dependents. Existing patterns are reused when they fit. The plan builds into the owning code instead of adding beside it, and answers the "Questions for a plan" in `references/code-shape.md` when it adds or reshapes code.
 5. **Sequencing and dependencies:** Parts are ordered by real dependencies. Each part is independently reviewable or explains why it cannot be.
 6. **Completeness:** The plan covers code, data, configuration, migrations, observability, documentation, rollout, and cleanup when each applies.
 7. **Failure and recovery:** Empty and invalid inputs, auth, retries, timeouts, partial failure, concurrency, rollback, compatibility, and recovery are handled or explicitly n/a.

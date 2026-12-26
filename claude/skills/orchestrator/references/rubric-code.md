@@ -39,7 +39,7 @@ Classify every changed file by risk tier before the passes. The tier decides rev
 
 - A refactor is high until behavior preservation is shown.
 - Choose a depth and record it under Scope and limits: **deep** (read every dependency of the changed code), **focused** (one hop of callers and callees), or **surgical** (high-tier paths only, for very large diffs).
-- **Unfamiliar code with no diff** (M wants it understood or reviewed as a whole; a security audit goes to Security audit mode in `references/review.md` instead): follow `references/full-audit.md` first. Then run passes 3, 6, and 7 on its ranked functions, starting with its `nothing found` list.
+- **Unfamiliar code with no diff** (M wants it understood or reviewed as a whole; a security audit goes to Security audit mode in `references/review.md` instead): follow `references/full-audit.md` first. Then run passes 3, 6, and 7 on its ranked functions, starting with its `nothing found` list. For a clean-up or shape review, also run the Shape check in pass 4.
 - Order the work by risk tier, then blast radius (pass 4). High tier with many callers gets the deepest look.
 
 ## Review code in passes
@@ -57,6 +57,7 @@ Classify every changed file by risk tier before the passes. The tier decides rev
 4. **Architecture and blast radius:** Check ownership, cohesion, dependency direction, contracts, reuse, simplicity, and whether the change introduces a second source of truth. For each modified high- or medium-tier unit, list its callers and how they were found. Mark callers reached through string dispatch (task names, signal handlers, `getattr`, reflection) as `[unverified]` unless traced, because text search misses them.
    - **Where auth actually lives:** in a service, the check usually sits in middleware, a decorator, or the route registration, not in the handler. Name where it lives, and confirm every route on that path gets it.
    - **Coupling through shared state:** code that never calls each other is still coupled when it writes the same row without a transaction, or one part writes a cache key another reads. List those writers and readers with the callers.
+   - **Shape:** read `references/code-shape.md` and check the changed files within the chosen depth against it. Each finding names what the shape costs; a preference with no cost is not a finding. Use the severity rules in that file.
 5. **State and data:** Trace reads, writes, transactions, ordering, idempotency, consistency, migrations, backfills, retention, privacy, and rollback. In a multi-tenant store, every read and write is scoped by the caller's tenant, taken from the authenticated context and never from the request body. Check that a cross-tenant read fails.
    - **A tenant field is not isolation.** Find the query, key, path, or policy that enforces it on each read and write path, including joins, aggregates, raw or service clients, and paths where the context is missing.
    - **Derived copies.** Follow the data into caches, search indexes, exports, backups, logs, analytics, previews, and queued jobs. Each copy needs the same access rule and the same deletion or revocation behavior.
