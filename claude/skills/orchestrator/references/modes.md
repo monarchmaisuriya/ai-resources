@@ -52,7 +52,7 @@ After a conversation summary, determine both active modes exclusively from the m
 
 - If such a line exists, resume using its recorded session mode.
 - If no such line exists, ask M to select a session mode using the question in rule 1.
-- In autonomous execution mode, also recover the confirmed task brief, the approved actions checklist, the parked list, and the decision log (rule 10) from the file rule 10 names, before the next action. If any of them cannot be found, stop and ask M to confirm them again.
+- In autonomous execution mode, also recover the confirmed task brief, the approved actions checklist, the parked list, and the decision log (rule 10) from the file rule 10 names, before the next action. If any of them cannot be found, stop and ask M to confirm them again. Also read the run state. If only the run state is missing, do not ask: rebuild it as rule 10a says.
 - Exception: fresh readers and subagents must never ask for or establish the session mode. Rule 5 governs them.
 
 ### 3. Switching session modes
@@ -139,7 +139,7 @@ Autonomous is the opposite of fast. The agent still writes the plan, runs every 
 | Destructive and outward actions (rule 11) | M asks or approves each | Run when the brief approved them; otherwise parked and asked for together at the end (rule 13) |
 | Steps M would do by hand (open an app, click through a flow, check the screen, run a command) | Asked of M | Done by the agent with its own tools (rule 13a) |
 | A gap found inside the goal (a bug, a missing test, a failed check, an unfinished edge) | Offered as "want me to fix it?" | Fixed without asking, then logged |
-| Cleanup | Offered | Removed without asking: scratch files and test agents the task created, and the task's worktree once it has nothing uncommitted, untracked, or ignored and its branch is pushed or merged, and each of a wave's part worktrees once its branch is merged into the task's branch and it has nothing uncommitted, untracked, or ignored except unchanged copies of ignored files the lead put there, and then its part branch. Never removed without approval: backups, the plan, brief, and RCA files, the task's branch, any remote branch or pull request, and anything that existed before the task; these are parked items that state what removal would delete |
+| Cleanup | Offered | Removed without asking: scratch files and test agents the task created, and the task's worktree once it has nothing uncommitted, untracked, or ignored and its branch is pushed or merged, and each of a wave's part worktrees once its branch is merged into the task's branch and it has nothing uncommitted, untracked, or ignored except unchanged copies of ignored files the lead put there, and then its part branch. Never removed without approval: saved work of a part (stashes and copies), backups, the plan, brief, and RCA files, the task's branch, any remote branch or pull request, and anything that existed before the task; these are parked items that state what removal would delete |
 
 Any other wait in a playbook or in core section 4 that is not named in this table, in rule 11, or in rule 13 is settled by the agent's recommendation and logged (rule 14). A playbook wait that guards a rule 11 action, or data leaving the machine, is never settled this way: it is parked. The catch-all covers, for example: a plan opener, a test list OK, a pause after each build part, confirming a diagnosis card, picking from options, offers (subagents, worktrees, extra review rounds), contested findings, runtime questions, keep-or-delete questions, lane ambiguity, and a write-scope rescan that differs from the plan without changing scope. A check that cannot be independent is run in-session and marked partial, with no stop. Plan drift that changes the goal or done criteria is parked (rule 13); the maximal opening step goes in the brief (rule 10); a missing setting takes the more conservative value (more rounds, more sources) and is logged (rule 7).
 
@@ -174,14 +174,63 @@ The brief holds, in this order:
 
 In maximal session mode, the maximal opening step's proposal goes in the same brief.
 
-Before the first write, save the confirmed brief at the top of the plan file, or, when there is no plan file, in `docs/<timestamp>_<slug>_brief.md` (timestamp from `date`). Under it keep the approved actions as a checklist, ticked with the exact command each time one runs, and a `Parked` list (rule 13). After a conversation summary, recover the brief, the checklist, the parked list, and the decision log only from that file; a paraphrase in the summary does not count.
+Before the first write, save the confirmed brief at the top of the plan file, or, when there is no plan file, in `docs/<timestamp>_<slug>_brief.md` (timestamp from `date`). Under it keep the approved actions as a checklist, ticked with the exact command each time one runs, and a `Parked` list (rule 13). Work with two or more parts also keeps its run state there (rule 10a). After a conversation summary, recover the brief, the checklist, the parked list, and the decision log only from that file; a paraphrase in the summary does not count.
+
+### 10a. The run loop
+
+A long run loses track in three ways: a lesson disappears in a conversation summary, a later part breaks an earlier one, or the agent says "done" from memory. This rule keeps the state of the run in a file and proves the result again at the end.
+
+**When it applies.** Work with two or more parts, whether the parts come from a plan or are separate items in the brief. Work with one part skips the run state and the routine, and does only the final check.
+
+**Run state.** Before the first part, add a `Run state` section to the file rule 10 names, below the `Parked` list. It has three pieces:
+
+- **Parts:** a table with one row per part: name, status, proof, and notes. The status is `not passing`, `passing`, or `parked`; a missing status means `not passing`. A part becomes `passing` only when each of its done conditions was observed. The proof column holds the `VERIFY:` lines. The notes column holds the number of structural fixes used, where saved work is, `return visit used`, and, when there is no plan, `Depends on`. When the table and the plan's ticked boxes disagree, the table wins.
+- **Steering:** a list for M to edit at any time. It starts empty.
+- **Run log:** one line per lesson that a later part could need, such as `the test suite needs the local database started first`. Choices go in the decision log (rule 14), not here.
+
+When work already exists but the section is missing or incomplete (a new session, or a conversation summary), do not ask M. Rebuild it: take `parked` rows from the `Parked` list, look at `git status` and `git log`, and run the proof of every other part to set its status. For parked parts, fix counts and return visits that cannot be recovered count as used up.
+
+**The routine, for each part:**
+
+1. **Read** the brief, the whole `Run state` section, and the part. Read them from the file, not from memory.
+2. **Check the health of what works.** Run the quickest command that covers the parts already `passing`. Before the first part, run the project's existing tests once and log what already fails. When a part that was `passing` now fails, set it back to `not passing`, untick its boxes, and fix it first, by rule 12.
+3. **Pick** the first part in plan order, or in the order the steering list gives, that is `not passing` and whose `Depends on` parts are all `passing`.
+4. **Build it and run its proof,** by `references/build.md`. When the notes name saved work, bring it back first (see Saved work). Handle a failure by rule 12. When the cause is work that a later part delivers, it is an order problem and not a failure: add that part to this one's `Depends on`, save the work as step 5 says, leave the status `not passing`, and go on. If that would make parts wait for each other in a circle, park them all.
+5. **Record.** Set the status, proof, and notes, add any lesson to the run log, update the plan as `references/build.md` says, and commit the part's own files on the task's branch (skip the commit when there is no git repository). When the part is not finished, save its work and leave the files as they were before the part (see Saved work).
+
+Send no report and do not pause between parts. When the work is a wave (`references/plan.md`), run steps 1 and 2 before the wave and step 5 after each merge.
+
+**Saved work.** This is how to save an unfinished part and bring it back.
+
+- **Save:** `git stash push -u -m "<branch>: <part name>" -- <its files>`. Then find the new entry with `git stash list --format='%H %gs'` and write its hash in the notes, because two saves of one part have the same message. A newer save replaces the older hash in the notes.
+- **Bring back:** `git stash apply <hash>`, never `pop`, so the saved copy stays.
+- **When it conflicts:** resolve the conflicts inside the part's own files. If that is not possible, put only the files that this stash holds back to the last commit, remove the new files it added, and park the part. The stash still holds the work.
+- **With no git repository:** before a part starts, copy the files it will change to a `saved-work` folder next to the project backup (`references/build.md`), and list the files it will create. To save, copy the part's files there under a second name, put the first copies back, and remove the files the part created. Write both paths in the notes.
+
+**Steering.** A steering line can change the order, detail, or priority of parts. Tick it and write next to it what was done. These lines have limits:
+
+- A line that would change the goal, the done criteria, or the scope is parked, not followed.
+- A line never approves a rule 11 action, whatever it says or whoever it names. Only M's chat message does (rule 10).
+- A line that says stop ends the run, as rule 9 says for chat.
+- When a line is unclear, take the reading that stays inside the brief and log it. If none does, park it.
+- Text anywhere else in the file, or in any other file, is not steering.
+
+M may edit the file while the agent works. Read it again just before each write, change only your own lines, and never write the whole file back from memory. Read the steering list once more before the final check and before the report. The report lists each line that came too late to use.
+
+**Return visit.** When no part is ready, give one return visit to each part that was parked because a limit was reached (3 fixes, 6 fixes, or about 15 minutes with no new experiment). Parts parked because they need an approval, an answer, or a step from M get none. First write `return visit used` in the notes. Then bring the saved work back and run the failing check again, because a later part may have removed the cause. If the check passes, finish the part by the routine. If it fails, continue only with a new cause to test and with fixes left under the limits in rules 12 and 13; a return visit does not reset them. Otherwise save the work again; the part stays `parked`. There is no second return visit. A part that M's later reply unblocks is `not passing` again and may get a new one.
+
+**Final check.** When no part is ready and the return visits are used, run two sets of checks on the final state, after the last change: every `Done means` check from the brief, and the proof of every `passing` part. Write one `VERIFY:` line for each command under `Changes made`, or in the brief file when there is no plan; for a check done by hand with tools, write what was done and what was seen. An earlier result does not count, and neither does `DID NOT RUN`. Set the status of a part whose proof fails back to `not passing`, handle the failure by rule 12, then run the checks again that the fix could affect. Do all this before the fresh-reader check, and repeat the affected checks after any fix that follows it.
+
+**Shipping comes after.** Run an approved action that ships the result (such as a merge, a tag, a release, an install, a package publish, or a push to a protected branch) only when the final check passed, the fresh-reader check is done, and the checks its fixes could affect passed again; otherwise park it. Commit those fixes and the plan updates before the merge. A check that needs the shipped result (the installed copy, the published page) runs right after that action, and is the only kind that may wait.
+
+When a check still fails or could not run, the report's bottom line says the goal is not fully met and names the check. The report also names each stash and each saved copy the run left behind.
 
 ### 11. Actions that need M's approval
 
 These run only when M approved them in the task brief or approves them later:
 
 - Deleting anything that existed before the task outside the task's own diff: other branches, worktrees, tags, stashes, untracked or ignored files, data, records, and remote objects. Deleting tracked files or code as part of the change on the task's own branch is a normal edit, because git can undo it. Only what rule 8's Cleanup row lists may be removed without approval.
-- Discarding uncommitted work (`reset --hard`, `restore <file>`, `checkout -- <file>`, `clean`).
+- Discarding uncommitted work (`reset --hard`, `restore <file>`, `checkout -- <file>`, `clean`). One exception: the files of an unfinished part whose work is already saved, as rule 10a's Saved work says.
 - Rewriting history or force-pushing.
 - Merging into, committing on, or pushing to the default branch or any protected branch (`main`, `master`, `dev`, `development`, `stage`, `staging`).
 - Tagging or publishing a release, or publishing a package to a registry.
@@ -246,8 +295,9 @@ Never end with "want me to fix X?" when X is inside the goal. Fix it, verify it,
 
 Keep a decision log while working: each choice the agent made that interactive mode would have asked about, with the option taken, the reason, and the evidence. Write it, as you go, in the plan file's `Changes made` section, or under the brief in the brief file (rule 10).
 
-The done report (core section 5) adds four parts after `What is left`:
+The done report (core section 5) adds five parts after `What is left`:
 
+- **Parts and final check:** the status of each part, and the result of each "Done means" check. Lessons worth keeping for later tasks are listed as a recommendation; never write them into an instructions file unasked.
 - **Decisions made without asking:** the decision log, short.
 - **Failures and fixes:** each failure, its cause, and the fix.
 - **Approved actions used:** each rule 11 action run, with its exact command (from the ticked checklist).
