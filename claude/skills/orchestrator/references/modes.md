@@ -23,7 +23,7 @@ A round is one pass by a fresh reader or reviewer over a plan, a research brief,
 | Research sources for a brief | at least 5 credible, one primary | at least 8 credible, two primary; the brief's `## Method` section states this minimum |
 | Explore options: approaches offered | 2 to 3 | 3 to 4; fewer, with the reason stated, when fewer real ones exist (never an invented option) |
 | Interrogate closing rounds | riskiest assumption only; the brief and the final message write `not covered: minimal session mode` under `Premortem checks` | premortem and riskiest assumption |
-| Diagnose and Test playbooks | unchanged | unchanged |
+| Diagnose, Test, and Explain playbooks | unchanged | unchanged |
 
 ## Rules
 
@@ -35,7 +35,7 @@ Ask M exactly once per session, in the first reply that is not in the Answer lan
 
 - Begin working in minimal session mode and interactive execution mode immediately in that same reply. Never delay the task while waiting for M's answer.
 - An answer that names only one of the two settings leaves the other at its default.
-- If M selects autonomous, rule 10 runs before any more work on the current task.
+- If M selects autonomous, rule 10 runs before any more work on the current task, except in a lesson (rule 8).
 - If M does not explicitly select a session mode, the session remains in minimal.
 - If M selects maximal:
   - In the Research, Interrogate, or Plan lane, restart the task from the maximal opening step (rule 6).
@@ -142,6 +142,8 @@ Autonomous is the opposite of fast. The agent still writes the plan, runs every 
 | Cleanup | Offered | Removed without asking: scratch files and test agents the task created, and the task's worktree once it has nothing uncommitted, untracked, or ignored and its branch is pushed or merged, and each of a wave's part worktrees once its branch is merged into the task's branch and it has nothing uncommitted, untracked, or ignored except unchanged copies of ignored files the lead put there, and then its part branch. Never removed without approval: saved work of a part (stashes and copies), backups, the plan, brief, and RCA files, the task's branch, any remote branch or pull request, and anything that existed before the task; these are parked items that state what removal would delete |
 
 Any other wait in a playbook or in core section 4 that is not named in this table, in rule 11, or in rule 13 is settled by the agent's recommendation and logged (rule 14). A playbook wait that guards a rule 11 action, or data leaving the machine, is never settled this way: it is parked. The catch-all covers, for example: a plan opener, a test list OK, a pause after each build part, confirming a diagnosis card, picking from options, offers (subagents, worktrees, extra review rounds), contested findings, runtime questions, keep-or-delete questions, lane ambiguity, and a write-scope rescan that differs from the plan without changing scope. A check that cannot be independent is run in-session and marked partial, with no stop. Plan drift that changes the goal or done criteria is parked (rule 13); the maximal opening step goes in the brief (rule 10); a missing setting takes the more conservative value (more rounds, more sources) and is logged (rule 7).
+
+**A lesson keeps M's pace in both execution modes.** The route, the menu, and the check questions of the Explain playbook wait for M and are never settled by the agent. A lesson needs no task brief (rule 10), because its only write is its notes file. When a lesson is one part of a larger autonomous task, write the whole explanation in one piece and do not wait.
 
 ### 9. What never changes in autonomous mode
 
@@ -274,6 +276,8 @@ When something needs M, the agent does not stop the run. It writes the item into
 - A blocking flag that touches auth, security, stored data, or a public contract.
 
 The agent sends M one message only when the task is done, or when nothing left can move without M. That message lists every parked item with its recommendation, so one reply ("approve all", "1 yes, 2 no") unblocks them all. After the reply, the run continues in autonomous mode.
+
+A lesson's waits (rule 8) are its normal pace, not stops.
 
 Stop at once, without finishing other work, only when:
 

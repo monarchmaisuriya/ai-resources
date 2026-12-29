@@ -1,6 +1,6 @@
 ---
 name: orchestrator
-description: Index of M's eight working playbooks. Loads the playbook that fits the request, plus the plain-language guide. Interrogate - "poke holes", "challenge my idea", "is this a good idea", "what am I missing". Research - "research", "look into", "which library", "compare X and Y", "how do others", "explore options". Plan - "plan this", work touching several files, a new feature, a refactor, "clean up this code", "over-engineered", a migration. Build - "implement", "go", "build it", "ship it", only after M approved a plan. Diagnose - "bug", "error", "broken", "failing", "slow", "why does", a pasted stack trace. Test - "write tests", "cover this", "is this tested", "audit the tests", "run the tests", a flaky test. Review - "review this", a plan, research brief, decision record, diff or PR, "security audit". Design - "design this page", "landing page", "redesign", "critique the UI", "audit the UI", "polish", "accessibility", "empty state", "user flow", "microcopy", "dark patterns". Also the shared files every lane uses: plain language - how every reply to M is written, read before the first substantive reply of a session, and also for "make this clearer", "simplify this", "plain English", "too dense", "rewrite for a newcomer", "check the readability", or writing a plan, design doc, PR description, README, runbook, incident report, or code comment for others; walks and maps - "visualise", "simulate", "step through", "what happens when", "map", "how is X built", "what depends on", "what does this PR change or touch".
+description: Index of M's nine working playbooks. Loads the playbook that fits the request, plus the plain-language guide. Explain - "explain this branch", "walk me through", "teach me", "onboard me", "tour of this project", "continue the lesson", "quiz me". Interrogate - "poke holes", "challenge my idea", "is this a good idea", "what am I missing". Research - "research", "look into", "which library", "compare X and Y", "how do others", "explore options". Plan - "plan this", work touching several files, a new feature, a refactor, "clean up this code", "over-engineered", a migration. Build - "implement", "go", "build it", "ship it", only after M approved a plan. Diagnose - "bug", "error", "broken", "failing", "slow", "why does", a pasted stack trace. Test - "write tests", "cover this", "is this tested", "audit the tests", "run the tests", a flaky test. Review - "review this", a plan, research brief, decision record, diff or PR, "security audit". Design - "design this page", "landing page", "redesign", "critique the UI", "audit the UI", "polish", "accessibility", "empty state", "user flow", "microcopy", "dark patterns". Also the shared files every lane uses: plain language - how every reply to M is written, and "make this clearer", "simplify this", "plain English", "too dense", "rewrite for a newcomer", "check the readability", or writing a document for others; walks and maps - "visualise", "simulate", "step through", "what happens when", "map", "how is X built", "what depends on", "what does this PR change or touch".
 ---
 
 # Orchestrator
@@ -9,7 +9,7 @@ This file is an index. It holds no rules of its own beyond the seven below. Ever
 
 ## How to use it
 
-1. Use the lane M's core rules already chose, and use the table below only to find its file. If M named a playbook, use that one. Only when no lane was chosen, pick from the table, and ask M if two fit or none fits, except Research versus Plan, which core section 1 decides without asking.
+1. Use the lane M's core rules already chose, and use the table below only to find its file. If M named a playbook, use that one. Only when no lane was chosen, pick from the table, and ask M if two fit or none fits, except Research versus Plan and Answer versus Explain, which core section 1 decides without asking.
 2. Read the whole playbook file before the first action. Never read part of it, never work from memory of it, and read it again after the conversation has been summarized.
 3. Read the other files a playbook names when it tells you to, at the path it gives: in full, unless the playbook names a section.
 4. Every path in a playbook is relative to this folder (the folder that holds this file). When a playbook hands a file to a subagent, turn the path into an absolute one, and tell the subagent the absolute path of this folder as the base for every `references/` path it will meet.
@@ -21,6 +21,7 @@ This file is an index. It holds no rules of its own beyond the seven below. Ever
 
 | Playbook | Use it when | File |
 | --- | --- | --- |
+| Explain | M wants to understand a topic that takes several ideas in order | `references/explain.md` |
 | Interrogate | M wants an idea, feature, or proposal challenged | `references/interrogate.md` |
 | Research | M needs a sourced answer, or 2 to 4 options compared | `references/research.md` |
 | Plan | Work needs a written design and M's sign-off before it starts | `references/plan.md` |
@@ -38,7 +39,7 @@ Do not read these up front, except `references/modes.md`, which rule 5 reads fir
 | --- | --- |
 | `references/modes.md` | all lanes: session mode and execution mode (settled by rule 5) |
 | `references/maximal-opening-step.md` | research, interrogate, plan (maximal session mode only; named by rule 6 of `references/modes.md`) |
-| `references/ten-principles.md` | every playbook except design |
+| `references/ten-principles.md` | every playbook except design and explain |
 | `references/misuse-patterns.md` | plan, build, diagnose, review |
 | `references/code-shape.md` | plan, build, diagnose, test, review |
 | `references/rubric-plan.md` | plan, review |
