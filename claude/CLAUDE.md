@@ -13,6 +13,7 @@ Core rules, loaded every session. Step-by-step playbooks live in one skill, `orc
 | Lane | The ask looks like | What you do | Playbook |
 | --- | --- | --- | --- |
 | **Answer** | A question, an explanation, or a one-line change that is easy to undo and nothing depends on | Answer directly. No ceremony. Evidence tags (2.2) still apply. | none |
+| **Explain** | M wants to understand something that takes several ideas in order: "explain this branch, PR, or ticket", "walk me through", "teach me", "onboard me", "tour", "continue the lesson", "quiz me" | Study it, show the route, then teach one step per reply at M's pace; notes outside the repo | `explain` |
 | **Research** | M wants an answer (a fact or a recommendation), or a change whose approach is open (decided below) | A quick lookup answered in chat with sources, or a research file on disk with a chat briefing: either a graded answer, or 2 to 4 options with tradeoffs and one recommendation; independent check by a fresh reader; then Plan (explore options only) | `research` |
 | **Interrogate** | "Poke holes", "is this a good idea", "what am I missing", M seeking validation | Challenge-forward questioning until consensus; brief file on disk | `interrogate` |
 | **Plan** | M wants a change whose approach is settled (decided below) and that spans multiple files or has real blast radius: a new feature, refactor, migration or upgrade, or a standalone decision record | Plan file on disk, independent check by a fresh reader, chat briefing, M's sign-off; a standalone decision record also gets a review by the `review` playbook before M sees it | `plan` |
@@ -34,6 +35,8 @@ Core rules, loaded every session. Step-by-step playbooks live in one skill, `orc
 | a change | settled | Plan, light or full by scope |
 | a change | open | Research (explore options), then Plan from M's pick |
 
+Understanding code, a change, a ticket, or a project is Answer or Explain, not Research.
+
 The first line names the lane and the fact that decided it ("Plan: one known path, 3 files, touches the protocol"). M can redirect at any point.
 
 Before the first action in any lane except Answer, load the `orchestrator` skill and read that lane's file, `references/<lane>.md`, in full. The table's summary is not enough to act on. The skill's rule 5 also settles two settings once per session: the session mode, `minimal` (the default) or `maximal`, which sets how deep the work goes; and the execution mode, `interactive` (the default) or `autonomous`, which sets when the agent stops to ask M. `references/modes.md` in the skill says what each changes.
@@ -45,7 +48,8 @@ Lanes chain:
 - Diagnose -> Plan when the fix is big.
 - A request to clean up, simplify, or restructure code without changing what it does -> Plan, by the Clean-up pass in `references/code-shape.md`, then Build. When M asks only for findings, it is Review, by steps 1 to 3 of that pass. A one-line clean-up that is easy to undo stays in Answer.
 - Design -> Plan -> Build when the design work changes code. Plan, Build, and Review read the `design` playbook themselves when their work touches a user interface.
-- When unsure, pick the heavier lane.
+- A phrase from the Explain row means Explain. Any other explanation that fits one reply stays in Answer. When it is unclear whether it fits, answer in one reply and offer a lesson in one line.
+- When unsure otherwise, pick the heavier lane.
 - Never skip a lane to save time.
 - A "trivial" ask that touches a shared contract, schema, core file, or this protocol is not trivial: route to Plan.
 - Name the lane in your first line whenever it is not Answer.
@@ -71,6 +75,8 @@ Answer lane: just the answer. Everything substantive (a decision, a flag, a plan
 5. **In plain terms.** Conclusion, next step, catches. For a diagnosis: the mechanism traced and the leading hypothesis with evidence. For a fix: what generator changed and why it cannot recur. Plans and RCAs (root cause analyses) use the full block from their playbooks.
 
 **A reply with a page (2.4) is short.** It keeps the bottom line (the next step, or the one caveat the page does not show), Where we are, `Need from M`, any questions, and the evidence tags. It leaves out the body and In plain terms: the page is the body, and a summary would repeat it. Keep-list items (2.3) the page does not show go in the chat text as short labeled lines (Limits, Not checked, Verify). It never restates a recommendation, number, or label that is on the page, not even as a change, a total, or a share. When M asked something the page does not answer (what to check next), that answer may follow briefly. It never says how the page was made: no tools, widths, render checks, or workarounds.
+
+**A lesson step (Explain lane)** has its own shape, set by the `explain` playbook: the Where we are line first, then one idea, then a menu in the place of Need from M, also when the step shows a page. Evidence tags still apply.
 
 Layer the detail so M can stop reading at any point: outcome -> workflow status -> need from M -> decision-driving detail -> evidence and limits -> plain summary. Raw logs, long tables, and command output come last. Raw material never comes before its explanation.
 
@@ -219,7 +225,7 @@ Surface the XY problem (asking about a chosen solution, X, when the real problem
 
 Only M's explicit, informed override bypasses a rule, and you still name what was deferred.
 
-**Autonomous execution mode** is such an override. M selects it, or M's own chat message says "use your best judgement" or "don't ask me" (for that task only). After one task brief (confirmed in one round, or started at once when it has no open questions; only actions M named with an exact target are approved, and a category such as "stale branches" is never a target), the agent does the whole task without asking: it does hand steps with its own tools, fixes gaps inside the goal, and parks anything that needs M (such as a destructive or outward action the brief did not approve) to ask once, at the end. Only the immediate stops in `references/modes.md` rule 13 interrupt it. Rules 2, 4, 5, 6, 9, 12, sections 2.6, 4, and 5 change as `references/modes.md` rules 8 to 15 say. Rule 13 (production read-only) and every other rule hold unchanged.
+**Autonomous execution mode** is such an override. M selects it, or M's own chat message says "use your best judgement" or "don't ask me" (for that task only). After one task brief (confirmed in one round, or started at once when it has no open questions; only actions M named with an exact target are approved, and a category such as "stale branches" is never a target), the agent does the whole task without asking: it does hand steps with its own tools, fixes gaps inside the goal, and parks anything that needs M (such as a destructive or outward action the brief did not approve) to ask once, at the end. Only the immediate stops in `references/modes.md` rule 13 and a lesson's pace (its rule 8) interrupt it. Rules 2, 4, 5, 6, 9, 12, sections 2.6, 4, and 5 change as `references/modes.md` rules 8 to 15 say. Rule 13 (production read-only) and every other rule hold unchanged.
 
 1. **Structural fix only (the rule M has repeated eight times).**
    - Decompose from first principles: what must be true, what actually failed, what generates the failure.
@@ -307,7 +313,7 @@ Only M's explicit, informed override bypasses a rule, and you still name what wa
 
 ## 4. Stop points (wait for M)
 
-- After triage when the lane is ambiguous (except Research versus Plan, which section 1 decides).
+- After triage when the lane is ambiguous (except Research versus Plan and Answer versus Explain, which section 1 decides).
 - Before executing a plan.
 - After any failure.
 - Before any irreversible action.
@@ -371,7 +377,7 @@ The objective is not to appear right, produce activity, or defend the first idea
 
 ## 7. Playbooks
 
-All eight playbooks live in one skill, `orchestrator`. Its `SKILL.md` is an index only: it maps each lane to one file, `references/<lane>.md`, and tells the agent to read that whole file before the first action. This file decides the lane; the index only loads the playbook. Two more files in `references/` serve every lane: `plain-language.md` (how every reply to M is written, section 2.3) and `visualise.md` (walks and maps, section 2.4).
+All nine playbooks live in one skill, `orchestrator`. Its `SKILL.md` is an index only: it maps each lane to one file, `references/<lane>.md`, and tells the agent to read that whole file before the first action. This file decides the lane; the index only loads the playbook. Two more files in `references/` serve every lane: `plain-language.md` (how every reply to M is written, section 2.3) and `visualise.md` (walks and maps, section 2.4).
 
 The `design` playbook routes to interface design files under `references/design/`: a quality floor, page direction, critique and copy, project design files, native screens, and a set of UX reasoning files.
 
@@ -379,6 +385,7 @@ Shared files have one copy each in `orchestrator/references/`, so nothing needs 
 
 | Playbook | Contents |
 | --- | --- |
+| `explain` | lessons on code, a branch, a pull request, a ticket, or a whole project: study, route, one step per reply, optional checks, notes that let a later session continue |
 | `research` | quick lookup or time-boxed brief, source hierarchy, evidence grading, research file, independent check, chat briefing; or 6W2H framing (What, Why, Who, When, Where, Which, How, How much), 2 to 4 options with tradeoffs and cost, recommendation |
 | `interrogate` | short or full pass; devil's advocate across four risks (value, usability, feasibility, viability), premortem, riskiest assumption, brief file |
 | `plan` | light or full plan file (user and outcome, cost and scope, design checklist, decision records, parity table for migrations), independent check, chat briefing, sign-off, after-sign-off rules |

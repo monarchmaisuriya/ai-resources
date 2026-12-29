@@ -38,6 +38,7 @@ Stop means: words to M, then wait.
    - After the widget: what the picture shows, each as a finding: claim, because evidence, which means consequence (core section 2.2).
    - Last: every assumption and simplification, and every `inferred` and `unverified` part with its check.
    - Every tag, assumption, and finding is in the chat text too, so M can act without the widget.
+   - Inside a lesson step (`references/explain.md`), the step's own shape wins: at most one finding, plus the assumptions that change it, in the step's text. The remaining evidence, tags, and assumptions stay in the picture and are given when M asks.
    - A subagent never calls a display tool. It returns the ASCII step table for a walk, or the ASCII box list for a map (`references/visualise/rendering.md`), to the agent that called it.
 8. **Let M drive.** M changes inputs, picks scenarios, or steps through. When M asks about a state they reached, read it back (`references/visualise/rendering.md`, "Reading the widget back"), then answer or re-render.
 
