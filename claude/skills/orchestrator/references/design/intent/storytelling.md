@@ -115,6 +115,14 @@ When invoked alone (not embedded in another skill's work), run this loop:
    - Am I engineering stakeholder assent by shortcut?
 6. **If any refusal triggers**, name it explicitly and propose what to do instead — don't paper over the gap.
 
+## Rehearse the takeaway
+
+Write the one sentence the audience should be able to repeat and the decision it informs. Pick a concrete moment that shows why it matters. Explain the mechanism in terms the audience uses, then return to the consequence. Keep one turning point per decision. If the outcome is still unknown, end with the next test.
+
+For example, “A customer saw a timeout and tried again. Both requests reached the queue. We found two jobs for one order.” That supports checking how retries are handled. It does not establish that the customer paid twice. Show the payment record before making a claim about charges.
+
+For a live talk, pause before revealing the result so listeners can predict it. For a written account, put the result first. Ask a reviewer to retell what happened, why and what remains uncertain without seeing the original. If the retelling turns a possibility into a fact, fix the transition and repeat the check. Without a reviewer, label any rehearsal as a self-check and leave audience recall unmeasured.
+
 ## When evidence is thin
 
 If the project doesn't have enough evidence to support the pattern honestly, surface the gap rather than papering over it:
