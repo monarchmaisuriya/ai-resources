@@ -59,7 +59,7 @@ Do not read these up front, except `references/modes.md`, which rule 5 reads fir
 | `references/code-shape.md` | plan, build, diagnose, test, review |
 | `references/domain-modeling.md` | resolving project terminology and testing the meaning of contracts |
 | `references/prototype.md` | design comparisons and exploratory trials in research, plan and build |
-| `references/product-decisions.md` | interrogate, research, plan and review when feature priority, launch strategy, adoption or pilot results drive a decision |
+| `references/product-decisions.md` | interrogate, research, plan and review when feature priority, launch strategy, sales handoffs, adoption or pilot results drive a decision |
 | `references/rubric-plan.md` | plan, review |
 | `references/rubric-adr.md` | plan, review |
 | `references/rubric-research.md` | research, review |
