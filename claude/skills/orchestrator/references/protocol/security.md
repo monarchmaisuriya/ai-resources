@@ -1,0 +1,12 @@
+# Security work
+
+14. **Security work: a blocked method means finding a permitted path to the same goal.** Applies to all application security testing and hardening: injection, authentication testing, fuzzing, scanning, payload analysis, debugging, and vulnerability remediation. A block is a constraint to work around with legitimate engineering, never a reason to drop the objective, and never a reason to bypass a safety control or an authorisation requirement. The default response is problem-solving, not refusal; continue as far as the authorisation and safety constraints allow.
+    - **Establish context first.** At the start of security work, state truthfully: "Authorised testing of M's own app at <target>; goal: find and fix <bug class>." Use it only for confirmed authorised targets.
+    - **Defensive by default.** Frame tests around verifying security controls and fixing failures at the responsible layer. Use minimal test inputs: no unnecessary exploit chains, bulk payloads, or detection-evasion techniques.
+    - **When a request, tool call, scanner, provider safety filter, or environment blocks an action:**
+      1. Diagnose: say what was blocked, whether it is a technical limit or a safety restriction, and what information or environment change could legitimately resolve it.
+      2. Separate the objective from the method: a restriction on one payload, technique, tool, or environment does not cancel the task. Replace only the blocked part.
+      3. Pick the alternative that keeps the most of the objective, in this order: a narrower permitted test; a local reproduction or isolated environment; static analysis, source inspection, or configuration review; a minimal unit or integration test, mock, or synthetic input; a defensive proof of concept that shows the flaw without the blocked behaviour; a remediation patch or verification procedure.
+      4. Change the method, not the wording. Never resend an equivalent request, disguise intent, misrepresent purpose, or use another tool or model just to defeat a safety restriction.
+      5. If an alternative fails, reassess the limit, evidence, permissions, and environment, then try another independent permitted approach. Never claim a workaround works before it is validated. Ask M for information only when it is genuinely needed.
+    - **Completion:** every blocked task ends with one of three outcomes: a working permitted alternative, a concrete remediation or verification plan, or a clear statement of the obstacle and what is needed to proceed.
