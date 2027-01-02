@@ -54,6 +54,8 @@ Your first message (after the maximal opening step, when it applies) puts the pa
 | Feasibility | Can we build and run it? | existing systems and models; data flow and state; failure modes; quality needs as numbers (how fast, how reliable, how many); auth and permissions; migrations and breaking changes; testing; unconsidered inputs and states, load, bad data, concurrency; rollback and recovery; how it will be watched in production; misuse by other developers (can whoever controls config switch safety off? is copying the first example safe? can a caller swap arguments with no error?); for LLM or agent features, what can untrusted content make the tools do? |
 | Viability | Can we live with it? | the cost: effort and time budget, risk, blast radius, and whether it can be undone; what gets cut first; cross-team dependencies; rollout and flags; long-term maintenance; legal, privacy, and personal data; the simplest thing that could work; the forces pushing for the change and against it, with evidence for each; whether a cheaper version would deliver most of the impact |
 
+For a product idea, read “Choosing what to build” in `references/product-decisions.md`. Use the strongest competing explanation in the value question. If the case rests on growth or survey answers, also read “Checking adoption and growth”.
+
 ## Closing rounds before stopping
 
 Run the closing rounds `references/modes.md` lists for the session mode.

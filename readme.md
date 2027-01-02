@@ -16,6 +16,8 @@ A collection of reusable instructions, skills, and working playbooks for AI-assi
 - **[Session modes](claude/skills/orchestrator/references/modes.md)**: a once-per-session choice between `minimal` (the default) and `maximal` that sets how much detail and how many check rounds the playbooks spend.
 - **[Execution modes](claude/skills/orchestrator/references/modes.md#execution-modes)**: a second choice, made at the same time, that sets when the agent stops to ask. `interactive` (the default) waits at every approval point. `autonomous` agrees the goal and the approved actions in one brief, then does the whole task without asking, and stops early only when going on would be unsafe or pointless (a possible production target, for example). In work with two or more parts it keeps a written record of each part with its proof. It checks everything again before shipping, and leaves any destructive or outward action the brief did not approve for one list at the end.
 
+For decisions about what to build next, the [product decision guide](claude/skills/orchestrator/references/product-decisions.md) connects feature requests with observed use, checks survey and growth figures, and separates passing software tests from evidence for a wider rollout.
+
 ## Working playbooks
 
 | Playbook | Purpose |

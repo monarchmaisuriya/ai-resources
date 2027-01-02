@@ -3,7 +3,8 @@ name: orchestrator
 description: >-
   Route M's software work to the relevant playbook. Use for step-by-step lessons,
   hands-on coding lessons, onboarding and project tours, challenging assumptions,
-  weighing new evidence, researching options, planning features or refactors,
+  prioritizing features, assessing adoption and pilots, weighing evidence,
+  researching options, planning features or refactors,
   implementing approved plans, diagnosing failures or slow code, writing or
   auditing tests, reviewing removals, changes or decisions, security audits,
   and interface design or critique. Also use for plain-language rewrites and
@@ -51,6 +52,7 @@ Do not read these up front, except `references/modes.md`, which rule 5 reads fir
 | `references/ten-principles.md` | every playbook except design and explain |
 | `references/misuse-patterns.md` | plan, build, diagnose, review |
 | `references/code-shape.md` | plan, build, diagnose, test, review |
+| `references/product-decisions.md` | interrogate, research, plan and review when feature priority, adoption or pilot results drive a decision |
 | `references/rubric-plan.md` | plan, review |
 | `references/rubric-adr.md` | plan, review |
 | `references/rubric-research.md` | research, review |
