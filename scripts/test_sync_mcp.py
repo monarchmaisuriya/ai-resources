@@ -12,8 +12,8 @@ spec.loader.exec_module(sync_mcp)
 
 CLAUDE = {
     "mcpServers": {
-        "remote-oauth": {"type": "http", "url": "https://a.example/mcp", "oauth": {"clientId": "cid", "callbackPort": 3118}},
-        "remote-token": {"type": "http", "url": "https://b.example/mcp", "headers": {"Authorization": "Bearer abc", "CF-Id": "${CF_ID}"}},
+        "remote-oauth": {"type": "http", "url": "http://127.0.0.1:9100/mcp", "oauth": {"clientId": "cid", "callbackPort": 3118}},
+        "remote-token": {"type": "http", "url": "http://127.0.0.1:9101/mcp", "headers": {"Authorization": "Bearer abc", "CF-Id": "${CF_ID}"}},
         "local-tool": {"type": "stdio", "command": "uv", "args": ["run", "x"], "env": {"LEVEL": "info"}},
         "hyperbox": {"type": "stdio", "command": "hyperbox", "args": []},
     }
@@ -24,7 +24,7 @@ CODEX = '''model = "gpt"
 trust_level = "trusted"
 
 [mcp_servers.notion]
-url = "https://n.example/mcp"
+url = "http://127.0.0.1:9102/mcp"
 
 [mcp_servers.node_repl]
 command = "node"
@@ -33,10 +33,10 @@ command = "node"
 A = "1"
 
 [mcp_servers.gone]
-url = "https://gone.example/mcp"
+url = "http://127.0.0.1:9103/mcp"
 '''
-OPENCODE = {"$schema": "https://opencode.ai/config.json", "provider": {"p": 1},
-            "mcp": {"servers": {"own": {"type": "local", "command": ["own"]}, "gone": {"type": "remote", "url": "https://gone.example/mcp"}}}}
+OPENCODE = {"$schema": "./config.schema.json", "provider": {"p": 1},
+            "mcp": {"servers": {"own": {"type": "local", "command": ["own"]}, "gone": {"type": "remote", "url": "http://127.0.0.1:9103/mcp"}}}}
 
 
 class SyncTest(unittest.TestCase):
@@ -85,7 +85,7 @@ class SyncTest(unittest.TestCase):
         cfg = self.opencode()
         servers = cfg["mcp"]["servers"]
         self.assertEqual(set(servers), {"remote-oauth", "remote-token", "local-tool", "own"})
-        self.assertEqual(servers["remote-oauth"], {"type": "remote", "url": "https://a.example/mcp", "oauth": {"client_id": "cid", "callback_port": 3118}})
+        self.assertEqual(servers["remote-oauth"], {"type": "remote", "url": "http://127.0.0.1:9100/mcp", "oauth": {"client_id": "cid", "callback_port": 3118}})
         self.assertEqual(servers["remote-token"]["headers"], {"Authorization": "Bearer abc", "CF-Id": "{env:CF_ID}"})
         self.assertIs(servers["remote-token"]["oauth"], False)
         self.assertEqual(servers["local-tool"], {"type": "local", "command": ["uv", "run", "x"], "environment": {"LEVEL": "info"}})

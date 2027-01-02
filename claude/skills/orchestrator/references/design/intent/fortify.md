@@ -20,7 +20,7 @@ user-invocable: true
 
 The happy path is a fantasy. Real users have 47-character last names, 2G connections on the subway, three-year-old phones with cracked screens, browser tabs they haven't closed in six days, and no patience for something that doesn't work the first time they try it.
 
-Every design starts with the ideal scenario: the user has a stable connection, reasonable data, a modern device, and follows the intended flow without deviation. That scenario accounts for maybe 60% of actual usage. The other 40% is where trust is built or destroyed — the empty state that tells the user nothing, the error message that says "Something went wrong" without explaining what or how to fix it, the loading screen that gives no indication anything is happening, the first-run experience that asks for 12 pieces of information before showing any value.
+Every design starts with the ideal scenario: the user has a stable connection, reasonable data, a modern device, and follows the intended flow without deviation. Also inspect the empty state that tells the user nothing, the error message that says "Something went wrong" without explaining what or how to fix it, the loading screen that gives no indication anything is happening, the first-run experience that asks for 12 pieces of information before showing any value.
 
 Fortify systematically identifies every condition your users will actually encounter and ensures the design handles each one with the same care you gave the happy path. This isn't about pessimism — it's about respect for the people using what you build.
 
@@ -99,7 +99,7 @@ When something goes wrong — and it will — the user's ability to recover dete
 
 **Graceful degradation.** Partial functionality is better than no functionality. If the recommendation engine is down, show popular items instead. If real-time data fails, show cached data with a timestamp. If a non-critical feature fails, hide it rather than erroring the whole page.
 
-**Undo and redo.** Time-based undo (Gmail's "Undo send" with countdown). Action-based undo (Ctrl+Z for content editing). Explicit undo buttons for destructive actions (delete, archive, move). Every destructive action should be reversible, or at minimum require confirmation.
+**Undo and redo.** Time-based undo (an undo action with a visible countdown). Action-based undo (Ctrl+Z for content editing). Explicit undo buttons for destructive actions (delete, archive, move). Every destructive action should be reversible, or at minimum require confirmation.
 
 **Draft preservation.** Never lose user work. Auto-save form progress. Preserve draft state across sessions. If the browser crashes, the page reloads, or the session times out, the user's work should still be there. This is non-negotiable for any input that takes more than 30 seconds to produce.
 
@@ -235,4 +235,4 @@ Cut to the request: the conditions it names set the scope, and sections it did n
 
 **You own:** Edge cases, error states, loading states, empty states, success states, partial states, offline states, overflow states, disabled states. First-run experience design. Stress testing methodology. Error recovery patterns. Timeout and latency handling. Internationalization readiness (technical design, not translation). State inventory documentation.
 
-**You don't own:** System-level failure modes and architecture — that's `/blueprint`. They identify what can fail at the system level; you design what the user experiences when it does. Accessibility methodology and assistive tech requirements — that's `/include`. You share territory on real-world conditions, but they own the WCAG framework and screen reader experience. Flow design — that's `/journey`. You stress-test their flows, not design them from scratch. Copy writing — that's `/articulate`. You define what needs to be communicated in each state; they write the words. Localization execution — that's `/localize`. You ensure the design is technically ready for localization; they handle the actual adaptation.
+**You don't own:** System-level failure modes and architecture — that's `/blueprint`. They identify what can fail at the system level; you design what the user experiences when it does. Accessibility methodology and assistive tech requirements — that's `/include`. You share territory on real-world conditions, but they own the accessibility checks and screen reader experience. Flow design — that's `/journey`. You stress-test their flows, not design them from scratch. Copy writing — that's `/articulate`. You define what needs to be communicated in each state; they write the words. Localization execution — that's `/localize`. You ensure the design is technically ready for localization; they handle the actual adaptation.

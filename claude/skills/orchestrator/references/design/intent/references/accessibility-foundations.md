@@ -1,8 +1,8 @@
 # Accessibility Foundations
 
-## WCAG 2.2 for Designers
+## Practical accessibility checks
 
-The Web Content Accessibility Guidelines are organized around four principles: Perceivable, Operable, Understandable, Robust (POUR). Most designers encounter WCAG as a compliance checklist. That's the wrong frame. WCAG is a design specification — it tells you what your design must achieve for the full spectrum of human ability.
+Check whether people can perceive the content, operate controls, understand outcomes and use their preferred assistive tools.
 
 ### Perceivable
 
@@ -18,7 +18,7 @@ Information and interface components must be presentable to users in ways they c
 
 **Distinguishable (1.4):** Contrast ratios: 4.5:1 for normal text, 3:1 for large text (18px+ or 14px+ bold), 3:1 for UI components and graphics. These are minimums — aim higher for body text. Color must not be the only means of conveying information — a red error border needs an icon or text too, because not everyone perceives red. Text must be resizable to 200% without loss of content or functionality.
 
-**New in 2.2 — Dragging movements (2.5.7):** Any functionality that uses dragging must have a non-dragging alternative. Drag-to-reorder must also offer move-up/move-down buttons or an alternative input method.
+**Dragging movements:** Any functionality that uses dragging must have a non-dragging alternative. Drag-to-reorder must also offer move-up/move-down buttons or an alternative input method.
 
 ### Operable
 
@@ -32,9 +32,9 @@ Users must be able to operate the interface through multiple input methods — n
 
 **Navigable (2.4):** Provide a skip navigation link (first focusable element, links to main content). Use descriptive page titles. Focus order must be logical and predictable — typically matching visual reading order. Link text must make sense out of context ("Read more" fails this; "Read our accessibility policy" passes). Headings and labels must be descriptive.
 
-**New in 2.2 — Focus not obscured (2.4.11):** When a component receives keyboard focus, it must not be entirely hidden by other content (sticky headers, modals, toasts). At least partially visible.
+**Focus not obscured:** When a component receives keyboard focus, it must not be entirely hidden by other content (sticky headers, modals, toasts). At least partially visible.
 
-**New in 2.2 — Target size (2.5.8):** Interactive targets must be at least 24x24 CSS pixels, with certain exceptions (inline links, native browser controls). This benefits motor-impaired users, touch users, and everyone with large fingers on small screens.
+**Target size:** Interactive targets must be at least 24x24 CSS pixels, with certain exceptions (inline links, native browser controls). This benefits motor-impaired users, touch users, and everyone with large fingers on small screens.
 
 ### Understandable
 
@@ -46,9 +46,9 @@ Content and interface behavior must be understandable to the user.
 
 **Input assistance (3.3):** Errors must be identified and described in text. Labels and instructions must be provided for user input. Error suggestions must offer correction when possible. Important submissions (financial, legal, data modification) must be reversible, verified, or confirmed.
 
-**New in 2.2 — Redundant entry (3.3.7):** Don't ask users to re-enter information they've already provided in the same process. If shipping and billing address are the same, offer a checkbox instead of making them type it twice. Autocomplete where possible.
+**Redundant entry:** Don't ask users to re-enter information they've already provided in the same process. If shipping and billing address are the same, offer a checkbox instead of making them type it twice. Autocomplete where possible.
 
-**New in 2.2 — Accessible authentication (3.3.8):** Authentication should not require cognitive function tests (puzzles, memory tasks) unless an alternative is provided. Support password managers, passkeys, and copy-paste for verification codes.
+**Accessible authentication:** Authentication should not require cognitive function tests (puzzles, memory tasks) unless an alternative is provided. Support password managers, passkeys, and copy-paste for verification codes.
 
 ### Robust
 
@@ -84,7 +84,7 @@ Software that allows users to navigate and interact by speaking commands. Dragon
 
 Software or OS features that enlarge portions of the screen. Used by people with low vision who can see but need larger content.
 
-**Design implication:** At 200% zoom, users see roughly one quarter of the original viewport. At 400%, one sixteenth. Layout must reflow — content that requires horizontal scrolling at zoom levels up to 400% fails WCAG 1.4.10. Think of magnification as a very narrow viewport, not a zoomed-in version of the full page.
+**Design implication:** At 200% zoom, users see roughly one quarter of the original viewport. At 400%, one sixteenth. Layout must reflow — content that requires horizontal scrolling at zoom levels up to 400% fails the reflow check. Think of magnification as a very narrow viewport, not a zoomed-in version of the full page.
 
 ---
 
@@ -136,7 +136,7 @@ Content that updates dynamically (notifications, chat messages, status changes, 
 
 ### Keyboard Patterns for Custom Components
 
-Native HTML elements (buttons, links, inputs) come with built-in keyboard behavior. Custom components need manual keyboard implementation following WAI-ARIA Authoring Practices.
+Prefer native controls with built-in keyboard behaviour. For custom controls, test focus, navigation, activation and escape with a keyboard.
 
 **Tabs:** Arrow keys move between tabs. Tab key moves to the tab panel content. Home/End keys move to first/last tab.
 
@@ -183,7 +183,7 @@ Accessibility standards address permanent disability. Inclusive design goes furt
 
 ### Low Literacy
 
-Over 50% of U.S. adults read below a 6th-grade level (NAAL, 2003). Globally, 773 million adults lack basic literacy skills (UNESCO). Designing for low literacy means: short sentences, common words, visual cues alongside text, numbered steps for instructions, and avoiding dense paragraphs.
+Use familiar words and short sentences. Pair visual cues with text, number the steps and check that readers can complete the task.
 
 ### Older Devices and Low Bandwidth
 

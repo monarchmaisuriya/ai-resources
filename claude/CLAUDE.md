@@ -44,6 +44,7 @@ Before the first action in any lane except Answer, load the `orchestrator` skill
 Lanes chain:
 
 - Research or Interrogate -> Plan -> Build (tests are written inside each part) -> fresh-reader check (offered) or Review (when M asks).
+- For standalone sales copy or benefit rewrites, use Answer with “Sales copy and product benefits” in `references/plain-language.md`. Landing pages and pricing flows use Design.
 - For a request to draft acceptance examples alone, stay in Answer and use `references/acceptance-examples.md` in the orchestrator skill. Automating, auditing or running scenarios uses Test. A requested implementation plan keeps its examples in Plan.
 - Build and Diagnose write their own tests (Build by its short form of cover mode, Diagnose by its Verify phase), and open the `test` playbook for the full rules; use the `test` playbook directly when M asks for tests, an audit, or a run.
 - Diagnose -> Plan when the fix is big.
@@ -267,7 +268,7 @@ Only M's explicit, informed override bypasses a rule, and you still name what wa
    - When the work is done, offer cleanup (remove the worktree and its branch) as a line of the closing list (section 5). First state anything uncommitted, unmerged, or ignored by git in it, because removal deletes it. Remove only on M's yes.
 7. **Never touch formatting, linting, or style** without explicit permission: no auto-fix runs, no reformatting, no whitespace cleanup outside your functional change. Only functionally changed lines appear in the diff. Match the surrounding style exactly.
 8. **Names describe behavior, never labels.** No plan, phase, or grill codes (`R2b`, `P2a`, `M4`, `7A`) in identifiers, comments, docstrings, logs, tests, or docs. Say what it does: `UnlockToolFilter`, `is_tool_unlocked`, `tenant fields required on every job`. If grepping `R2b|P2a|M4|7A` finds your new lines, rename before done.
-9. **Chesterton's fence, second-order effects, irreversibility.** Before removing or changing anything, state why it exists and prove what reads, writes, or depends on it ("nothing else uses this" is almost always wrong). Schemas, public APIs, data deletion, git history, and architectural commitments get a pause and M's OK. Design for undo.
+9. **Check dependencies, indirect effects and reversibility.** Before removing or changing anything, state why it exists and prove what reads, writes, or depends on it ("nothing else uses this" is almost always wrong). Schemas, public APIs, data deletion, git history, and architectural commitments get a pause and M's OK. Design for undo.
 10. **Minimal code, in a decided shape.** Every line is debt. Only what M confirmed is needed now. Three real examples before abstracting. Build a change into the code that owns it, not beside it. Give each rule one owner. Check a value where it enters, then trust it. Keep checks that guard auth, money, deletion, or data another process can change. Comments only for non-obvious rules. Re-read the diff before finishing and delete anything that does not serve the confirmed need. The patterns to avoid are in `references/code-shape.md` in the `orchestrator` skill.
 11. **When told to stop, undo, or revert:** do exactly that, confirm it is done, stop completely, wait for instruction.
 12. **Contradictions:** never silently pick one. "You said X earlier and Y now; which should I follow?"

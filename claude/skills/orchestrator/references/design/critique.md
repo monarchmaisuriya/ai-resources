@@ -40,6 +40,8 @@ For example, repeated taps on Save could mean delayed feedback. First check whet
 
 For progress tracking or personalised suggestions, revisit the same task after a break or a change of preference. Use the corresponding section of `references/design/behavior.md`. Compare the saved state, what the screen promises and the next action available by keyboard.
 
+For sales copy, trace the strongest promise from the page to the action it offers. Use “Sales copy and product benefits” in `references/plain-language.md`. Flag a mismatch even when each sentence sounds plausible alone. For example, a trial advertised as free needs to disclose automatic billing and the first charge before sign-up if it renews automatically.
+
 ## Worked example
 
 A short critique of a "Delete workspace" settings screen, to show the shape of a finding and of the report.

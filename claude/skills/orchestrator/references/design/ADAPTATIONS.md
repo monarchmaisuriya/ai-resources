@@ -26,13 +26,13 @@ In research prompts, ask what the person expected and what they saw next. Let th
 - A slash command in a file (`/intent`, `/evaluate`) means: read the matching file here.
 - Do not print an invocation banner, and never write a skill name or version into anything you produce.
 - Create a deliverable file the files suggest (`design.md`, `decisions.md`, and the like) only when M agreed to it and its location.
-- A path to a `references/...` folder that is not under `references/design/intent/references/` is a dead link (for example in `wireframe.md` and `present.md`): that step is not available.
+- Check that a local file exists before relying on it. If a template is missing, use the layout rules in the current guide.
 - No tools, scripts, hooks, or network lookups from these files are installed. Do the check by reading, and say which checks were not done.
 
 ## When rules differ
 
 1. The project's design system and M's stated choices come first, above the accessibility floor in line 2, never below it.
-2. Accessibility floor: WCAG 2.2 level AA as `references/design/craft.md` states it. Use the stricter value when two files differ.
+2. Accessibility floor: use the checks in `references/design/craft.md`. Use the stricter value when two files differ.
 3. For other numbers, `references/design/craft.md` wins over these files.
 
 ## Safety

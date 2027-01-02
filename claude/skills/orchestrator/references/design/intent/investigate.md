@@ -49,7 +49,7 @@ The most common research mistake is choosing a method before defining the questi
 | Method | Purpose | Sample size | Duration | Best for |
 |---|---|---|---|---|
 | **Interviews** | Generative understanding | 5-8 for thematic saturation | 45-60 min each | Motivations, mental models, unmet needs, context |
-| **Usability tests** | Evaluative assessment | 5 per round catches ~85% of issues | 30-60 min each | Task completion, error patterns, learnability |
+| **Usability tests** | Evaluative assessment | Small rounds per group | 30-60 min each | Task completion, error patterns, learnability |
 | **Surveys** | Quantitative validation | 100+ for statistical significance | 5-15 min to complete | Prevalence, preference, satisfaction, demographics |
 | **Diary studies** | Longitudinal behavior | 10-15 participants | 1-4 weeks | Habits, context shifts, real-world usage over time |
 | **Contextual inquiry** | In-situ observation | 4-6 sessions | 60-90 min each | Actual workflows, environment factors, workarounds |
@@ -192,7 +192,7 @@ Raw data isn't insight. Synthesis is where research becomes useful — and where
 - Move notes between clusters until the groupings feel stable. Name each cluster after the pattern it represents, not a pre-existing category.
 - Look for the clusters that surprise you. The expected clusters confirm what you knew; the unexpected ones are where the insight lives.
 
-**Thematic analysis (Braun & Clarke framework):**
+**Thematic analysis:**
 1. **Familiarize:** Read all data twice. Note initial impressions. Don't code yet.
 2. **Generate initial codes:** Label specific observations. Stay close to the data. "P3 described workaround for notification overload" not "Users hate notifications."
 3. **Search for themes:** Group codes into candidate themes. A theme captures something meaningful about the data in relation to your research question.

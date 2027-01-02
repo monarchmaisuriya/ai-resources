@@ -17,7 +17,7 @@ Choosing the right research method depends on what you need to learn, how much t
 **Semi-Structured Interviews**
 - What it is: One-on-one conversations guided by a topic framework, not a rigid script. Follow interesting threads.
 - When to use: When you need to understand motivations, mental models, and experiences in depth. Works at any stage.
-- Sample size: 5-8 for pattern identification, 12-20 for saturation (Guest, Bunce & Johnson, 2006).
+- Sample size: cover each distinct group until further interviews stop changing the decision. State which groups are missing.
 - Time/cost: Moderate. 45-60 minutes per session. Analysis takes roughly 3x the interview time.
 - What it reveals: User motivations, pain points, mental models, emotional responses, workarounds.
 - Trade-offs: Self-reported behavior differs from actual behavior. Users are not reliable predictors of their own future actions. But interviews surface the "why" that behavioral data can't.
@@ -43,7 +43,7 @@ Choosing the right research method depends on what you need to learn, how much t
 **Usability Testing (Moderated)**
 - What it is: Observe users attempting tasks with a prototype or product while thinking aloud. Facilitator guides the session.
 - When to use: Whenever you have something testable — wireframes, prototypes, live products. The single most valuable evaluative method.
-- Sample size: 5 participants catch approximately 85% of major usability issues (Nielsen & Landauer, 1993). Run 5 per round, iterate, test again.
+- Sample size: use small rounds with representative tasks and retest after changes. Report observed coverage.
 - Time/cost: Moderate. 30-60 minutes per session. Can be done remotely to reduce logistics.
 - What it reveals: Where users succeed, fail, hesitate, and get confused. Task completion rates, error frequencies, and recovery patterns.
 - Trade-offs: Small sample, not statistically generalizable, facilitator skill matters enormously. But 5 users finding the same problem is a signal, not a sample size issue.
@@ -65,9 +65,9 @@ Choosing the right research method depends on what you need to learn, how much t
 - Trade-offs: Only measures what you track. Can incentivize local optimization. Requires significant traffic. Doesn't explain why one variant wins. Ethical considerations when variants differ in user protection.
 
 **Heuristic Evaluation**
-- What it is: Expert reviewers assess a design against established usability principles (Nielsen's heuristics, Shneiderman's rules, or custom criteria).
+- What it is: reviewers independently inspect the same flows against agreed usability criteria.
 - When to use: When you need fast, low-cost feedback. Good for catching obvious issues before usability testing. Not a substitute for testing with real users.
-- Sample size: 3-5 expert reviewers. One expert finds ~35% of issues; five find ~75% (Nielsen, 1994).
+- Sample size: choose reviewers with complementary expertise and reconcile disagreements against actual task evidence.
 - Time/cost: Low. Hours, not days. But requires evaluators with genuine expertise.
 - What it reveals: Violation of established design principles, consistency issues, missing affordances, accessibility gaps.
 - Trade-offs: Expert blindness — evaluators may miss issues that real users encounter, and may flag issues that don't actually bother real users. Always validate heuristic findings with user testing.
@@ -77,7 +77,7 @@ Choosing the right research method depends on what you need to learn, how much t
 **Card Sorting (Open)**
 - What it is: Participants organize content items into groups and name the groups. Reveals how users mentally categorize information.
 - When to use: When designing or redesigning information architecture. When you don't know what categories make sense to users.
-- Sample size: 15-20 for open sorts (Tullis & Wood, 2004). Can be done remotely.
+- Sample size: include each group that uses a different vocabulary. Check for unstable groupings before treating the result as settled.
 - Time/cost: Low to moderate. 15-30 minutes per participant. Analysis requires dendrogram or similarity matrix generation.
 - What it reveals: Mental models for categorization, expected groupings, natural vocabulary for labels.
 - Trade-offs: Only reveals grouping — not hierarchy, navigation preferences, or findability. Results can be messy — people categorize differently and that's the point.
@@ -152,7 +152,7 @@ Take individual observations (quotes, behaviors, notes) and cluster them by simi
 
 **When it fails:** When one person does it alone and loses the benefit of multiple perspectives. When groups are too broad ("users want it to be better") or too specific ("user 3 wants blue buttons").
 
-### Thematic Analysis (Braun & Clarke, 2006)
+### Thematic analysis
 
 A systematic method for identifying, analyzing, and reporting patterns across qualitative data.
 

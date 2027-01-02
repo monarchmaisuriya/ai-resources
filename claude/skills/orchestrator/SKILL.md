@@ -9,7 +9,8 @@ description: >-
   Plan features or refactors, implement approved plans, diagnose failures or
   slow code, write and audit tests, draft BDD scenarios and acceptance criteria,
   review changes, removals or decisions, audit security, design or critique
-  interfaces, and rewrite dense text. For visual explanations of code,
+  interfaces, write sales copy and product benefits, and rewrite dense text.
+  For visual explanations of code,
   “show my code” and dependency questions call for a map. “What happens when”
   and “simulate” call for a walk. Compare structure or behaviour for a PR,
   branch or commit.
@@ -27,7 +28,7 @@ This file is an index. It holds no rules of its own beyond the seven below. Ever
 4. Every path in a playbook is relative to this folder (the folder that holds this file). When a playbook hands a file to a subagent, turn the path into an absolute one, and tell the subagent the absolute path of this folder as the base for every `references/` path it will meet.
 5. Before the first playbook of a session, read `references/modes.md` in full and settle the session mode and the execution mode as it says. In autonomous execution mode, its rules 8 to 15 decide when a playbook's "wait for M" applies. A subagent skips this rule.
 6. When a playbook says "core section" followed by a number, it means that section of M's core rules (`CLAUDE.md` in Claude Code, `AGENTS.md` in Codex: the same file, which the agent tool loads every session). If that file is not in your context, say so in your reply, and draw any diagram as ASCII in a code fence.
-7. Shared files support the chosen lane. For a handoff, session wrap-up or resumption of interrupted work, read the relevant section of `references/handoff.md`. A summary alone stays in Answer. A request for a walk or a map ("show my code", "visualise", "simulate", "step through", "map", "what does this PR change or touch") reads `references/visualise.md` and stays in the Answer lane unless it needs another. `references/plain-language.md` is read before the first substantive reply of every session, because it shapes how every reply to M is written (a subagent reads it too; its reader is the agent that called it); a request to clarify or check a text uses its last sections.
+7. Shared files support the chosen lane. For a handoff, session wrap-up or resumption of interrupted work, read the relevant section of `references/handoff.md`. A summary alone stays in Answer. A request for a walk or a map ("show my code", "visualise", "simulate", "step through", "map", "what does this PR change or touch") reads `references/visualise.md` and stays in the Answer lane unless it needs another. `references/plain-language.md` is read before the first substantive reply of every session, because it shapes how every reply to M is written (a subagent reads it too; its reader is the agent that called it); a request to clarify or check a text uses its last sections. For sales language, use its “Sales copy and product benefits” section.
 
 ## Playbooks
 

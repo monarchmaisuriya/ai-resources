@@ -18,7 +18,7 @@ The Government Digital Service (GDS) pattern, validated across millions of trans
 
 When to validate is as important as how to validate. Get the timing wrong and validation becomes harassment.
 
-**Validate on blur (leaving a field), not on keystroke.** Validating while the user is still typing is hostile — they haven't finished their input and you're already telling them it's wrong. Luke Wroblewski's research (2009) confirmed that inline validation improves completion rates, but only when triggered after the user leaves the field.
+**Validation timing.** Allow incomplete values while typing. Check the field when the person leaves it or submits the form, and clear the error when corrected.
 
 **Exception: password strength.** Real-time feedback on password requirements is one of the few cases where keystroke-level validation helps, because the user is building toward a goal and needs to know the criteria as they type.
 
@@ -34,7 +34,7 @@ Related fields should be visually and semantically grouped. Ungrouped forms feel
 
 **Limit visible fields.** If a form has 20 fields but only 6 are relevant based on previous answers, show 6. Conditional visibility reduces perceived complexity without hiding options. The user sees a short form that adapts, not a long form that wastes their time.
 
-**Single-column layout.** Matteo Penzo's eye-tracking research (2006) and Baymard Institute's studies consistently show that single-column forms outperform multi-column forms. Users scan vertically; multi-column layouts create ambiguous reading order and increase completion time.
+**Single-column layout.** Start with one reading order. Place related fields side by side only if the visual order and keyboard order remain clear at narrow widths.
 
 ### Smart Defaults
 
@@ -44,7 +44,7 @@ Default values should serve the user's most likely intent, not the business's pr
 
 **Bad defaults:** Pre-selected premium tier. Pre-checked marketing consent. Default to most expensive option. Privacy settings defaulting to "share with everyone."
 
-**The test:** If 80% of users would choose this value, it's a good default. If the default primarily benefits the business, it's manipulation (see the anti-pattern catalog).
+**Check the default.** Identify who benefits and what happens if someone overlooks the choice. Require a deliberate choice for optional permissions and costly commitments.
 
 ---
 
@@ -114,14 +114,14 @@ Form fields add additional states:
 
 - Bad: "Invalid input"
 - Bad: "Error in field 3"
-- Good: "Email address must include an @ symbol — for example: name@company.com"
+- Good: "Email address must include an @ symbol — for example: name@example.invalid"
 - Good: "This username is taken. Try adding numbers or try: maria_designer, maria.d"
 
 **Position:** Adjacent to the field, not at the top of the form. If the user has to scroll to find which field has an error, the error message has failed its purpose.
 
 **Timing:** Appear when the error is detected. Disappear when the error is fixed. Don't wait for form submission to clear resolved errors.
 
-**Tone:** Neutral and helpful. Never blame the user. "You entered an invalid email" puts fault on the user. "Please enter an email address in the format name@example.com" puts focus on the solution.
+**Tone:** Neutral and helpful. Never blame the user. "You entered an invalid email" puts fault on the user. "Please enter an email address in the format name@example.invalid" puts focus on the solution.
 
 **Accessibility:** Error messages must be programmatically associated with their fields (aria-describedby). Screen readers need to announce errors when they appear (use aria-live regions or role="alert" for form-level summaries).
 
@@ -145,7 +145,7 @@ Update the interface immediately as if the action succeeded, then reconcile with
 
 Show the structure of the page before the content loads. Placeholder shapes in the positions where content will appear.
 
-**Why they work:** Luke Wroblewski and Google's research shows skeleton screens reduce perceived load time compared to spinners. Users see progress — the page is "filling in" — rather than waiting for a blank-then-full transition.
+**When to use them.** Reserve the space occupied by incoming content when its layout is predictable. Avoid implying that any specific item has loaded.
 
 **When to use:** Content pages, feeds, dashboards — anywhere the layout is predictable but the content is dynamic. Not appropriate for forms or transactional pages where the structure itself is unknown.
 
@@ -191,11 +191,11 @@ Undo is not a feature. It's a safety net that makes every other interaction less
 
 ### Implementation Approaches
 
-**Immediate undo (toast/snackbar):** For quick, low-stakes actions. "Message archived — Undo." The undo window is typically 5-10 seconds. After that, the action becomes permanent. Gmail's undo-send is the canonical example.
+**Immediate undo (toast/snackbar):** For quick, low-stakes actions. "Message archived — Undo." The undo window is typically 5-10 seconds. After that, the action becomes permanent.
 
 **History-based undo:** For document editing and creative tools. Maintain a stack of actions. Users can undo sequentially (Ctrl+Z) or browse the history. Each state should be named descriptively ("Changed font to Helvetica," not "Action 47").
 
-**Version history:** For long-lived documents and collaborative work. Periodic snapshots with timestamps and authorship. Users can browse, compare, and restore previous versions. Google Docs' version history is well-implemented; the key is that versions are named by time and author, not arbitrary version numbers.
+**Version history.** Let people compare saved versions and restore one. Identify changes by time and meaningful descriptions.
 
 **Trash/Archive:** For deletion. Move items to a recoverable location rather than deleting permanently. Provide a clear emptying schedule ("Trash empties after 30 days") so users understand the safety window.
 
@@ -218,9 +218,9 @@ Actions that can't be undone need friction proportional to their consequences.
 
 **Level 2 — Confirmation dialog:** "Are you sure you want to delete this project? This action cannot be undone." Include what will be lost. A generic "Are you sure?" carries no information.
 
-**Level 3 — Deliberate action:** Require the user to type a confirmation phrase. "Type DELETE to permanently remove this repository." GitHub's repository deletion uses this pattern. Reserve for actions with severe consequences.
+**Level 3 — Deliberate action:** Require the user to type a confirmation phrase. "Type DELETE to permanently remove this repository." Reserve for actions with severe consequences.
 
-**Level 4 — Cooling period:** For the most consequential actions (account deletion, data export for deletion), implement a waiting period. "Your account will be deleted in 14 days. You can cancel deletion any time before then." GDPR supports this pattern — the right to erasure doesn't require instant deletion.
+**Level 4 — Cooling period:** For the most consequential actions (account deletion, data export for deletion), implement a waiting period. "Your account will be deleted in 14 days. You can cancel deletion any time before then."
 
 ### Safeguard Design Principles
 

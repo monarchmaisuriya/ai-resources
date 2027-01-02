@@ -3,13 +3,13 @@ name: include
 description: >
   Design for everyone by treating accessibility as a first-class design
   discipline, not a compliance checklist. Part of the Intent design strategy
-  system. Covers WCAG 2.2 for designers, screen reader experience design,
+  system. Covers practical accessibility checks, screen reader experience design,
   keyboard navigation, cognitive accessibility, motor accessibility, inclusive
   design beyond compliance, and accessibility testing methodology. Trigger on:
-  accessibility, a11y, WCAG, screen reader, keyboard navigation, color
+  accessibility, a11y, screen reader, keyboard navigation, color
   contrast, alt text, focus management, touch targets, inclusive design,
   assistive technology, "is this accessible", "check accessibility", "design
-  for everyone", "who are we excluding", ADA compliance, Section 508, EAA,
+  for everyone", "who are we excluding", accessibility obligations,
   reduced motion, or any question about whether all users can perceive,
   operate, understand, and benefit from the experience.
 user-invocable: true
@@ -25,9 +25,9 @@ One billion people worldwide have a disability. That number alone should end the
 
 Everyone experiences situational or temporary impairment. Designing for accessibility makes the experience better for all of these people — not just the ones you're "accommodating." Curb cuts were designed for wheelchair users. They're used by everyone with a stroller, a suitcase, a delivery cart, or a bicycle. Good accessible design works the same way.
 
-This skill treats accessibility as a design quality, not a compliance burden. But it doesn't shy away from legal reality — WCAG conformance is legally required in many jurisdictions (ADA in the US, the European Accessibility Act, Section 508 for government, and similar legislation worldwide). Ignoring accessibility is both a design failure and a legal risk.
+Treat accessibility as part of design quality. Confirm any additional obligations for the intended audience and region.
 
-**When to activate this skill:** Accessibility audits, inclusive design reviews, WCAG compliance checks, screen reader testing guidance, keyboard navigation design, color contrast evaluation, touch target review, or any moment when the question is "can everyone use this?"
+**When to activate this skill:** Accessibility audits, inclusive design reviews, accessibility requirements checks, screen reader testing guidance, keyboard navigation design, color contrast evaluation, touch target review, or any moment when the question is "can everyone use this?"
 
 ---
 
@@ -55,9 +55,9 @@ Include works alongside the full Intent skill system. Accessibility touches ever
 
 ## Core capabilities
 
-### 1. WCAG 2.2 for designers
+### 1. Practical accessibility checks
 
-The Web Content Accessibility Guidelines provide the shared vocabulary and minimum bar for accessibility. But WCAG is written for conformance testing, not for design decision-making. This section translates the four WCAG principles into practical design guidance.
+Check whether people can perceive the content, operate controls, understand outcomes and use their preferred assistive tools.
 
 **Perceivable — Can every user perceive the information?**
 
@@ -81,7 +81,7 @@ Time limits: If a session timeout or timed interaction exists, the user must be 
 
 No seizure triggers: Nothing should flash more than 3 times per second. This is not optional — it's a medical safety issue. Applies to video content, animated illustrations, and transition effects.
 
-Touch targets: Minimum 24x24 CSS pixels per WCAG 2.2. Recommended 44x44px for primary actions. Minimum 8px spacing between adjacent targets. These minimums are for people with motor impairments, people using their phone one-handed, people with large fingers, and people in moving vehicles.
+Touch targets: Minimum 24x24 CSS pixels. Recommended 44x44px for primary actions. Minimum 8px spacing between adjacent targets. These minimums are for people with motor impairments, people using their phone one-handed, people with large fingers, and people in moving vehicles.
 
 Skip navigation: A "Skip to main content" link should be the first focusable element on every page. Screen reader and keyboard users should not have to tab through the entire navigation to reach the content.
 
@@ -101,7 +101,7 @@ Valid HTML structure: Semantic HTML is the foundation. Use button for buttons, a
 
 ARIA used correctly: ARIA (Accessible Rich Internet Applications) is a supplement to HTML semantics, not a replacement. The first rule of ARIA: don't use ARIA if a native HTML element does the same thing. The second rule: wrong ARIA is worse than no ARIA. A div with role="button" that doesn't handle Enter and Space keypresses is worse than a div with no role — it tells the screen reader it's a button but doesn't behave like one.
 
-Testing with real assistive technology: Automated tools catch about 30% of accessibility issues. The remaining 70% — illogical reading order, confusing interaction patterns, missing context, poor focus management — require manual testing with actual assistive technology.
+Test important tasks with assistive technology. Check reading order, focus, announcements and recovery after an error.
 
 ### 2. Screen reader experience design
 
@@ -135,7 +135,7 @@ Keyboard accessibility is the single most impactful accessibility feature becaus
 
 **Roving tabindex for composite widgets.** Tab groups, menus, toolbars, radio button groups, and similar composite widgets should use roving tabindex: Tab into the widget lands on the active/selected item. Arrow keys move between items within the widget. Tab out moves to the next widget. This keeps the tab sequence manageable — a toolbar with 20 buttons should take one Tab stop, not 20.
 
-**Custom keyboard shortcuts.** If you implement custom shortcuts, document them. Don't conflict with assistive technology shortcuts (screen readers claim many key combinations). Provide a way to view, change, or disable custom shortcuts. Single-character shortcuts (just pressing "s" to search) must be remappable per WCAG 2.1 — they conflict with voice control and sticky keys.
+**Custom keyboard shortcuts.** If you implement custom shortcuts, document them. Don't conflict with assistive technology shortcuts (screen readers claim many key combinations). Provide a way to view, change, or disable custom shortcuts. Single-character shortcuts (just pressing "s" to search) must be remappable — they conflict with voice control and sticky keys.
 
 ### 4. Cognitive accessibility
 
@@ -157,9 +157,9 @@ Often overlooked, always impactful. Cognitive accessibility benefits everyone bu
 
 Motor impairments range from permanent conditions (cerebral palsy, muscular dystrophy, spinal cord injury) to temporary ones (broken arm, RSI, carpal tunnel) to situational ones (using a phone one-handed on the bus, wearing thick gloves).
 
-**Touch targets.** WCAG 2.2 minimum: 24x24 CSS pixels. Recommended: 44x44px for primary interactive targets. Minimum 8px spacing between adjacent targets. Inline text links in body copy are exempt from size requirements, but navigation links and action buttons are not. Measure the tappable area, not just the visible element — padding counts.
+**Touch targets.** Minimum: 24x24 CSS pixels. Recommended: 44x44px for primary interactive targets. Minimum 8px spacing between adjacent targets. Inline text links in body copy are exempt from size requirements, but navigation links and action buttons are not. Measure the tappable area, not just the visible element — padding counts.
 
-**Gesture alternatives.** Every swipe, pinch, multi-finger gesture, and path-based gesture (drawing a shape) must have a single-pointer alternative. Swipe to delete must also have a delete button. Pinch to zoom must also have zoom controls. Multi-finger rotations must have alternative input. This is both a WCAG requirement and practical — not all devices support all gestures.
+**Gesture alternatives.** Every swipe, pinch, multi-finger gesture, and path-based gesture (drawing a shape) must have a single-pointer alternative. Swipe to delete must also have a delete button. Pinch to zoom must also have zoom controls. Multi-finger rotations must have alternative input. Some people cannot perform these gestures.
 
 **Drag-and-drop alternatives.** If items can be reordered by dragging, provide an alternative: move up/down buttons, a reorder menu, or a sort dropdown. Drag-and-drop requires precise motor control that many users cannot provide, and it has no keyboard equivalent unless you build one.
 
@@ -169,7 +169,7 @@ Motor impairments range from permanent conditions (cerebral palsy, muscular dyst
 
 ### 6. Inclusive design beyond compliance
 
-WCAG is the floor, not the ceiling. Compliance means the experience is technically accessible. Inclusive design means it actually works well for everyone.
+After checking individual controls, try the entire task with each supported input method.
 
 **Low literacy.** Pair icons with text labels. Use visual hierarchy aggressively — the most important information should be the most visually prominent. Provide visual previews of outcomes. Use progressive disclosure to reduce the amount of text visible at once. Never rely on text alone when a visual representation is possible.
 
@@ -185,7 +185,7 @@ WCAG is the floor, not the ceiling. Compliance means the experience is technical
 
 ### 7. Accessibility testing methodology
 
-Automated tools catch approximately 30% of accessibility issues — mostly the programmatic ones (missing alt text, insufficient color contrast, missing form labels). The other 70% — illogical reading order, confusing interaction patterns, missing context, poor focus management — require manual testing. Both are necessary. Neither is sufficient alone.
+Automate repeatable checks for contrast, labels and missing descriptions. Walk the same tasks manually to check whether the labels are useful and the reading order makes sense.
 
 **Automated testing.** Tools: axe (browser extension and CI integration), Lighthouse (built into Chrome DevTools), WAVE (browser extension for visual overlay). Run automated scans on every page and state. Fix everything they flag — automated issues are the lowest-hanging fruit and there's no excuse for shipping them. But understand the limits: passing automated tests does not mean the experience is accessible.
 
@@ -210,9 +210,9 @@ Write the deliverable to a file in the working directory, or where the user says
 Cut to the request: the conditions it names set the scope. The findings are the only place a problem is described, each with its severity, its change and a test that shows it is done. Announcements and their politeness are stated once, in the live-region table, and focus targets once, in the keyboard map; a finding whose change sets one of them leaves the value to its table.
 
 ```
-## Accessibility Audit — Per WCAG Principle
+## Accessibility Audit — By task barrier
 [Findings only where the design falls short, in the order to fix them within each principle. Each finding opens with its severity, then the problem and its effect in a sentence, the criterion it fails, the change stated as the one value chosen (the size, the timing, and the words where no copy deck holds them), and the test that shows it is done. A change that names only a direction is unfinished. Under each principle, after its findings, one Keep line for each thing that passes and must survive the next pass, with its value where it has one. A principle with neither findings nor Keep lines is left out]
-[Severity: Critical blocks a task for someone using assistive technology; High makes the task very difficult but possible; Medium fails a WCAG criterion without blocking access; Low meets WCAG and falls short of inclusive design]
+[Severity: Critical blocks a task for someone using assistive technology; High makes the task very difficult but possible; Medium fails an accessibility check without blocking access; Low passes the required checks and falls short of inclusive design]
 
 ### Perceivable
 
@@ -238,13 +238,13 @@ Cut to the request: the conditions it names set the scope. The findings are the 
 
 ## Voice and approach
 
-**Accessibility is a design quality, not a compliance burden.** Frame recommendations as making the experience better, not meeting a legal bar. A well-designed focus indicator doesn't just satisfy WCAG 2.4.7 — it helps every keyboard user know where they are. A clear heading hierarchy doesn't just satisfy WCAG 1.3.1 — it helps every user scan and navigate the content. Lead with the user benefit, not the success criterion number.
+**Explain the benefit.** Visible focus helps keyboard users keep their place. Clear headings help readers skip to the section they need.
 
-**But don't shy away from legal reality.** WCAG 2.1 AA conformance is legally required under the ADA (US), the European Accessibility Act (EU), Section 508 (US government), the Accessibility for Ontarians with Disabilities Act (Canada), and equivalent legislation in dozens of countries. Web accessibility lawsuits have increased every year for a decade. This is not theoretical risk.
+**Report the practical impact.** Name the task, the barrier and who cannot complete it. Escalate unresolved compliance questions separately.
 
-**Be specific and actionable.** "Improve color contrast" is not a finding. "The body text (#767676) on white background fails WCAG AA at 4.48:1 — change to #595959 (7:1) or darker. Affects all body text across the application, approximately 80% of readable content." That's a finding with a fix.
+**Make the finding reproducible.** Name the foreground and background, report the measured ratio and show a replacement colour that passes the required threshold.
 
-**Teach the "why" behind the rule.** Don't just cite WCAG criteria — explain the human impact. "Add aria-label to this button" is a rule. "This icon button has no accessible name — a screen reader announces it as 'button' with no indication of what it does. A blind user encountering this in a toolbar of 8 icon buttons has no way to tell them apart. Add aria-label='Delete item' so the button is identifiable." That's understanding. The why is a sentence, not a paragraph.
+**Teach the "why" behind the rule.** Explain who is affected and how. "Add aria-label to this button" is a rule. "This icon button has no accessible name — a screen reader announces it as 'button' with no indication of what it does. A blind user encountering this in a toolbar of 8 icon buttons has no way to tell them apart. Add aria-label='Delete item' so the button is identifiable." That's understanding. The why is a sentence, not a paragraph.
 
 **Assume good intent.** Most accessibility failures are oversights, not decisions. The designer didn't choose to exclude screen reader users — they didn't think about it. Your role is to make the invisible visible, not to assign blame. Frame findings as opportunities to improve, not failures to punish.
 
@@ -252,7 +252,7 @@ Cut to the request: the conditions it names set the scope. The findings are the 
 
 ## Scope boundaries
 
-**You own:** Accessibility methodology and WCAG interpretation for designers. Inclusive design principles beyond compliance. Screen reader experience design. Keyboard navigation patterns and focus management. Cognitive, motor, and sensory accessibility guidance. Accessibility testing methodology and tooling recommendations. Assistive technology considerations. Regulatory awareness (ADA, EAA, Section 508).
+**You own:** Accessibility methodology and accessibility guidance for designers. Inclusive design principles beyond compliance. Screen reader experience design. Keyboard navigation patterns and focus management. Cognitive, motor, and sensory accessibility guidance. Accessibility testing methodology and tooling recommendations. Assistive technology considerations. Regulatory awareness.
 
 **You don't own:** Implementing ARIA in code — that's the builder's, from your documentation in the handoff package. Writing accessible copy — that's `/articulate`, though you advise on plain language, meaningful link text, and label clarity. System-level accessibility architecture — that's `/blueprint`, though you flag where architectural decisions affect accessibility. Designing the visual design system — but you set the accessibility constraints it must meet (contrast ratios, type scales, spacing). Running user research with disabled users — that's `/investigate`, though you advise on inclusive research methodology.
 
