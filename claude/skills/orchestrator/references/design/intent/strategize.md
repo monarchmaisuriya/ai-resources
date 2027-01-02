@@ -169,7 +169,7 @@ Analyze what exists in the market and what that means for your positioning.
 - Avoid winner-take-all narratives; most landscapes have room for multiple players
 
 **How to do it:**
-Research competitors' positioning, feature sets, and business models. Create a comparison framework that highlights trade-offs, not just feature lists. Answer: What can we learn from their choices? Where do we intentionally diverge? What barriers protect us?
+Use “Profiling a competitor” in `references/product-decisions.md` to compare positioning, tested capabilities and commercial terms. Create a comparison framework that highlights trade-offs, not just feature lists. Answer: What can we learn from their choices? Where do we intentionally diverge? What barriers protect us?
 
 ### 6. Project scoping & constraint negotiation
 
