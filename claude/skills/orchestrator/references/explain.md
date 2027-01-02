@@ -12,7 +12,7 @@ A *lesson* is one topic taught over several replies. A *step* is one idea of a l
 | --- | --- |
 | "Explain this branch, pull request, or ticket", "walk me through", "teach me", "onboard me", "tour", "continue the lesson", "quiz me" | This playbook |
 | None of those phrases, and one fact or one function that fits one reply | Answer. When it is unclear whether it fits, answer in one reply and offer a lesson in one line |
-| "Map", "visualise", "simulate", "step through", "what does this PR change or touch" | One picture: `references/visualise.md` |
+| "Show my code", "map", "visualise", "simulate", "step through", "what does this PR change or touch" | One picture: `references/visualise.md` |
 | "Why does this fail?" | Diagnose |
 | "Is this good?" | Review |
 | "Which one should we use?" | Research |
@@ -50,9 +50,11 @@ Order, leaving out what the topic does not have:
 6. For a change: its decisions, the options its sources say were rejected, its assumptions, and where it differs from the ticket
 7. The close
 
-For a whole project, use this order instead: what it does; its main parts (at most 7); one request from end to end; how to build, run, and test it; the close, with 3 to 6 topics to learn next.
+For a whole project, use this order instead: what it does; its main parts (at most 7); one user action, command or library call from end to end; how to build, run, and test it; the close, with 3 to 6 topics to learn next.
 
 For each step, note the idea it teaches and the earlier ideas it needs. Every needed idea is taught in an earlier step or is general programming knowledge. If one is not, add it or reorder. When a step would teach two ideas that can be understood apart, make it two steps. A step name that joins two topics is the usual sign.
+
+Choose the action while studying the project. In the main parts step, point to the entry file and show the parts involved using `references/visualise/maps.md` ("Tracing a user action"). In the next step, follow that same example to its result. Tie the run and test step to a matching local command or test when one exists. Distinguish commands found in the project from commands actually run.
 
 The route reply teaches nothing yet. It has the Where we are line, the topic and the commit, the goal in one sentence with its source, the numbered steps, one line saying where progress will be kept (see The notes), and this menu. Name the topic, the goal, and each step in words a newcomer knows; a project term that cannot be avoided gets a few words of explanation there. When this is the first reply of the session outside the Answer lane, the mode question from rule 1 of `references/modes.md` goes just before the menu.
 
