@@ -357,6 +357,14 @@ Users don't complete flows in one sitting. They get interrupted, lose interest, 
 
 **Re-entry design** — A user returning to an incomplete flow has a different mental model than one starting fresh. They need: recognition of their previous progress, a quick way to resume, and the option to start over. Don't force them to re-enter information. Don't assume they remember their previous context — show it to them.
 
+### 11. Verify the handoff
+
+For each important transition, record the task identifier, last confirmed state, receiving channel or role, minimum information it needs, expected wait and recovery path. Distinguish the state shown to the user from the state the service has confirmed. Recheck access before restoring private details. A new device or support agent may have different permissions.
+
+Walk the same task through an interruption, an expired link and a late reply. For example, a person submits an application on a phone while an older draft remains open on a laptop. The laptop should show the confirmed submission when refreshed. A stale save must not reopen the draft or submit a second application. If status is unknown, offer a status check before suggesting another submission.
+
+Count starts and successful outcomes by distinct task, using a permitted identifier. Track time waiting, repeated data entry and assisted recovery separately. If channels cannot be linked reliably, report the gap and avoid treating every channel exit as abandonment.
+
 ## Output format
 
 Write the deliverable to a file in the working directory, or where the user says, named by its kind and subject (`journey-refill.html`). The file carries the work; the conversation carries what you say about it. It opens with its first section, with no line about itself.

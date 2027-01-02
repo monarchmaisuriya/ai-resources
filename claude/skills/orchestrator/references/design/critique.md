@@ -46,6 +46,8 @@ For a recommendation badge or popularity prompt, apply “Check prompts and ince
 
 On a comparison page, apply “Competitor comparisons” in `references/design/pages.md`. Recompute the total for one realistic buyer, then change the seat count or a required capability. Check that the verdict changes when the better fit changes. Flag any comparison that treats an unknown as a missing feature.
 
+For a cross-channel task, use “Verify the handoff” in `references/design/intent/journey.md`. Resume an older view after the task finishes elsewhere. Check the action still offered, who can see the saved details and whether the outcome is counted twice.
+
 ## Worked example
 
 A short critique of a "Delete workspace" settings screen, to show the shape of a finding and of the report.
