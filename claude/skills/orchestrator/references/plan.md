@@ -80,7 +80,7 @@ Then add these H2 sections in order:
   - When the change touches a user interface, read `references/design.md` in full, then `references/design/craft.md` and the one file its table names for the task. Name the files you used in the Design section.
   - Say how it behaves on empty and invalid input, retries, timeouts, partial failure, concurrent use, and recovery, or why each does not apply.
 - **Risks and mitigations:** a table with risk, likelihood, impact, mitigation, and how the failure would be noticed. Every `nothing found` assumption on the changed path becomes a row.
-- **Acceptance criteria:** one Given/When/Then statement per behavior.
+- **Acceptance criteria:** give each behavior a concrete Given/When/Then example. When the outcome depends on a boundary or disputed rule, use `references/acceptance-examples.md`. Include the contrasting case and carry unanswered policy choices into Open questions.
 - **Rollout and rollback:** flags (with the condition for removing each), ordering, the condition for entering and leaving each stage, abort conditions, the last known safe state, how to undo, and cleanup afterwards.
   - **Stages:** a table with the stage, who is exposed (internal, 1%, 10%, 50%, all), how long it lasts, and the number that aborts it. Example: "10% for 24 hours; abort if checkout errors rise 0.5 points above the control group".
   - **The flag:** read in one place and off by default. Parts includes a removal task with its trigger.

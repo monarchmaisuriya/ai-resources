@@ -1,20 +1,18 @@
 ---
 name: orchestrator
 description: >-
-  Route M's software work to the relevant playbook. Use for step-by-step or
-  hands-on coding lessons, onboarding and project tours, challenging assumptions
-  or team decisions, preparing handoffs, resuming interrupted work,
-  prioritizing features, assessing adoption and pilots, weighing evidence,
-  clarifying domain models and project terminology, researching options,
-  prototyping interfaces or logic, auditing user flows,
-  investigating user drop-off, designing nudges, progress feedback and
-  personalized recommendations, planning features or refactors,
-  implementing approved plans, diagnosing failures or slow code, writing or
-  auditing tests, reviewing removals, changes or decisions, security audits,
-  and interface design or critique. Also use for plain-language rewrites and
-  visual explanations of code. "Show my code", "how does this app fit together"
-  and dependency questions call for a map. "What happens when" and "simulate"
-  call for a walk. Compare structure or behaviour for a PR, branch or commit.
+  Route M's software work to the relevant playbook. Use for coding lessons,
+  onboarding, project tours, challenging assumptions or decisions, handoffs,
+  resuming work, feature priorities, adoption and pilot analysis, domain
+  modeling, project terminology, research, UI and logic prototypes, user flow
+  audits, drop-off, nudges, progress feedback and personalized recommendations.
+  Plan features or refactors, implement approved plans, diagnose failures or
+  slow code, write and audit tests, draft BDD scenarios and acceptance criteria,
+  review changes, removals or decisions, audit security, design or critique
+  interfaces, and rewrite dense text. For visual explanations of code,
+  “show my code” and dependency questions call for a map. “What happens when”
+  and “simulate” call for a walk. Compare structure or behaviour for a PR,
+  branch or commit.
 ---
 
 # Orchestrator
@@ -66,6 +64,7 @@ Do not read these up front, except `references/modes.md`, which rule 5 reads fir
 | `references/rubric-code.md` | review |
 | `references/adr-template.md` | plan |
 | `references/design-checklist.md` | plan, review |
+| `references/acceptance-examples.md` | BDD scenarios, disputed rules and executable acceptance examples |
 | `references/test-quality.md` | test |
 | `references/doubles-and-fixtures.md` | test |
 | `references/frameworks.md` | test |

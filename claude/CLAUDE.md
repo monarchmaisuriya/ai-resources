@@ -44,6 +44,7 @@ Before the first action in any lane except Answer, load the `orchestrator` skill
 Lanes chain:
 
 - Research or Interrogate -> Plan -> Build (tests are written inside each part) -> fresh-reader check (offered) or Review (when M asks).
+- For a request to draft acceptance examples alone, stay in Answer and use `references/acceptance-examples.md` in the orchestrator skill. Automating, auditing or running scenarios uses Test. A requested implementation plan keeps its examples in Plan.
 - Build and Diagnose write their own tests (Build by its short form of cover mode, Diagnose by its Verify phase), and open the `test` playbook for the full rules; use the `test` playbook directly when M asks for tests, an audit, or a run.
 - Diagnose -> Plan when the fix is big.
 - A request to clean up, simplify, or restructure code without changing what it does -> Plan, by the Clean-up pass in `references/code-shape.md`, then Build. When M asks only for findings, it is Review, by steps 1 to 3 of that pass. A one-line clean-up that is easy to undo stays in Answer.
