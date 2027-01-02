@@ -23,6 +23,14 @@ Compare the leading explanation with a plausible rival. Prefer a check that woul
 
 If the team disagrees, collect independent predictions before discussion. For each, identify one observation that would weaken it. Choose the cheapest check that separates the predictions. A vote can select a test without proving a cause.
 
+## Test how an offer is understood
+
+Name the decision error a change might prevent. A buyer may assume a monthly equivalent is the amount charged today. Another possibility is that the annual commitment is unaffordable. Ask the buyer to describe the charge, renewal date and cancellation effect in their own words before explaining the offer.
+
+At $12 month to month versus $120 paid upfront for a year, the $24 saving assumes twelve paid months. Someone who needs four months would pay $48 in total on the monthly plan. Show both paths and make the upfront charge as prominent as the monthly equivalent.
+
+To test presentation, hold prices and eligibility fixed. Change one element such as plan order or the prominence of the annual total. Check comprehension and later reversals alongside purchases. If selection shifts with order while understanding stays flat, the result alone cannot establish a stronger preference. If people understand but cannot afford the offer, revisit the terms.
+
 ## Check prompts and incentives
 
 Name the benefit in terms the recipient would recognize. Explain the consequence before the choice. Verify any deadline, popularity claim or promised saving. Replace unsupported pressure with factual copy. Preserve a clear way to decline and continue where the action is optional.

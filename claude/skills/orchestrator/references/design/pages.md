@@ -70,6 +70,8 @@ A typical order to adapt:
 5. Answer the concern most likely to change the choice, such as setup effort or privacy. Use “Making a case for a decision” in `references/plain-language.md`. Say when the current plan is a better fit.
 6. The action again, with what happens after the click.
 
+For plan selectors, use “Test how an offer is understood” in `references/design/behavior.md`. Make the amount due today, renewal terms and assumptions behind a saving visible before selection. Check what a short-term buyer would pay.
+
 ## Competitor comparisons
 
 Lead with who should choose each option and the constraint that changes the answer. Disclose when the seller is writing. Choose the structure that answers the buyer’s question.
