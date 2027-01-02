@@ -209,6 +209,8 @@ Fix what's fixable. Deliver with the remaining gaps listed. An honest gap is mor
 
 A deck that will be **presented and sent** is built as a read deck, with a presenter note on how to walk it. Dense enough to read, structured enough to present, never the hybrid that fails at both. It keeps the read layout (summary and ask on slide one, body text blocks, labeled charts) at projection-safe sizes: title 32pt, body 18pt, small 14pt. The 18pt floor holds on every projected slide, so a read deck headed for a screen never ships at read sizes.
 
+For a decision deck, use “Rehearse the takeaway” in `references/design/intent/storytelling.md`. Check whether the title and visual alone imply a stronger conclusion than the speaker can support. Put any qualification that changes the decision on the slide.
+
 ## Output formats
 
 Ask which format if the request doesn't say. Default to reveal.js HTML if the user says "just make it."
