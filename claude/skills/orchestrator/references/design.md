@@ -27,7 +27,7 @@ Design work that changes code is never done from this playbook alone. It chains:
 | --- | --- |
 | The quality floor for any interface edit, and for an HTML visual made for M | `references/design/craft.md` |
 | A prototype or comparison of interface alternatives | `references/prototype.md` |
-| A new page (landing, marketing, new app screen) or a new visual direction; page modes (deciding, doing a task, reading) | `references/design/pages.md` |
+| A new page (landing, competitor comparison, marketing, new app screen) or a new visual direction; page modes (deciding, doing a task, reading) | `references/design/pages.md` |
 | Behavioural design, onboarding drop-off, nudges, reminders, repeat use, progress tracking, streaks or personalised suggestions | `references/design/behavior.md` |
 | A critique or audit of an existing interface; interface copy (labels, errors, empty states) | `references/design/critique.md` |
 | A project's `PRODUCT.md` or `DESIGN.md`; turning repeated styles into tokens and components | `references/design/project-files.md` |

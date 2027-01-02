@@ -250,6 +250,8 @@ For a short message, keep the same promise, eligibility, price and deadline as t
 
 Check the revision by asking what the reader can do, what remains their responsibility and what happens next. If the button actually starts the import, fix the mismatch before using this copy.
 
+For a sales team comparing two products, compress “Competitor comparisons” in `references/design/pages.md` into a question that reveals the buyer’s constraint, a demonstrable difference, a case where the alternative wins and a next check. Leave internal assumptions out of customer-facing copy.
+
 ### README quickstart
 
 Shape: one sentence on what it does, prerequisites with versions, copy-paste commands in order, and the output that proves it worked. Concepts come after the first success.

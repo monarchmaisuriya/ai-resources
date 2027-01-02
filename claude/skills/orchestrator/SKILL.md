@@ -9,7 +9,7 @@ description: >-
   Plan features or refactors, implement approved plans, diagnose failures or
   slow code, write and audit tests, draft BDD scenarios and acceptance criteria,
   review changes, removals or decisions, audit security, design or critique
-  interfaces, write sales copy and product benefits, rewrite dense text,
+  interfaces, write competitor comparisons, sales copy and product benefits, rewrite dense text,
   draft persuasive proposals and stakeholder messages, and rehearse difficult conversations.
   For visual explanations of code,
   “show my code” and dependency questions call for a map. “What happens when”

@@ -44,6 +44,8 @@ For sales copy, trace the strongest promise from the page to the action it offer
 
 For a recommendation badge or popularity prompt, apply “Check prompts and incentives” in `references/design/behavior.md`. Compare the screen with and without the badge. Can the reader still identify the best fit for their task, see the cost and decline? Flag any default counted as an endorsement.
 
+On a comparison page, apply “Competitor comparisons” in `references/design/pages.md`. Recompute the total for one realistic buyer, then change the seat count or a required capability. Check that the verdict changes when the better fit changes. Flag any comparison that treats an unknown as a missing feature.
+
 ## Worked example
 
 A short critique of a "Delete workspace" settings screen, to show the shape of a finding and of the report.
