@@ -43,7 +43,7 @@ Use the shared criteria above, then add the matching method checks:
 | Option comparison | Same decision drivers and constraints applied to every option; comparable evidence depth; status quo included when viable. |
 | Vendor or product evaluation | Vendor claims separated from independent evidence; pricing and limits dated; lock-in, exit path, support, security, and operational ownership covered. |
 | Benchmark or experiment | Environment, dataset, workload, baseline, units, repetitions, variance, warm-up, confounders, raw results, and reproducible commands recorded. |
-| Incident or causal investigation | Timeline, symptom, direct evidence, at least two plausible theories with different predictions, discriminating tests, immediate/systemic/root cause, and counterfactual: the fix would have prevented recurrence. |
+| Incident or causal investigation | Timeline, symptom, direct evidence, at least two plausible theories with different predictions, discriminating tests, immediate/systemic/root cause, and counterfactual: which failure path the fix blocks. Apply “Challenge the incident account” in `references/diagnose.md`. Check what responders knew then and whether follow-ups prevent, detect or limit harm. |
 | Literature or standards review | Search locations and terms, dates, inclusion/exclusion rules, duplicate handling, source-quality assessment, extraction method, and synthesis method recorded. |
 | Quantitative analysis | Data provenance, definitions, missing-data handling, transformations, denominator, uncertainty, sensitivity checks, and calculation reproducibility covered. |
 | Qualitative analysis | Sampling, collection method, coding or interpretation method, researcher bias, contradictory cases, and limits on transferability covered. |

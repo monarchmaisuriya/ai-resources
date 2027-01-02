@@ -210,6 +210,14 @@ Fix-first (changes mask evidence); grep-and-patch (first match is not root cause
 - Do not silently switch to implementation.
 - For long investigations (more than about an hour or 6 experiments) create `docs/investigations/<topic>.md` with FACTS separated from THEORIES (2 or more competing, 5 or more when the space is wide); a hypothesis before each action, a result after; kill or confirm, never "maybe".
 
+## Challenge the incident account
+
+Before finalizing the postmortem, reconstruct the hardest response decision using only signals available at that moment. Separate later discoveries. If the account ends at “someone missed the alert,” check delivery, competing alerts, routing and whether the recipient had a safe action available.
+
+For each contributing condition, ask what would have changed had it been absent. Compare an unaffected request or earlier near miss with the same trigger. If an observation contradicts the proposed cause, reopen that link or mark it unresolved. Check whether a similar incident already had a corrective action and whether that action was deployed and exercised.
+
+Classify each action by what it changes. A faster alarm can shorten an outage while leaving the trigger intact. For a duplicate charge, a replay test should show one charge after a retry. A reconciliation alert needs a separate test proving it detects a duplicate and reaches the right responder. Record an owner, due date or review trigger, and observable pass condition. Keep implementation status separate from verified effectiveness.
+
 ## RCA (after the fix is in place and its proving test passes; blameless postmortem shape)
 
 RCA means root cause analysis. Save it as `docs/YYYY-MM-DD-HHMM_<short-topic-slug>_rca.md` in the repo that was fixed, with the date and time read from the system clock (`date`), and give M the same content in chat. When you deliver it, ask M whether to keep or delete the file.
