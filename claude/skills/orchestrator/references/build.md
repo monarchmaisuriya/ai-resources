@@ -48,7 +48,7 @@ This playbook expects a plan file with a Status line, parts made of checkbox tas
 
   Find the readers by search, including other repos. Stored copies written in the old form (queued messages, cached payloads, exported files) are readers too.
 - **Observable.** New behavior that runs in a live system ships with the log line, metric, or trace that shows it working and the signal that shows it failing.
-- **Docs in the same part.** When behavior, a contract, or an operating step changes, update its doc in the same part. Delete docs the change makes false.
+- **Docs in the same part.** When behavior, a contract, or an operating step changes, update its doc in the same part. Correct stale instructions and preserve historical records. Remove an obsolete document only within scope and update its incoming links.
 - **Error messages you write:** "Expected integer for port, got 'abc'", never "Invalid input". Same standard when reporting to M: what failed, the exact error, what it implies, what you propose.
 - **Names describe behavior.** No plan, phase, or ticket codes in identifiers, comments, logs, tests, or docs.
 - **Formatting.** Only functionally changed lines appear in the diff. No auto-format runs, no whitespace cleanup, no style changes outside your change. Match the surrounding style.
@@ -90,13 +90,15 @@ Only when M chose it at sign-off. You are the lead.
 
 ## Ship check (run before the done report; show it to M only when a line fails)
 
+For final delivery, including a single change without a plan, run “Final documentation check” in `references/handoff.md` on the combined work before this checklist. For a wave, the lead does this after the last merge. In autonomous mode, use the final check in `references/modes.md` rule 10a for this step. Re-run checks affected by any resulting edits before reporting success.
+
 - [ ] **Plan:** matches the confirmed plan and part checkboxes, with evidence.
 - [ ] **Decisions:** honors the decisions recorded in the plan, with evidence.
 - [ ] **Goals:** delivers the acceptance criteria, with evidence.
 - [ ] **Tests:** every changed behavior has a test that was seen failing first; a `VERIFY:` line with PASS exists for each proving command (the full suite may instead carry M's recorded answer).
 - [ ] **Owning layer:** the change reaches the cause; the recurrence test answers no; no patch on top of a patch.
 - [ ] **Observable and undoable:** live behavior has its signal; the rollback step in the plan still works.
-- [ ] **Docs:** changed behavior, contracts, and operating steps are documented in this part.
+- [ ] **Docs:** changed behavior, contracts, and operating steps are documented in this part. At final delivery, the whole change agrees with the current instructions, links and task status.
 - [ ] **Clean:** no leftover junk, dead code, work-in-progress comments, or debug prints.
 - [ ] **Shape:** no new path beside an old one, no new copy of a rule, no layer that fails the deletion test, no value checked again after its boundary, except checks that guard auth, money, deletion, or data another process can change (`references/code-shape.md`).
 - [ ] **Names:** behavior only; no plan or phase codes.
