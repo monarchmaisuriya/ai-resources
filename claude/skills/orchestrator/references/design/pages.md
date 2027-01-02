@@ -67,7 +67,7 @@ A typical order to adapt:
 2. Proof the promise is real: the product itself (a screenshot or live demo) before claims.
 3. How it works: three to five steps or features, each tied to a result for the visitor.
 4. Evidence: demonstrate the claimed result with the product. Keep any measured result tied to its conditions.
-5. Objections answered: price, effort, risk, privacy.
+5. Answer the concern most likely to change the choice, such as setup effort or privacy. Use “Making a case for a decision” in `references/plain-language.md`. Say when the current plan is a better fit.
 6. The action again, with what happens after the click.
 
 ## Sweep before handing over
