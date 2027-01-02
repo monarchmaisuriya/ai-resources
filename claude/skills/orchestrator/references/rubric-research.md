@@ -37,6 +37,7 @@ Use the shared criteria above, then add the matching method checks:
 | Documentation or fact lookup | Exact version, publication date, primary source, quoted support, and applicability to the current system. |
 | Go-to-market strategy | Apply “Choosing a go-to-market strategy” in `references/product-decisions.md`. Check why this group would switch, whether the channel reaches the buyer and whether the ranking holds after counting staff time, duplicate accounts and delayed payments. |
 | Competitor profile | Apply “Profiling a competitor” in `references/product-decisions.md`. Check that each material claim has a date and scope, that the same checks cover both products and that an untested workflow stays unknown. |
+| Customer research | Check the sampling route, repeated accounts, conflicting cases and whether a paraphrase has become a supposed verbatim quote. |
 | Market sizing | Rebuild the estimate in one buying unit. Check overlapping segments, missing groups, conversion assumptions and delivery limits. Flag any interview proportion projected onto the market without a sampling basis. |
 | Product demand or growth | Apply “Checking adoption and growth” in `references/product-decisions.md`. Check denominators, comparable observation windows and unexplained differences when relevant. |
 | Option comparison | Same decision drivers and constraints applied to every option; comparable evidence depth; status quo included when viable. |
