@@ -21,13 +21,15 @@ This file is an index. It holds no rules of its own beyond the seven below. Ever
 
 ## How to use it
 
+Reuse every complete read from the current context, including those made before opening this index. Use the core’s separate read groups. Only request missing paths. Read only uncovered sections after truncation. Reload changed files and follow the compaction rules below.
+
 1. Use the lane M's core rules already chose, and use the table below only to find its file. If M named a playbook, use that one. Only when no lane was chosen, pick from the table, and ask M if two fit or none fits, except Research versus Plan and Answer versus Explain, which core section 1 decides without asking.
 2. Read the whole playbook file before the first action. Never read part of it, never work from memory of it, and read it again after the conversation has been summarized.
 3. Read the other files a playbook names when it tells you to, at the path it gives: in full, unless the playbook names a section.
 4. Every path in a playbook is relative to this folder (the folder that holds this file). When a playbook hands a file to a subagent, turn the path into an absolute one, and tell the subagent the absolute path of this folder as the base for every `references/` path it will meet.
 5. Before the first playbook of a session, read `references/modes.md` in full and settle the session mode and the execution mode as it says. In autonomous execution mode, its rules 8 to 15 decide when a playbook's "wait for M" applies. A subagent skips this rule.
-6. When a playbook says "core section" followed by a number, it means that section of M's core rules (`CLAUDE.md` in Claude Code, `AGENTS.md` in Codex: the same file, which the agent tool loads every session). If that file is not in your context, say so in your reply, and draw any diagram as ASCII in a code fence.
-7. Shared files support the chosen lane. For a handoff, session wrap-up or resumption of interrupted work, read the relevant section of `references/handoff.md`. A summary alone stays in Answer. A request for a walk or a map ("show my code", "visualise", "simulate", "step through", "map", "what does this PR change or touch") reads `references/visualise.md` and stays in the Answer lane unless it needs another. `references/plain-language.md` is read before the first substantive reply of every session, because it shapes how every reply to M is written (a subagent reads it too; its reader is the agent that called it); a request to clarify or check a text uses its last sections. For sales language, use its “Sales copy and product benefits” section.
+6. When a playbook says "core section" followed by a number, it means that section of M's core rules (`CLAUDE.md` in Claude Code, `AGENTS.md` in Codex: the same file, which the agent tool loads every session). If that file is not in your context, say so in your reply, and draw any diagram as ASCII in a code fence. Read the matching numbered entry in the global file and follow its required detail before acting. If a required file is missing, stop and report it.
+7. Shared files support the chosen lane. For a handoff, session wrap-up or resumption of interrupted work, read the relevant section of `references/handoff.md`. A summary alone stays in Answer. A request for a walk or a map ("show my code", "visualise", "simulate", "step through", "map", "what does this PR change or touch") reads `references/visualise.md` and stays in the Answer lane unless it needs another. `references/writing-basics.md` is read before the first substantive reply of every session, because it shapes how every reply to M is written (a subagent reads it too; its reader is the agent that called it); for writing examples, documents, rewrites or checks read the matching sections of `references/plain-language.md`. For sales language, use its “Sales copy and product benefits” section.
 
 ## Playbooks
 
@@ -45,7 +47,7 @@ This file is an index. It holds no rules of its own beyond the seven below. Ever
 
 ## Files the playbooks use
 
-Do not read these up front, except `references/modes.md`, which rule 5 reads first, and `references/plain-language.md`, which rule 7 reads before the first substantive reply. A playbook names the others it needs.
+Do not read these up front, except `references/modes.md`, which rule 5 reads first, and `references/writing-basics.md`, which rule 7 reads before the first substantive reply. Also load the global protocol’s triggered sections. Autonomous work requires `references/autonomous.md` before action.
 
 | File | Used by |
 | --- | --- |
@@ -71,7 +73,8 @@ Do not read these up front, except `references/modes.md`, which rule 5 reads fir
 | `references/flaky-tests.md` | test |
 | `references/full-audit.md` | review |
 | `references/security-audit.md` | review (security audit mode), `references/rubric-code.md` |
-| `references/plain-language.md` | every lane, before the first substantive reply: how every reply to M is written (core section 2.3), plus audience-specific drafts, persuasive proposals, feedback, conversation rehearsal and the text check |
+| `references/writing-basics.md` | all lanes and subagents before the first substantive reply and after compaction |
+| `references/plain-language.md` | examples by reply part, writing for other readers, text checks and rewrites |
 | `references/visualise.md` | every lane: walks and maps of code (core section 2.4); it names the files in `references/visualise/` |
 | `references/design/craft.md` | design, build, review, and every HTML visual for M (core section 2.4) |
 | `references/design/ADAPTATIONS.md` | design; read before any file under `references/design/intent/` |

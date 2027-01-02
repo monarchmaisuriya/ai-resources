@@ -8,7 +8,7 @@ A collection of reusable instructions, skills, and working playbooks for AI-assi
 - **[Orchestrator skill](claude/skills/orchestrator/SKILL.md)** — an index that routes requests to the relevant playbook rather than loading every reference at once.
 - **[Reference library](claude/skills/orchestrator/references/)** — principles, design checklists, review rubrics, testing guidance, and a decision-record template.
 - **[Security audit workflow](claude/skills/orchestrator/references/security-audit.md)**: a guidance mode and a full mode for auditing a codebase, with attack classes, validation, and report files.
-- **[Plain language](claude/skills/orchestrator/references/plain-language.md)**: how every reply to M is written: each reply part done badly and done well, the writing rules and dense patterns, shapes for documents other people read, and a check mode for a text M hands over. Agents read it before the first substantive reply of a session.
+- **[Writing basics](claude/skills/orchestrator/references/writing-basics.md)** covers every reply. Use [plain language examples](claude/skills/orchestrator/references/plain-language.md) for the requested format, editing and text reviews.
 - **[Acceptance examples](claude/skills/orchestrator/references/acceptance-examples.md)** help clarify business rules, draft BDD scenarios and check which cases actually ran.
 - **[Domain modeling](claude/skills/orchestrator/references/domain-modeling.md)** helps resolve ambiguous project terms and turn the difference into acceptance examples and compatibility tests.
 - **[Code shape](claude/skills/orchestrator/references/code-shape.md)**: patterns of code that works but is built badly, what each costs, what to build instead, and a clean-up pass.
@@ -50,7 +50,7 @@ For [feedback and difficult conversations](claude/skills/orchestrator/references
 1. Read the [coding agent protocol](claude/CLAUDE.md) and adapt its personal preferences and approval rules to your workflow.
 2. Use the [orchestrator index](claude/skills/orchestrator/SKILL.md) to select the playbook that matches your task.
 3. Read that playbook and the references it requests before starting work.
-4. Keep the orchestrator directory structure intact so relative reference paths continue to resolve.
+4. Install the rules and the complete orchestrator directory from the same revision. Keep the directory structure intact. The rules route to required detail under `references/protocol/`. Interactive sessions can skip the [autonomous run procedure](claude/skills/orchestrator/references/autonomous.md) until a mode change. If a required file is missing, stop and restore a matching set before proceeding.
 
 ## Sharing with Codex and OpenCode
 
