@@ -198,6 +198,26 @@ Shape: context (the forces, with numbers), decision (one sentence), options cons
 - Before: "After much discussion, the team felt Postgres was the better fit."
 - After: "Decision: store events in Postgres. Reason: the expected volume is 2 million rows a month, well inside one node. Rejected: a separate event store, because it adds a second backup and failover path."
 
+### Feedback and difficult conversations
+
+Identify who needs to act, what they already know and what they can decide. Use their stated preferences for language, detail and channel. Avoid guessing preferences from a job title or background. If the request is clear, give the draft directly. Ask only when a missing fact would change the message or who should receive it.
+
+**Adapt the same facts to the reader.** Suppose two of ten test imports duplicated rows, the cause is unknown and the team has proposed pausing rollout.
+
+- To the release owner: “Two of ten test imports created duplicate rows. We recommend pausing rollout while we investigate. Can you confirm whether to hold the release?”
+- To the engineer: “Two of ten test imports created duplicate rows. Can you compare the failing runs with a clean run and tell us where the extra rows first appear? The pause is still awaiting approval.”
+
+Keep private feedback out of group updates. Share the operational impact and next step with the team. Raise the individual concern directly with the person involved.
+
+**When a conversation gets stuck**
+
+1. Describe one observable event and its impact. Replace “You keep ignoring review” with “The patch shipped before review finished. We had to check the changes in production.”
+2. Invite the missing context. Ask “What happened between review and release?” Give the person room to correct the account. Silence, a short reply or a pause cannot establish intent or agreement.
+3. Reflect the concern in their terms before proposing a fix. If they say “Waiting would have missed the cutoff,” check whether the constraint was the deadline, reviewer availability or both. Revise the proposal when the answer changes the problem.
+4. Make a request the other person can accept, decline or revise. For example, “Could we name a backup reviewer before the next release?” Close with what was agreed, who took it on and what remains open. Keep proposed owners and dates tentative until confirmed.
+
+**When M asks to rehearse**, play the other person for one turn, then wait for M’s response. Use a plausible objection grounded in the scenario and label invented context as hypothetical. When coaching, quote the phrase that helped or confused, explain its likely effect and offer one replacement to try. Judge the retry by whether the listener can identify the concern and next action. A transcript supports feedback on wording. Comment on pace or delivery only when the recording or timing is available.
+
 ### Sales copy and product benefits
 
 Start with the decision the reader needs to make. For a product page, show the task and the outcome. For a buyer comparing plans, name the difference that affects their workflow and the cost or limit that could change their choice. For a follow-up, answer the outstanding concern before proposing a next step.

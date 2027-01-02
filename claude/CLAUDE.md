@@ -44,6 +44,7 @@ Before the first action in any lane except Answer, load the `orchestrator` skill
 Lanes chain:
 
 - Research or Interrogate -> Plan -> Build (tests are written inside each part) -> fresh-reader check (offered) or Review (when M asks).
+- For a stakeholder message, difficult conversation or rehearsal, use Answer with “Feedback and difficult conversations” in `references/plain-language.md`. Use Interrogate when M wants to test the decision itself.
 - For standalone sales copy or benefit rewrites, use Answer with “Sales copy and product benefits” in `references/plain-language.md`. Landing pages and pricing flows use Design.
 - For a request to draft acceptance examples alone, stay in Answer and use `references/acceptance-examples.md` in the orchestrator skill. Automating, auditing or running scenarios uses Test. A requested implementation plan keeps its examples in Plan.
 - Build and Diagnose write their own tests (Build by its short form of cover mode, Diagnose by its Verify phase), and open the `test` playbook for the full rules; use the `test` playbook directly when M asks for tests, an audit, or a run.

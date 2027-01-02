@@ -9,7 +9,8 @@ description: >-
   Plan features or refactors, implement approved plans, diagnose failures or
   slow code, write and audit tests, draft BDD scenarios and acceptance criteria,
   review changes, removals or decisions, audit security, design or critique
-  interfaces, write sales copy and product benefits, and rewrite dense text.
+  interfaces, write sales copy and product benefits, rewrite dense text,
+  draft stakeholder messages and rehearse difficult conversations.
   For visual explanations of code,
   “show my code” and dependency questions call for a map. “What happens when”
   and “simulate” call for a walk. Compare structure or behaviour for a PR,
@@ -72,7 +73,7 @@ Do not read these up front, except `references/modes.md`, which rule 5 reads fir
 | `references/flaky-tests.md` | test |
 | `references/full-audit.md` | review |
 | `references/security-audit.md` | review (security audit mode), `references/rubric-code.md` |
-| `references/plain-language.md` | every lane, before the first substantive reply: how every reply to M is written (core section 2.3), plus shapes for other readers and the text check |
+| `references/plain-language.md` | every lane, before the first substantive reply: how every reply to M is written (core section 2.3), plus audience-specific drafts, feedback, conversation rehearsal and the text check |
 | `references/visualise.md` | every lane: walks and maps of code (core section 2.4); it names the files in `references/visualise/` |
 | `references/design/craft.md` | design, build, review, and every HTML visual for M (core section 2.4) |
 | `references/design/ADAPTATIONS.md` | design; read before any file under `references/design/intent/` |

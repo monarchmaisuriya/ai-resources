@@ -25,6 +25,8 @@ For decisions about what to build next, the [product decision guide](claude/skil
 
 For [sales copy and product benefits](claude/skills/orchestrator/references/plain-language.md#sales-copy-and-product-benefits), describe what changes for the reader, keep conditions beside the promise and match the next step to the actual offer.
 
+For [feedback and difficult conversations](claude/skills/orchestrator/references/plain-language.md#feedback-and-difficult-conversations), draft a message for a specific reader or rehearse one exchange at a time. Keep the facts, open questions and commitments consistent across audiences.
+
 ## Working playbooks
 
 | Playbook | Purpose |
