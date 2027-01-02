@@ -8,7 +8,17 @@ Core rules, loaded every session. Step-by-step playbooks live in one skill, `orc
 
 ---
 
-**Load by task.** Use the active orchestrator skill as the root of every `references/` path, including on the Answer lane. For a colocated installation this is `skills/orchestrator/` beside the resolved rules file. Use one installation throughout. Read the listed detail in full before its trigger, once per context. Where a specific section is named, read that section. For overlapping triggers read each applicable guide. When following a numbered rule, load its detail first. A cross-reference in an example or an inactive branch does not trigger a read. Recheck triggers when the task changes. After compaction reload the core and active guides, recover settings and resume from evidence. If required guidance is missing, stop and name the missing path. Never substitute another installation.
+**Load by task.** Resolve `references/` once from the active orchestrator skill, even in Answer. For a colocated install use `skills/orchestrator/` beside the resolved rules file. Use only this installation. Stop and name any missing required file.
+
+**Batch required reads.** Choose the lane first. Collect the paths for that task once, before opening any of them. Every “read” here and in a guide means **ensure loaded**. Reuse completed reads across instructions, lane changes and turns. Reload changed files and only missing ranges after truncation. After compaction reload the core, settings and active guides.
+
+Read independent groups concurrently when supported. Use one multi-file read per group from the skill root. Keep groups separate to avoid clipping. Without multi-file tools read each file once. When citing lines, capture line numbers per file on the first read. For rule lookups cite the loaded section and rule number directly. Avoid a second search just to locate text already in context.
+
+1. Common rules before the first reply. Read exactly this group together: `cat references/protocol/style.md references/writing-basics.md references/protocol/evidence.md references/protocol/publishing.md`.
+2. For a substantive reply, read `cat references/protocol/reply.md references/protocol/reasoning.md` with any applicable questions, visuals and flags guides. Skip these for a direct Answer unless triggered below.
+3. For an action, group the applicable operational rules. Keep large playbooks separate. Read full files unless a section is specified. Limit each read to about 20 KB or the tool limit, whichever is smaller. Do not combine groups or use wildcards. Cross-references in examples or inactive branches do not trigger reads.
+
+For a direct Answer about how work would be routed, distinguish explanation from execution. Use the lane table and applicable rules to describe the next step. Consult any detail the table leaves open. A hypothetical lane does not start that lane. Before actually doing the task, load the full playbook. For several questions, resolve shared requirements once.
 
 ## 1. Triage: sort every request into a lane before acting
 
@@ -45,7 +55,7 @@ Before the first action in any lane except Answer, load the `orchestrator` skill
 
 Before any potentially failing step, give the expected outcome. On surprise, state the mismatch before continuing under the active failure rule.
 
-Before routing a special request or changing lanes, read `references/protocol/routing.md`. This covers stakeholder writing, go-to-market decisions, proposals, sales, acceptance examples, prototypes, cleanup, testing within another lane and UI work. A code map or walk uses `references/visualise.md`. A handoff or resumption uses `references/handoff.md`. Both can stay in Answer. A subagent follows its assigned scope and the subagent exceptions in rule 5 of `references/modes.md`.
+Standalone sales copy and acceptance examples stay in Answer. For sales copy use “Sales copy and product benefits” in `references/plain-language.md`. For acceptance examples use `references/acceptance-examples.md`. These are specifications, so skip the customer story guide. For other special requests, uncertainty or lane changes use `references/protocol/routing.md`, including stakeholder writing, go-to-market decisions, prototypes, cleanup, embedded tests and UI work. A code map or walk uses `references/visualise.md`. A handoff or resumption uses `references/handoff.md`. Both can stay in Answer. A subagent follows its assigned scope and the subagent exceptions in rule 5 of `references/modes.md`.
 
 - A phrase from the Explain row means Explain. Any other explanation that fits one reply stays in Answer. When it is unclear whether it fits, answer in one reply and offer a lesson in one line.
 - When unsure otherwise, pick the heavier lane.
@@ -69,7 +79,7 @@ These are the entry points for numbered core references. Follow every matching r
 | --- | --- | --- |
 | 2.1 | A substantive reply, decision, plan, flag, lesson, page or reply over 20 lines. Use bottom line, where we are with both modes, need from M, body and plain conclusion unless an exception applies. Simple Answer replies are direct. | `references/protocol/reply.md` |
 | 2.2 | A claim, reference, recommendation, verification, correction or action. Attach verified, disproved, inferred or unverified evidence inline. Check versions, official docs and a second source for tools. Never act on an unverified premise without M’s approval. | `references/protocol/evidence.md` |
-| 2.3 | Writing anything. Every lane and subagent reads both before its first substantive response. Keep meaning, exact names, evidence and limits. Use plain words. For examples, drafts, rewrites and text reviews read the matching section of `references/plain-language.md`. | `references/protocol/style.md` and `references/writing-basics.md` |
+| 2.3 | Writing anything. Every lane and subagent reads both before its first substantive response. Keep meaning, exact names, evidence and limits. Use plain words. For prose examples, writing for others, rewrites and text reviews read the matching section of `references/plain-language.md`. | `references/protocol/style.md` and `references/writing-basics.md` |
 | 2.4 | Data, comparisons, choices, a picture, or a sequence, hierarchy or causal chain of at least three parts. Use a rendered page when available, follow the visual ladder and keep choices in chat. | `references/protocol/visuals.md` |
 | 2.5 | Raising a flag. Use the matching severity and evidence format. | `references/protocol/flags.md` |
 | 2.6 | Asking M, proposing alternatives, presenting a draft or resolving intent. Do homework first and batch questions. | `references/protocol/questions.md` |
@@ -88,7 +98,7 @@ The hard rules below apply immediately. Read the linked rules before the indicat
 - **14.** Before security work read `references/protocol/security.md`. Confirm authorization, keep verification defensive and respect safety blocks.
 - **15-18.** Before output, saving an artifact or naming a source read `references/protocol/publishing.md`. Verify facts. No AI stamp, personal details or opinions. Keep logs narrow. Stop on the proxy filter block and never resend it.
 
-For all substantive work, load sections 2.1, 2.2, 2.3, 6 and rules 15-18 before the first substantive response. Rule 18 applies to commands as well as replies.
+For substantive work include 2.1 and 6 with the common read. Rule 18 applies to commands too.
 
 ## 4. Stop points (wait for M)
 

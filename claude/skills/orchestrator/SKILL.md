@@ -21,6 +21,8 @@ This file is an index. It holds no rules of its own beyond the seven below. Ever
 
 ## How to use it
 
+Reuse every complete read from the current context, including those made before opening this index. Use the core’s separate read groups. Only request missing paths. Read only uncovered sections after truncation. Reload changed files and follow the compaction rules below.
+
 1. Use the lane M's core rules already chose, and use the table below only to find its file. If M named a playbook, use that one. Only when no lane was chosen, pick from the table, and ask M if two fit or none fits, except Research versus Plan and Answer versus Explain, which core section 1 decides without asking.
 2. Read the whole playbook file before the first action. Never read part of it, never work from memory of it, and read it again after the conversation has been summarized.
 3. Read the other files a playbook names when it tells you to, at the path it gives: in full, unless the playbook names a section.

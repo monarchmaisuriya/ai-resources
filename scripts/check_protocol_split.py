@@ -92,6 +92,26 @@ def check_links():
     print("Skill paths:", len(paths))
 
 
+def check_read_groups():
+    # The example commands are also executable documentation. Check their
+    # paths and output without passing Markdown to a shell.
+    groups = re.findall(r"`cat (references/[^`]+)`", CORE.read_text())
+    common, reply = [[SKILL / name for name in group.split()] for group in groups]
+    protocol = REF / "protocol"
+    assert set(common) == {REF / "writing-basics.md", protocol / "style.md",
+                           protocol / "evidence.md", protocol / "publishing.md"}
+    assert set(reply) == {protocol / "reply.md", protocol / "reasoning.md"}
+    reply.extend(protocol / name for name in ("questions.md", "visuals.md", "flags.md"))
+    actions = [protocol / name for name in ("decisions.md", "changes.md", "git.md",
+                                           "security.md", "finish.md")]
+    paths = common + reply + actions
+    assert len(paths) == len(set(paths)), "Duplicate guide in read groups"
+    for group in (common, reply, actions):
+        size = sum(path.stat().st_size for path in group)
+        assert size <= 20_000, (group, size)
+    print("Read groups fit the 20 KB budget without duplicate guides")
+
+
 def workload():
     # Defined scenarios, not telemetry. Answer is a direct factual response.
     # Other lanes include a substantive decision and a question.
@@ -137,4 +157,5 @@ def workload():
 if __name__ == "__main__":
     check_content()
     check_links()
+    check_read_groups()
     workload()
