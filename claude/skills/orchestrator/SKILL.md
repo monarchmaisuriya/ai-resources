@@ -3,7 +3,7 @@ name: orchestrator
 description: >-
   Route M's software work to the relevant playbook. Use for coding lessons,
   onboarding, project tours, challenging assumptions or decisions, handoffs,
-  resuming work, feature priorities, adoption and pilot analysis, domain
+  resuming work, feature priorities, go-to-market strategy, adoption and pilot analysis, domain
   modeling, project terminology, research, UI and logic prototypes, user flow
   audits, drop-off, nudges, progress feedback and personalized recommendations.
   Plan features or refactors, implement approved plans, diagnose failures or
@@ -59,7 +59,7 @@ Do not read these up front, except `references/modes.md`, which rule 5 reads fir
 | `references/code-shape.md` | plan, build, diagnose, test, review |
 | `references/domain-modeling.md` | resolving project terminology and testing the meaning of contracts |
 | `references/prototype.md` | design comparisons and exploratory trials in research, plan and build |
-| `references/product-decisions.md` | interrogate, research, plan and review when feature priority, adoption or pilot results drive a decision |
+| `references/product-decisions.md` | interrogate, research, plan and review when feature priority, launch strategy, adoption or pilot results drive a decision |
 | `references/rubric-plan.md` | plan, review |
 | `references/rubric-adr.md` | plan, review |
 | `references/rubric-research.md` | research, review |
