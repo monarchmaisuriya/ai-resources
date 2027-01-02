@@ -7,7 +7,8 @@ description: >-
   prioritizing features, assessing adoption and pilots, weighing evidence,
   clarifying domain models and project terminology, researching options,
   prototyping interfaces or logic, auditing user flows,
-  investigating user drop-off, designing nudges, planning features or refactors,
+  investigating user drop-off, designing nudges, progress feedback and
+  personalized recommendations, planning features or refactors,
   implementing approved plans, diagnosing failures or slow code, writing or
   auditing tests, reviewing removals, changes or decisions, security audits,
   and interface design or critique. Also use for plain-language rewrites and
