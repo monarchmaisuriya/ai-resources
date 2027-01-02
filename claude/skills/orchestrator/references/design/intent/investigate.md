@@ -186,6 +186,8 @@ Surveys are deceptively easy to write and deceptively hard to write well. A poor
 
 Raw data isn't insight. Synthesis is where research becomes useful — and where most research projects lose their way. The discipline is in moving from observations to patterns to insights to implications without skipping steps or injecting opinions.
 
+For customer interviews mixed with sales or support records, apply “Synthesizing customer research” in `references/product-decisions.md`. Assign one anonymous case identifier across records of the same event before clustering.
+
 **Affinity mapping:**
 - Write one observation per sticky note (physical or digital). One finding, one note. No summaries, no interpretations yet.
 - Cluster bottom-up. Do NOT start with categories. Let the data create the structure. If you pre-make categories, you'll force data into your existing mental model and miss what the research is actually telling you.

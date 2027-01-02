@@ -33,6 +33,14 @@ Use only the checks relevant to the claim. For a claim about where users drop ou
 
 Example. Starting with 80 teams, 18 new, 4 returning and 12 lost gives 90. A reported 93 leaves 3 unexplained. The movements imply 12.5% growth. The dashboard implies 16.25%. Neither establishes that existing teams stayed longer.
 
+## Synthesizing customer research
+
+Start with the decision and inventory the interviews, support conversations and lost deals already available. Record the period, how people entered the sample and whether the material may be reused. If records are sparse, use the gaps to plan neutral questions about a recent event. Never manufacture respondents to fill a segment.
+
+Group observations by the task, trigger, previous workaround, reason for switching or staying, and outcome. Keep the person’s wording separate from your interpretation. Count distinct people or buying accounts and disclose the unit. Three tickets and a follow-up interview about one failed import describe one incident. Repeated incidents can reveal severity without increasing the number of affected customers.
+
+For each theme, include a contrary case and a check that could change the conclusion. If none was found, say which group is missing. A working customer profile should predict an observable difference in needs or behavior. Drop invented biography. Use anonymized paraphrases by default and require permission before publishing an identifiable quotation.
+
 ## Estimating reachable demand
 
 Define a decision and a unit before counting. For a team subscription, count buying teams once even if several people report the same issue. Specify the region, period, qualifying task and who can approve a purchase.
