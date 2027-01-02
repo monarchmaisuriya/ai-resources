@@ -42,6 +42,8 @@ For progress tracking or personalised suggestions, revisit the same task after a
 
 For sales copy, trace the strongest promise from the page to the action it offers. Use “Sales copy and product benefits” in `references/plain-language.md`. Flag a mismatch even when each sentence sounds plausible alone. For example, a trial advertised as free needs to disclose automatic billing and the first charge before sign-up if it renews automatically.
 
+For a recommendation badge or popularity prompt, apply “Check prompts and incentives” in `references/design/behavior.md`. Compare the screen with and without the badge. Can the reader still identify the best fit for their task, see the cost and decline? Flag any default counted as an endorsement.
+
 ## Worked example
 
 A short critique of a "Delete workspace" settings screen, to show the shape of a finding and of the report.

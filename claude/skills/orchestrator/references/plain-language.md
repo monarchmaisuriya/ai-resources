@@ -218,6 +218,21 @@ Keep private feedback out of group updates. Share the operational impact and nex
 
 **When M asks to rehearse**, play the other person for one turn, then wait for M’s response. Use a plausible objection grounded in the scenario and label invented context as hypothetical. When coaching, quote the phrase that helped or confused, explain its likely effect and offer one replacement to try. Judge the retry by whether the listener can identify the concern and next action. A transcript supports feedback on wording. Comment on pace or delivery only when the recording or timing is available.
 
+### Making a case for a decision
+
+Start with the choice the reader controls and the outcome they care about. For a proposal with several stakeholders, distinguish who benefits, who does the work and who bears the risk. Keep the trade-off visible to all three. Disclose any incentive that could affect the recommendation.
+
+1. **Make the case testable.** Connect one benefit to a demonstration or measured result. State what the evidence leaves open. Give the strongest reason to keep the current approach and the condition under which you would recommend it.
+2. **Let the objection change the answer.** If a fact is disputed, offer a check that could settle it. If the benefit is uncertain, propose a bounded trial with a stop condition. If a hard constraint rules out the offer, change the offer or withdraw it. Respect a refusal and stop asking.
+3. **Ask for the actual commitment.** State the time, cost, access and follow-up involved. Keep permission for a demonstration, a trial and a rollout separate. After agreement, record what each party promised and when to check whether the benefit arrived.
+
+Example. A team needs a faster monthly close. A demo used one clean file, but the team spends most of its time correcting exceptions.
+
+- Weak pitch: “You saw how fast it is. Can we switch everyone on Monday?”
+- Better pitch: “The demo skipped corrections. Could we spend 30 minutes comparing both methods on a copy of last month’s exception file? We’ll time the work through final approval. If we can’t finish the comparison or the new method misses a correction, we’ll keep the current process. Any switch would need a separate decision.”
+
+When reviewing a pitch, strip away titles, popularity claims and urgency. Identify what still supports the recommendation. If the case depends on a deadline, state what actually changes when it passes. If a peer example matters, explain how that peer’s situation compares with the reader’s.
+
 ### Sales copy and product benefits
 
 Start with the decision the reader needs to make. For a product page, show the task and the outcome. For a buyer comparing plans, name the difference that affects their workflow and the cost or limit that could change their choice. For a follow-up, answer the outstanding concern before proposing a next step.

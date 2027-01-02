@@ -27,6 +27,8 @@ If the team disagrees, collect independent predictions before discussion. For ea
 
 Name the benefit in terms the recipient would recognize. Explain the consequence before the choice. Verify any deadline, popularity claim or promised saving. Replace unsupported pressure with factual copy. Preserve a clear way to decline and continue where the action is optional.
 
+For a popularity claim, check the group, time window and action behind the count. If 18 of 20 pilot teams have a setting enabled but 15 inherited it and only three switched it on, “90% chose this” overstates the evidence. Describe the setting’s effect instead. Even a genuine majority preference may be irrelevant to the current user.
+
 For recurring prompts, specify the event, frequency limit, expiry and controls for changing or stopping them. Distinguish snooze from opt-out. Recheck eligibility before dispatch so queued reminders respect completion and changed preferences. Keep private details off shared surfaces.
 
 ## Progress and returning after a break

@@ -27,6 +27,8 @@ For [go-to-market decisions](claude/skills/orchestrator/references/product-decis
 
 For [sales copy and product benefits](claude/skills/orchestrator/references/plain-language.md#sales-copy-and-product-benefits), describe what changes for the reader, keep conditions beside the promise and match the next step to the actual offer.
 
+For [persuasive proposals](claude/skills/orchestrator/references/plain-language.md#making-a-case-for-a-decision), show the trade-off, address the strongest objection and make clear what agreement would authorize.
+
 For [feedback and difficult conversations](claude/skills/orchestrator/references/plain-language.md#feedback-and-difficult-conversations), draft a message for a specific reader or rehearse one exchange at a time. Keep the facts, open questions and commitments consistent across audiences.
 
 ## Working playbooks
