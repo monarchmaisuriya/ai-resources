@@ -14,6 +14,8 @@ Explore options is mandatory before any plan file when the work is complex, too 
 
 For a product decision, read the relevant sections of `references/product-decisions.md` before weighing options. Use “Estimating reachable demand” for market sizing and user research, “Choosing what to build” for feature priorities, “Choosing a go-to-market strategy” for audience, offer and channel decisions, “Diagnosing a sales handoff” for stalled campaigns, “Checking adoption and growth” for demand claims and “Testing a pilot” for trial design or expansion.
 
+For competitor research, use “Profiling a competitor” in `references/product-decisions.md`. Use find out for a factual profile and explore options when choosing a response.
+
 ## Size it first
 
 Match the effort to what the answer feeds (principle 5).

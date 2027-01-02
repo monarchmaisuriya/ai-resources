@@ -43,6 +43,19 @@ Define a decision and a unit before counting. For a team subscription, count buy
 
 Example. Of 1,000 eligible teams, the channel reaches 200 this quarter. At an assumed 5–10% purchase rate among those reached, 10–20 might buy. With 12 onboarding slots, plan for 10–12 starts at most under these assumptions. Eight enthusiastic interviews cannot establish that purchase rate. If the plan needs 15 starts, resolve capacity before spending more on recruitment.
 
+## Profiling a competitor
+
+Start with the decision the profile should inform. For a shortlist, give each option the same brief pass covering target buyer, task, current offer, principal constraint and why the buyer might switch. Include substitutes such as doing the work manually. Investigate further only where uncertainty could change the choice.
+
+For a deeper profile, keep one dated record per product. Use the same fields for your own offer.
+
+- **Positioning and reach.** Separate the audience addressed from customers known to use the product. A displayed logo alone establishes no current contract, usage volume or satisfaction. Visibility in search cannot establish market share.
+- **Workflow and limits.** Walk through the buyer’s task, including setup, a failure case and moving data out. Record plan, region, version and test date. Distinguish what worked, what was advertised, what was inferred and what remains unknown. A blocked trial leaves the workflow untested.
+- **Commercial terms.** Capture billing unit, minimum commitment, required extras, renewal terms and the cost at a representative workload. Keep negotiated terms separate from public offers. When prices disagree, compare dates, currencies and billing periods before calling it a price change.
+- **Decision.** Name a buyer who would prefer this option and one who would struggle. Attach each judgment to a specific observation, give a competing explanation and identify the next check that could change the recommendation.
+
+On refresh, compare like-for-like records. Preserve the prior observation, date the change and flag affected comparisons for review. If a feature disappears from the pricing grid, check whether it moved tiers, changed names or was withdrawn before revising the verdict. Recheck volatile terms before reuse. Keep private notes out of public copy.
+
 ## Choosing a go-to-market strategy
 
 Start with one decision. Which customers should get which offer first, how will they reach it, and what would justify another round? For an existing product, distinguish a new buyer from an upgrade or a switch between plans. Describe what would happen without the launch.

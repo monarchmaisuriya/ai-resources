@@ -4,17 +4,15 @@ description: >-
   Route M's software work to the relevant playbook. Use for coding lessons,
   onboarding, project tours, challenging assumptions or decisions, handoffs,
   resuming work, feature priorities, go-to-market strategy, adoption and pilot analysis, domain
-  modeling, terminology, market and user research, UI and logic prototypes, user flow
+  modeling, terminology, market and user research, competitor profiles, UI and logic prototypes, user flow
   audits, drop-off, nudges, progress feedback and personalized recommendations.
   Plan features or refactors, implement approved plans, diagnose failures or
   slow code, write and audit tests, draft BDD scenarios and acceptance criteria,
   review changes, removals or decisions, audit security, design or critique
   interfaces, write competitor comparisons, sales copy and product benefits, rewrite dense text,
   draft persuasive proposals and stakeholder messages, and rehearse difficult conversations.
-  For visual explanations of code,
-  “show my code” and dependency questions call for a map. “What happens when”
-  and “simulate” call for a walk. Compare structure or behaviour for a PR,
-  branch or commit.
+  Map code and dependencies for “show my code”. Walk through “what happens when”
+  or “simulate”. Compare structure or behaviour across PRs, branches or commits.
 ---
 
 # Orchestrator

@@ -80,7 +80,7 @@ Lead with who should choose each option and the constraint that changes the answ
 
 Compare the lowest plan that actually supports the task for the same seats, usage, currency and term. Include minimums, required extras and overages. Separate one-time migration work from recurring charges. For example, at eight seats a $9 monthly seat price with a ten-seat minimum costs $90 per month. A $10 seat price with no minimum costs $80. A lower advertised rate can cost more.
 
-Explain the consequence of each material difference in prose. Mark unknowns explicitly. A feature missing from a plan description may still exist. Keep dated facts in one shared record and recheck affected claims across pages when terms change. Give each page a distinct decision to resolve. Combine pages that only swap names or reverse their order.
+Explain the consequence of each material difference in prose. Mark unknowns explicitly. A feature missing from a plan description may still exist. Use the dated record in “Profiling a competitor” in `references/product-decisions.md` and recheck affected claims across pages when terms change. Give each page a distinct decision to resolve. Combine pages that only swap names or reverse their order.
 
 ## Sweep before handing over
 
