@@ -67,7 +67,7 @@ Then add these H2 sections in order:
   - Mark every assumption as an assumption, and carry it into every conclusion that depends on it.
 - **Cost and scope:** effort, and the time budget it must fit; what gets cut first if time runs out; risk (what could go wrong, how likely, how bad); blast radius (everything that reads, calls, or depends on what changes); and whether the change can be undone. Base the effort estimate on how similar past changes actually went (from git history or earlier plans), then adjust for this one; with no such record, label the estimate an assumption.
   - Estimate each part, not the whole: a best, likely, and worst case in hours or days. Report the total as a range, never one number.
-  - A part whose worst case is far above its likely case (about three times or more) hides an unknown. Turn that unknown into a short, time-boxed trial part with its own done condition, and put it first.
+  - A part whose worst case is far above its likely case (about three times or more) hides an unknown. Turn that unknown into a short, time-boxed trial part with its own done condition, and put it first. For a prototype, use `references/prototype.md` to define the comparison and what each outcome means for the dependent parts.
   - Name the one assumption that moves the estimate most.
 - **Design:** target behavior, data changes, contracts touched, and migrations.
   - When a diagram materially clarifies the target flow, hierarchy, sequence, or causal chain, include it and mark changed nodes.

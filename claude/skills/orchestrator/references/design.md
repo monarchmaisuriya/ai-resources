@@ -6,7 +6,7 @@ This playbook is about interface design: what a person sees and does on a screen
 
 ## When it runs
 
-- **As the lane:** M asks for interface design work itself: a design direction, a critique or audit of an interface, an accessibility audit, a user flow, interface copy. The output is findings or a design direction, in the reply shape of core section 2.
+- **As the lane:** M asks for interface design work itself: a design direction, a critique or audit of an interface, an accessibility audit, a user flow, interface copy. The output is findings, a design direction or a requested in-chat prototype, in the reply shape of core section 2.
 - **Inside another lane:** the plan, build, and review playbooks send you here when their work touches a user interface. Read this file, then return to that playbook's own steps.
 - **For visuals made for M:** not the steps below. Core section 2.4 names what to read: the display tool's own guide and `references/design/craft.md`.
 
@@ -18,7 +18,7 @@ Design work that changes code is never done from this playbook alone. It chains:
 2. Pick the row below that fits the task and read that file in full. Read further files only when it names them.
 3. Every path here is relative to the skill folder, like every playbook path.
 4. Before reading any file under `references/design/intent/`, read `references/design/ADAPTATIONS.md`; it adjusts those files to these rules.
-5. When this playbook is the lane, stop for M before anything is built: present the findings or the direction; the next step is a plan.
+5. When this playbook is the lane, present the findings, direction or requested prototype in chat. Stop for M before changing project code. Implementation goes through Plan and Build.
 6. When a subagent is handed a file, give it the absolute path of that file and of `references/design/craft.md`, and, for any file under `references/design/intent/`, also of `references/design/ADAPTATIONS.md`.
 
 ## Which file for which task
@@ -26,6 +26,7 @@ Design work that changes code is never done from this playbook alone. It chains:
 | The work | File |
 | --- | --- |
 | The quality floor for any interface edit, and for an HTML visual made for M | `references/design/craft.md` |
+| A prototype or comparison of interface alternatives | `references/prototype.md` |
 | A new page (landing, marketing, new app screen) or a new visual direction; page modes (deciding, doing a task, reading) | `references/design/pages.md` |
 | A critique or audit of an existing interface; interface copy (labels, errors, empty states) | `references/design/critique.md` |
 | A project's `PRODUCT.md` or `DESIGN.md`; turning repeated styles into tokens and components | `references/design/project-files.md` |
