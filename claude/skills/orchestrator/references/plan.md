@@ -57,6 +57,7 @@ Start every plan with an H1 title, `# <Plan title>`, followed by:
 Then add these H2 sections in order:
 
 - **Context and problem:** who this is for, what they are trying to do, and what they use today; what M sees today, in plain words; why it matters. State the function the solution must perform before naming any form it takes. State the constraints the solution must respect.
+  - For disputed terms or changed meanings, read `references/domain-modeling.md`. Use the case that separates the meanings in the acceptance criteria.
 - **Goals / Non-goals:** observable outcomes and explicit exclusions. One success metric, one guardrail metric (a number that must not get worse), and the date the result will be checked after launch. For a change with no users and no live system, write `metrics: n/a` and the reason. In non-goals, name the tempting near-misses (work you would enjoy and could defend) and forbid part-time progress on them.
   - For a pilot or staged product experiment, read “Testing a pilot” in `references/product-decisions.md`. Put the decision to expand under Goals and the stop condition under Rollout. Keep technical acceptance tests separate.
   - For optional prompts and nudges, use “Check prompts and incentives” and “Decide what would count as success” in `references/design/behavior.md`. Include decline and stop behaviour in acceptance criteria.
@@ -89,6 +90,7 @@ Then add these H2 sections in order:
     - A short trial part that answers an unknown the skeleton depends on comes before it.
     - On a live system the skeleton follows the plan's rollout: it stays behind the flag until its stage.
     - Write `Walking skeleton: n/a` and the reason when it does not apply: a light plan, one layer, or documents only.
+  - **Wide changes.** When one mechanical change would break callers across packages, make the compatible addition a prerequisite for each caller migration. Give each batch its own proof. Make removal depend on every batch and on evidence that old consumers and stored copies are covered. If intermediate versions cannot work together, identify the joint integration check and which parts cannot ship separately.
   - **What each part needs.** In a plan with two or more parts, each part opens with `Depends on: <parts, or none>`. When a wave is offered, each part also lists `Owns: <files only this part changes>` and `Promises: <what other parts may rely on: a function, a field, a format; or none>`.
 - **Independent check:** the result of the check (below).
 - **Changes made:** one line per shipped part.
@@ -100,7 +102,7 @@ For a schema or stored-data change, add a migration sequence under Design. Examp
 1. **Expand:** add the new column, nullable, with no default that rewrites the table. Old code ignores it.
 2. **Dual write:** the code writes both columns. Reads stay on the old one.
 3. **Backfill:** fill old rows in small batches keyed by primary key, each batch in its own transaction. It is safe to rerun, and it pauses when replication lag or the error rate passes a stated number.
-4. **Verify:** a count of rows where the two columns differ returns zero.
+4. **Verify:** for this rename, wait for writers that update only the old column to stop. Compare the columns row by row, counting a missing value on just one side as a mismatch. Reconcile late writes and repeat until there are zero mismatches. If the meaning changes, define the mapping and check each case separately, including values that cannot be inferred.
 5. **Switch reads** to the new column. This is the last step that a code rollback alone can undo.
 6. **Contract:** stop writing the old column, then remove it in a later release.
 

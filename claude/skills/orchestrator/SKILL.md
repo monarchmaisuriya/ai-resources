@@ -5,7 +5,8 @@ description: >-
   hands-on coding lessons, onboarding and project tours, challenging assumptions
   or team decisions, preparing handoffs, resuming interrupted work,
   prioritizing features, assessing adoption and pilots, weighing evidence,
-  researching options, prototyping interfaces or logic, auditing user flows,
+  clarifying domain models and project terminology, researching options,
+  prototyping interfaces or logic, auditing user flows,
   investigating user drop-off, designing nudges, planning features or refactors,
   implementing approved plans, diagnosing failures or slow code, writing or
   auditing tests, reviewing removals, changes or decisions, security audits,
@@ -55,6 +56,7 @@ Do not read these up front, except `references/modes.md`, which rule 5 reads fir
 | `references/ten-principles.md` | every playbook except design and explain |
 | `references/misuse-patterns.md` | plan, build, diagnose, review |
 | `references/code-shape.md` | plan, build, diagnose, test, review |
+| `references/domain-modeling.md` | resolving project terminology and testing the meaning of contracts |
 | `references/prototype.md` | design comparisons and exploratory trials in research, plan and build |
 | `references/product-decisions.md` | interrogate, research, plan and review when feature priority, adoption or pilot results drive a decision |
 | `references/rubric-plan.md` | plan, review |
