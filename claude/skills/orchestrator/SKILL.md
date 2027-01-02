@@ -4,7 +4,7 @@ description: >-
   Route M's software work to the relevant playbook. Use for coding lessons,
   onboarding, project tours, challenging assumptions or decisions, handoffs,
   resuming work, feature priorities, go-to-market strategy, adoption and pilot analysis, domain
-  modeling, project terminology, research, UI and logic prototypes, user flow
+  modeling, terminology, market and user research, UI and logic prototypes, user flow
   audits, drop-off, nudges, progress feedback and personalized recommendations.
   Plan features or refactors, implement approved plans, diagnose failures or
   slow code, write and audit tests, draft BDD scenarios and acceptance criteria,

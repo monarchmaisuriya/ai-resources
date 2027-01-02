@@ -143,7 +143,7 @@ Quantify the scope of problems and propose testable hypotheses for potential sol
 - Avoid overconfidence—frame as working hypotheses, not predictions
 
 **How to do it:**
-Use available data (user interviews, market research, analytics) to build rough estimates. State each assumption as a bet in the brief's section for them. A bet like "People abandon checkout over its five steps; wrong if abandonment holds steady once checkout takes two" is more useful than "Checkout is bad", because it can be tested and it names the assumption: friction drives people away.
+For market sizing, apply “Estimating reachable demand” in `references/product-decisions.md`. Separate how often users encounter the problem from how many buyers can act on it. State each assumption as a bet in the brief's section for them. A bet like "People abandon checkout over its five steps; wrong if abandonment holds steady once checkout takes two" is more useful than "Checkout is bad", because it can be tested and it names the assumption: friction drives people away.
 
 ### 4. Customer journey mapping & context building
 

@@ -23,6 +23,16 @@ Use only the checks relevant to the claim. For a claim about where users drop ou
 
 Example. Starting with 80 teams, 18 new, 4 returning and 12 lost gives 90. A reported 93 leaves 3 unexplained. The movements imply 12.5% growth. The dashboard implies 16.25%. Neither establishes that existing teams stayed longer.
 
+## Estimating reachable demand
+
+Define a decision and a unit before counting. For a team subscription, count buying teams once even if several people report the same issue. Specify the region, period, qualifying task and who can approve a purchase.
+
+- **Check the problem.** Recruit across contrasting outcomes, including people who stayed with a workaround or abandoned setup. Reconstruct the last real attempt, its frequency, cost and consequence. Ask the buyer separately about the last comparable purchase. Record who was unreachable and which groups the sample misses.
+- **Check the scale.** Use interviews to identify likely explanations. Test frequency against a broader count of eligible accounts with the same task and time window. If reported pain is common but observed attempts are rare, check offline work and missing events before projecting demand. Keep conflicting results visible.
+- **Bound the estimate.** Start with eligible accounts, narrow to those reachable through the proposed channel, then apply a plausible purchase range and a delivery limit. Label assumptions, avoid overlapping segments and show which uncertain input could reverse the decision. Compare with an independent estimate where possible and investigate gaps before combining figures.
+
+Example. Of 1,000 eligible teams, the channel reaches 200 this quarter. At an assumed 5–10% purchase rate among those reached, 10–20 might buy. With 12 onboarding slots, plan for 10–12 starts at most under these assumptions. Eight enthusiastic interviews cannot establish that purchase rate. If the plan needs 15 starts, resolve capacity before spending more on recruitment.
+
 ## Choosing a go-to-market strategy
 
 Start with one decision. Which customers should get which offer first, how will they reach it, and what would justify another round? For an existing product, distinguish a new buyer from an upgrade or a switch between plans. Describe what would happen without the launch.
