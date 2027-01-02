@@ -35,7 +35,7 @@ Core rules, loaded every session. Step-by-step playbooks live in one skill, `orc
 | a change | settled | Plan, light or full by scope |
 | a change | open | Research (explore options), then Plan from M's pick |
 
-Understanding code, a change, a ticket, or a project is Answer or Explain, not Research.
+Understanding code, a change, a ticket, or a project is Answer or Explain, not Research. For ambiguous project terms that affect behaviour, use `references/domain-modeling.md` in the orchestrator skill within the chosen lane.
 
 The first line names the lane and the fact that decided it ("Plan: one known path, 3 files, touches the protocol"). M can redirect at any point.
 

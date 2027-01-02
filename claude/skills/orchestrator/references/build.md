@@ -47,7 +47,7 @@ This playbook expects a plan file with a Status line, parts made of checkbox tas
   | Tighten validation | Breaking for callers that sent the newly rejected value |
   | Change a type, unit, format, or meaning under the same name | Breaking, and the hardest to spot |
 
-  Find the readers by search, including other repos. Stored copies written in the old form (queued messages, cached payloads, exported files) are readers too.
+  Find the readers by search, including other repos. Also check readers of stored copies such as queued messages, cached payloads and exports. For a change in meaning, use `references/domain-modeling.md` to identify what an old record can establish before converting it.
 - **Observable.** New behavior that runs in a live system ships with the log line, metric, or trace that shows it working and the signal that shows it failing.
 - **Docs in the same part.** When behavior, a contract, or an operating step changes, update its doc in the same part. Correct stale instructions and preserve historical records. Remove an obsolete document only within scope and update its incoming links.
 - **Error messages you write:** "Expected integer for port, got 'abc'", never "Invalid input". Same standard when reporting to M: what failed, the exact error, what it implies, what you propose.

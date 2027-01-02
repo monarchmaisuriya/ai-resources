@@ -101,6 +101,8 @@ A module is any unit with an outside and an inside: a function, class, file, pac
 
 **Removal test for a feature:** could someone delete it by removing its folder and a few connecting lines? When the repo's convention spreads features by type, follow the convention.
 
+**Check what callers still need to know.** Pick a likely rule change and trace which callers and tests would have to change with it. If each caller must decode the same provider response or repeat the same sequence, try an operation that returns the answer they need. Compare the call sites before and after, including failure handling. A shorter signature that hides required setup can leave callers with more work. When callers use the same word for different rules, check `references/domain-modeling.md` before merging them.
+
 ## Layers and abstractions
 
 **Deletion test:** imagine the layer gone and its callers calling the next one directly. If nothing gets harder, delete it. If the same work appears in several callers, it earns its place.

@@ -9,6 +9,7 @@ The ten principles in `references/ten-principles.md` are the yardstick. Read tha
 ## Before the first question (homework: do it without narrating it)
 
 1. **Codebase:** existing patterns, models, APIs, services, and architecture related to the idea. Never ask what the code can answer. If there is no code yet, skip this step and say so in one line of your first message.
+   - When a term could imply two different outcomes, read “Find the distinction” in `references/domain-modeling.md`. Test the difference with a concrete example before debating solutions.
 2. **External:** official docs, prior art, and third-party APIs the idea depends on. Cite each source you rely on with a link. If you cannot reach a source, tag what depends on it `unverified` where you use it.
 3. **When the proposed method is in doubt**, restate the outcome without naming the technology. Separate hard limits from habits. Work out what the current approach would have to achieve, then check whether the proposal changes the limiting factor.
    - Example. A preview must load in 800 ms. A required serial fetch takes 650 ms, leaving 150 ms for everything else. If rendering alone takes 230 ms, even eliminating all parsing time misses the target. Check that the timings belong to the same trace and the work really is serial.
