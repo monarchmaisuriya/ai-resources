@@ -12,10 +12,12 @@ Understand the mechanism before you touch the system. No fix until the mechanism
 
 Stop the damage before finding the cause.
 
-1. Save the evidence that a rollback would erase (the error, the logs, the failing request) by quoting it in your message to M, when that takes seconds. If it would take longer, tell M what will be lost and let M choose.
+1. When it takes seconds, preserve evidence a rollback would erase. Cite timestamps and redacted excerpts. Keep credentials and personal data out of the reply. If it would take longer, tell M what will be lost and let M choose.
 2. Tell M the fastest safe way to stop it: roll back the last deploy, turn off the flag, or fail over. Give the exact command. You never change production yourself.
 3. Say plainly that this is a stopgap: name what it does not fix and when it must be removed.
-4. Then start the phases below. A stopgap is never the final fix.
+4. Give M a way to tell whether containment worked. Name the affected group, baseline, expected change and earliest reliable reading after telemetry delay. If time is tight, reserve time for recovery before recommending another observation window.
+5. On an update, confirm what actually ran, where and when. Compare events after the action with the baseline. If errors vanish, check that requests and telemetry are still arriving. If the signal is late or incomplete, seek an independent reading and say what remains unknown. Revise the next recommendation from that evidence.
+6. Start the phases below as soon as containment is proposed. Continue safe investigation while waiting for feedback. A stopgap is never the final fix.
 
 ## Size it
 

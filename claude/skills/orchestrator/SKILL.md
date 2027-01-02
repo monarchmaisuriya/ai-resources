@@ -2,9 +2,10 @@
 name: orchestrator
 description: >-
   Route M's software work to the relevant playbook. Use for step-by-step lessons,
-  onboarding and project tours, challenging an idea, researching options, planning
-  features or refactors, implementing approved plans, diagnosing failures or slow
-  code, writing or auditing tests, reviewing changes or decisions, security audits,
+  hands-on coding lessons, onboarding and project tours, challenging assumptions,
+  weighing new evidence, researching options, planning features or refactors,
+  implementing approved plans, diagnosing failures or slow code, writing or
+  auditing tests, reviewing removals, changes or decisions, security audits,
   and interface design or critique. Also use for plain-language rewrites and
   visual explanations of code. "Show my code", "how does this app fit together"
   and dependency questions call for a map. "What happens when" and "simulate"
