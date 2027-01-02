@@ -1,8 +1,9 @@
 ---
 name: orchestrator
 description: >-
-  Route M's software work to the relevant playbook. Use for step-by-step lessons,
-  hands-on coding lessons, onboarding and project tours, challenging assumptions,
+  Route M's software work to the relevant playbook. Use for step-by-step or
+  hands-on coding lessons, onboarding and project tours, challenging assumptions
+  or team decisions,
   prioritizing features, assessing adoption and pilots, weighing evidence,
   researching options, planning features or refactors,
   implementing approved plans, diagnosing failures or slow code, writing or

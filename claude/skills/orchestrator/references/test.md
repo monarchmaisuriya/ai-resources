@@ -49,7 +49,7 @@ Before the first test, read `references/test-quality.md`. For a framework that `
 1. **Test list.** One row per behavior, from the plan's acceptance criteria (Given/When/Then), the diagnosis, or M's ask. Show it to M as a table `| behavior | why it could break |`; level and doubles are chosen in steps 2 and 3. Then add rows for:
    - **Sad paths** the interface accepts: absent, empty, invalid, zero, negative, maximum, over-limit, duplicate, mixed encoding or Unicode forms, stale, revoked or expired, reordered, unauthorized, concurrent, timeout, partially migrated, failed dependency, and rollback, plus the edge values `0`, `""`, `None`, `[]`, `-1`.
    - **Handoffs:** at each handoff where one component passes data to another that may read it differently (a parser and the policy check after it, for example), a row where the two sides disagree on canonical form or units.
-   - **Slips:** steps done in the wrong order, the same action submitted twice, and the right action taken in the wrong mode.
+   - **Slips:** steps done in the wrong order, the same action submitted twice, and the right action taken in the wrong mode. When the target can change during confirmation, pause there, switch context and resume. Assert that the action either stops or affects only the confirmed target as the contract specifies. Check both targets for side effects.
    - **Limits:** where a limit or load is stated, a row beyond it, not only at it.
    - **Counterexamples:** for each rule, the one input you think most likely to break it.
    - **Special cases:** for a user interface, the accessibility level the plan names; for an A/B experiment, a check that the split between groups matches the configured ratio.

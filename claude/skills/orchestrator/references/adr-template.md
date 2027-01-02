@@ -19,11 +19,11 @@ Copy everything below this line.
 
 ## Context
 
-What is true today, the problem, and why a decision is needed now. Facts only, each tagged `[verified: file:line or link]`. No argument for an option here.
+What is true today, the problem, and why a decision is needed now. Facts only, each tagged `[verified: file:line or link]`. No argument for an option here. If agreement matters, distinguish explicit approval from consultation.
 
 ## Assumptions and unknowns
 
-What this decision takes as true without proof, and what is not yet known, each with the check that would settle it. Write `None` when there are none.
+What this decision takes as true without proof, and what is not yet known, each with the check that would settle it. Include unresolved objections that could change the choice and the evidence that would settle them. Write `None` when there are none.
 
 ## Decision drivers
 

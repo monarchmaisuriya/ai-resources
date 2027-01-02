@@ -47,7 +47,8 @@ Match the write-up to the cost of the bug (principle 5). The phases are never sk
 7. **Diagnose.** Fill the diagnosis card.
    - Ask "why?" of each answer in turn (Five Whys) when the cause chain is a straight line; use the cause tree from the techniques table when causes branch. Go on until you hit a design or invariant you can change.
    - Classify: symptom -> immediate cause (what failed) -> systemic cause (what let it fail) -> root cause (the design or rule that made it possible). The question is "why was this breakable?", not "why did it break?"
-   - A person's mistake is never the root cause: when someone did the wrong thing, find what in the system made it easy, and say whether it was a slip (right goal, wrong action) or a mistake (wrong goal).
+   - A human action can trigger a failure. Keep tracing the cause beyond the action. When a person was involved, reconstruct what they could see at the time. Check defaults, permissions, warnings, delays and handoffs before using facts learned later. Trace the system condition that let the action cause damage.
+   - Separate recorded actions from reported intent. A log can establish which target was selected. It cannot establish which target the operator meant to select. If intent is unknown, leave it open and test the failure path without guessing. For example, compare the target shown at confirmation with the one used at execution after a context switch.
 8. **Fix** at the owning layer (see "Owning layer lookup" and the symptom-fix table).
    - A small fix in one place needs M to confirm the diagnosis card first.
    - If the fix touches several files, a contract, a schema, or stored data, write a plan and get M's explicit sign-off ("yes, exactly", "approved", "go", "implement", "ship it") before changing code. Write the plan by `references/plan.md` (read it in full first), carrying the diagnosis card in as what is true today; after sign-off, implement it by `references/build.md`.
@@ -222,7 +223,7 @@ Open with the H2 heading `## RCA: <title>`, then:
 Follow with these labeled bullets:
 
 - **Impact:** who or what was affected, for how long, and how many when known. If personal data crossed a tenant boundary or left the system, say so and escalate to M: legal notification rules may apply, and that decision is M's.
-- **Timeline:** first bad -> detected -> stopped -> diagnosed -> fixed, with times when known. Say whether a deploy or a config change started it.
+- **Timeline:** first bad -> detected -> stopped -> diagnosed -> fixed, with times when known. Say whether a deploy or a config change started it. For a missed warning, distinguish when it was generated, delivered and visible. Mark missing timestamps unknown.
 - **Symptom -> mechanism -> root cause:** the diagnosis card condensed, with a flow diagram when it materially clarifies the causal chain.
 - **Trigger:** the event that exposed the defect, as distinct from the root cause above.
 - **Structural fix:** what generator changed, with `file:line`; state `Recurrence test: no`.
