@@ -63,7 +63,7 @@ The tone matrix maps how voice shifts across product contexts. This is the most 
 | **Error messages** | Moderate | Empathetic, calm | Expert | Simple | "We couldn't save your changes. Your internet connection dropped — try again when you're back online." |
 | **Empty states** | Casual | Encouraging, helpful | Peer | Simple | "No projects yet. Create your first one to get started." |
 | **Settings/Preferences** | Moderate | Neutral, clear | Expert | Moderate | "Two-factor authentication adds a second verification step when you sign in. We recommend enabling it." |
-| **Legal/Compliance** | Formal | Neutral | Expert | Technical (with plain-language summary) | "We process your data under GDPR Article 6(1)(b) — it's necessary for the service you asked us to provide." |
+| **Legal/Compliance** | Formal | Neutral | Expert | Technical (with plain-language summary) | "We use your delivery address to send your order." |
 | **Destructive actions** | Moderate | Serious, clear | Expert | Simple | "Deleting this workspace removes all projects, files, and member access. This can't be undone." |
 | **Help/Documentation** | Moderate | Patient, thorough | Expert | Moderate to technical | "Webhooks send real-time notifications to your server when events happen in your workspace. Here's how to set one up." |
 | **Marketing/Upgrade** | Casual to moderate | Enthusiastic but honest | Peer | Simple | "The Pro plan includes unlimited projects and priority support. Here's what changes — and what stays the same." |
@@ -83,7 +83,7 @@ Every piece of content should be modeled as structured data, not as a blob of fo
 - Title (plain text, max 80 characters)
 - Description (rich text, max 500 characters)
 - Short description (plain text, max 140 characters — for cards and previews)
-- Date and time (ISO 8601 — never store as formatted text)
+- Date and time (use an unambiguous machine-readable format)
 - Location (structured: venue name, address, coordinates)
 - Category (controlled vocabulary)
 - Image (with alt text — required, not optional)
@@ -130,7 +130,7 @@ Microcopy is the small text that guides users through interactions. It's the mos
 
 ### Placeholder Text
 
-**What it's for:** Format examples and input hints. "name@company.com" in an email field. "DD/MM/YYYY" in a date field.
+**What it's for:** Format examples and input hints. "name@example.invalid" in an email field. "DD/MM/YYYY" in a date field.
 
 **What it's NOT for:** Field labels. Instructions. Anything the user needs to reference while typing. Placeholder text disappears on focus — if the information matters, put it in a persistent label or help text.
 
@@ -195,7 +195,7 @@ Inconsistent terminology is one of the most common causes of user confusion and 
 
 ### Readability Scoring
 
-**Flesch-Kincaid Grade Level** is the most widely used readability metric. It estimates the U.S. school grade level required to understand the text. Target: grade 6-8 for consumer products, grade 8-10 for professional tools, grade 10-12 for expert documentation.
+Use a readability score only to find passages to inspect. Check the result by asking a reader to explain the next action and its consequences.
 
 **How to improve readability scores:**
 - Shorter sentences (average 15-20 words)
@@ -210,7 +210,7 @@ Inconsistent terminology is one of the most common causes of user confusion and 
 
 Plain language is not simple language. It's clear language. The goal is that the reader can find what they need, understand what they find, and use that understanding to act.
 
-**Federal Plain Language Guidelines (plainlanguage.gov) principles:**
+**Editing checklist**
 1. Write for your audience — use their vocabulary, address their needs
 2. Organize for the reader — most important information first
 3. Use short sentences and paragraphs

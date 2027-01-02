@@ -2,17 +2,11 @@
 
 ## Service Blueprinting Methodology
 
-A service blueprint is a diagram that maps the complete service delivery process — what the customer sees, what the organization does behind the scenes, and how the technical systems support it all. Lynn Shostack introduced the concept in 1984 to address a fundamental problem: services are invisible, and you can't improve what you can't see.
-
-### Shostack's Original Model
-
-Shostack's original blueprint was deliberately simple: a horizontal timeline of the service process with a "line of visibility" separating what the customer sees from what they don't. Above the line: the customer's experience. Below the line: the backstage processes that produce that experience.
-
-**Why it mattered:** Before Shostack, services were designed through intuition and anecdote. The blueprint made the invisible visible — showing where the service was fragile, where it depended on specific people, and where it failed predictably.
+Map the service from the first customer action through completion. Mark which interactions the customer can see and identify the internal work needed to support each one.
 
 ### Modern Blueprint Layers
 
-Contemporary service blueprints expand Shostack's model to five layers, each providing different analytical leverage.
+Trace one real task across these five layers.
 
 **Layer 1: Customer Actions**
 What the customer does at each stage of the service. Their decisions, interactions, and movements across channels. This is the user journey — but in a service blueprint, it's one layer of a larger picture, not the whole picture.
@@ -53,7 +47,7 @@ Service blueprints are divided by three horizontal lines:
 
 ## Moment-of-Truth Analysis
 
-Not all touchpoints are equal. Moments of truth (a term coined by Jan Carlzon, then CEO of SAS Airlines, in 1987) are the critical interactions that disproportionately shape the customer's overall perception of the service.
+Identify interactions where a small failure would change the customer’s decision or prevent recovery.
 
 ### Identifying Moments of Truth
 
@@ -66,7 +60,7 @@ A moment of truth has three characteristics:
 
 **Failure moments** are always moments of truth. How the service handles things going wrong reveals its true character. A service that recovers gracefully from failure builds more trust than one that never fails but has no recovery mechanism.
 
-**Peak and end** (Kahneman's Peak-End Rule): People judge experiences primarily by their most intense point (peak) and their ending. A service that's mediocre throughout but ends well is remembered more favorably than one that's consistently good but ends poorly.
+**Peak and end.** Review the most difficult step and the final confirmation. Check what the customer knows after each.
 
 ### Moment-of-Truth Categories
 
@@ -74,7 +68,7 @@ A moment of truth has three characteristics:
 
 **Negative moments of truth** — Interactions where the service fails to meet expectations. Friction, confusion, delay, rudeness, lack of information. These create churn and negative word-of-mouth (which spreads faster).
 
-**Moment of truth zero (Google's concept)** — The moment a potential customer researches the service before ever interacting with it. Reviews, social media, comparison sites. The experience begins before the service does.
+**Moment of truth zero** — The moment a potential customer researches the service before ever interacting with it. Reviews, social media, comparison sites. The experience begins before the service does.
 
 ### Designing for Moments of Truth
 
@@ -151,7 +145,7 @@ Every service fails. The question is whether the failure was anticipated and des
 
 **Empower frontline staff.** If the person the customer is talking to can't fix the problem, the recovery has already failed. Service recovery design should give customer-facing employees the authority and tools to resolve common failures without escalation.
 
-**Make it right, then make it better.** Fix the immediate problem (refund, reship, correct the error). Then add something unexpected — a discount, an upgrade, a personal follow-up. Service recovery done well creates more loyalty than no failure at all (the "service recovery paradox," documented by McCollough & Bharadwaj, 1992).
+**Make recovery observable.** Correct the immediate problem, confirm the result and state any outstanding work. Check whether the customer still needs help.
 
 ---
 

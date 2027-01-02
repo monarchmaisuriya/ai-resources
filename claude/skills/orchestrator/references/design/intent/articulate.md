@@ -171,7 +171,7 @@ Inclusive language isn't a checklist — it's a commitment to writing that works
 - *Unnecessarily complex vocabulary*: "utilize" (say "use"), "facilitate" (say "help"), "leverage" (say "use" or "build on"), "aforementioned" (say "this" or name it)
 
 **Readability:**
-- Aim for 8th grade reading level (Flesch-Kincaid) for consumer products. This isn't dumbing down — it's writing clearly. Medical doctors, lawyers, and engineers all prefer plain language when they're users, not practitioners.
+- Choose words the intended reader can act on. Test comprehension by asking what happens next and what the action costs.
 - Short sentences (under 25 words). One idea per sentence.
 - Active voice by default ("We sent your receipt" not "Your receipt has been sent")
 - Concrete language over abstract ("Your file is 3 MB too large" not "The upload exceeds the maximum allowable size")

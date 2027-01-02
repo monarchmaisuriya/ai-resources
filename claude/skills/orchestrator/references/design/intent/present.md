@@ -71,7 +71,7 @@ Visual identity and branding are outside the Intent system. You use the user's t
 
 **Story makes people care; evidence makes them right.** Story moves an audience; it proves nothing. No invented numbers, quotes or findings. No cherry-picked time windows or hand-picked quotes that hide the rest of the data. Bar charts start at zero. Show n. When the source gives counts, use them rather than percentages for small samples: "4 of 6 participants", not "67%". When it gives a percentage with its n, show it as stated ("18% of 412 responses") and never compute a number the source doesn't contain. A derived figure is an invented one. No urgency the evidence doesn't support. No vanity metrics without a baseline to compare against.
 
-**Accessible by default.** Contrast at or above WCAG minimums, with headroom for washed-out projectors. Projected body text at 24pt or larger, 18pt the absolute floor on every projected slide, read decks included. Color is never the only signal: label, shape or position it too. Every slide title unique, reading order logical. Alt text describes what a visual means, not what it looks like. No motion beyond builds that segment content.
+**Accessible by default.** Allow extra contrast for washed-out projectors. Projected body text at 24pt or larger, 18pt the absolute floor on every projected slide, read decks included. Color is never the only signal: label, shape or position it too. Every slide title unique, reading order logical. Alt text describes what a visual means, not what it looks like. No motion beyond builds that segment content.
 
 **Read decks: same core, more words.** A deck sent to be read keeps the same structure and stance, and adds what the presenter would have said: a short explanatory text block per slide, the summary and ask on slide one, charts labeled directly, method and n on the slide's source line, with no caveat sentence. The test: someone who missed the meeting reaches the same decision from the file alone.
 
@@ -215,17 +215,11 @@ Ask which format if the request doesn't say. Default to reveal.js HTML if the us
 
 ### Look
 
-Use the user's template, brand kit or prior deck when they have one. Otherwise read `references/deck-theme.md` before building and use its tokens, type sizes, layouts and grid. A user template replaces the visual layer; the structural rules, the grid's margins and columns among them, stay.
+Use the user's template, brand kit or prior deck when available. Otherwise choose a consistent margin, a 12-column grid, a title band and a body region. Reuse the same type scale and accent across slides.
 
 ### PowerPoint and Google Slides
 
-One path for both. Write a deck spec as JSON and run the builder:
-
-```bash
-python3 references/build_deck.py deck.json <slug>.pptx
-```
-
-Install `python-pptx` with pip if it's missing. The spec shape:
+Use the available presentation tools. Plan each slide before building it, using this JSON example to organize the content.
 
 ```json
 {
@@ -246,35 +240,35 @@ Install `python-pptx` with pip if it's missing. The spec shape:
       "attribution": "P4, ops lead",
       "alt": "what the visual means",
       "source": "the source line, small, at the foot of the slide",
-      "notes": "three sentences at most, plain prose; the builder rejects more, bullets, or em-dashes"
+      "notes": "Use plain prose, up to three sentences, without bullets."
     }
   ]
 }
 ```
 
-`mode` is `live` or `read`. Set `"projected": true` on a read deck that will also be presented; it keeps the read layout and switches to projection-safe sizes. `layout` is one of `title`, `claim_visual`, `claim_chart`, `claim_bullets`, `quote`, `section`, `ask`. One visual per slide: a chart, an image or a placeholder. Charts are `bar` or `line`; `highlight` is the index of the series drawn in the accent, and every other series is gray. The builder labels values directly on the marks and draws no legend, so the claim title has to say which series matters. The builder places every shape on the grid; a visual with bullets splits seven columns to five, visual first. With a user template it keeps the template's title placeholder and scales the grid to the template's slide size for everything else. Pass `"template"` when the user supplied a `.pptx`; it must contain a layout with a title placeholder.
+Choose `live` or `read` mode. For a read deck that will also be presented, set `"projected": true` and use projection-safe sizes. Pick a layout for each slide (`title`, `claim_visual`, `claim_chart`, `claim_bullets`, `quote`, `section` or `ask`). Pair one visual with bullets in a 7-to-5 column split. On bar or line charts, label values directly, use the accent for the series indexed by `highlight` and gray for the rest. Keep the title placeholder and scale the grid to fit any supplied template.
 
-The builder rejects missing titles, nested bullets, missing alt text on any image, placeholder or chart, and malformed chart specs, and it pins bar-chart axes to zero. When it rejects the spec, fix the spec. Never work around the builder. Its rules are the stance made mechanical.
+Check every title, flatten nested bullets and add alt text to each image, placeholder and chart. Verify that every data series matches its labels and that bar charts start at zero.
 
 **Google Slides hand-off:** upload the `.pptx` to Google Drive, then Open with → Google Slides.
 
 ### Figma Slides
 
-Load `/figma-use` and its Slides guide `figma-use-slides` first; both are mandatory before any write to a Slides file. Include `figma-use-slides` alongside `figma-use` in every `use_figma` call's `skillNames`. Create the file with `create_new_file` using the `slides` editor type, then build slide by slide through `use_figma` with the theme tokens. Speaker notes go in each slide's `speakerNotes` field as plain prose, three sentences at most, no lists.
+Use the available Slides connector to create the deck and build each slide on the shared grid. Add speaker notes in plain prose, up to three sentences per slide.
 
-Place every frame by the grid's numbers in `references/deck-theme.md`: margins, columns, title band, body region. Add them as a Figma layout grid on each slide if the API allows it, as a guide only, never visible in presentation.
+Use layout guides for margins, columns, title band and body region where supported. Hide the guides during presentation.
 
 If the Figma connector isn't available, say so before building and offer another format. Never switch formats silently.
 
 ### reveal.js
 
 A single self-contained `.html` file:
-- Copy `references/reveal-template.html` and paste `references/deck-theme.css` verbatim into its `<style>` block.
+- Define the grid, type scale and colors in an inline `<style>` block.
 - One `<section>` per slide, with the layout class (`layout-title`, `layout-section`, `layout-claim-visual`, `layout-claim-chart`, `layout-claim-bullets`, `layout-quote`, `layout-ask`), plus `with-bullets` when a visual sits beside bullets. Everything on the slide goes in one `<div class="slide">` inside the section. That wrapper carries the margins and the 12-column grid, and the layout class places each element on it. Notes stay outside the wrapper. Body text for read decks goes in `<p class="body-text">`; source credits in `<p class="source">`.
 - Notes go in `<aside class="notes">`; the presenter opens them with `S`.
 - Add `class="read"` to the `.reveal` element for read decks; it switches the type scale. A read deck that will also be presented takes `class="read projected"`, which keeps the read layout at projection-safe sizes.
 - Charts are inline SVG: labeled directly, bars from zero, the highlighted series in the accent, `role="img"` with an `aria-label` carrying the alt text.
-- Keep the pinned reveal.js 5.1.0 URLs and their `integrity` attributes exactly as they are. They guarantee the file loads the code it was tested with. Load no other external resources.
+- Use a locally available runtime and embed it with its styles. Test navigation and speaker notes offline before delivery.
 
 ### All formats
 

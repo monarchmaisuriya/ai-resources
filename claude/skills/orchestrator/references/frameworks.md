@@ -1,6 +1,6 @@
 # Framework facts
 
-Facts verified against official documentation on the date shown, unless a line is tagged unverified. Re-verify against the project's lockfile versions before relying on a flag.
+Match these examples to the installed runner and locked versions. Check available flags before relying on them.
 
 ## How to use this file
 
@@ -16,13 +16,13 @@ Each stack lists five jobs, in the same order:
 
 A retry plugin or flag (one that reruns a failed test until it passes) is a forbidden way to go green (`references/test.md`). Rerunning only the failures to save time while fixing is allowed; the final `VERIFY:` run is the full proving command.
 
-## pytest (verified 2026-10-24 against pytest-django docs; pytest flags are standard)
+## pytest
 
 - Run one test by node id: `pytest path/to/test_file.py::test_name -q`. Add `-x` to stop at the first failure, `-rA` to print the summary for every test.
 - The runner's summary line (`1 passed in 0.12s`, `1 failed, 3 passed`) and the exit code (`0` pass, `1` failures, `2` interrupted, `4` usage error, `5` no tests collected) are what the `VERIFY:` line quotes. Exit `5` is not a pass.
-- When pytest is not installed in the active interpreter, `uv run --with pytest pytest ...` runs it in a throwaway environment; the project's own environment is still the right place for the real run [verified: `uv` present on this machine 2026-10-24; pytest absent from the pyenv Python].
+- When pytest is not installed in the active interpreter, `uv run --with pytest pytest ...` runs it in a throwaway environment; the project's own environment is still the right place for the real run.
 
-### pytest: the five jobs (verified 2026-12-19 against pytest, pytest-cov, and pytest-randomly docs)
+### pytest: the five jobs
 
 | Job | Command |
 | --- | --- |
@@ -59,7 +59,7 @@ A retry plugin or flag (one that reruns a failed test until it passes) is a forb
 - Seed `random` or inject a `Random` instance; Hypothesis manages its own seeding and replays failures from its database.
 
 
-## Django's own test runner (verified 2026-12-19 against the Django 6.1 docs)
+## Django's own test runner
 
 | Job | Command |
 | --- | --- |
@@ -70,7 +70,7 @@ A retry plugin or flag (one that reruns a failed test until it passes) is a forb
 
 - `--keepdb` keeps the test database between runs and still applies new migrations to it.
 
-## Jest and Vitest with TypeScript (verified 2026-12-19 against Jest 30.5 and Vitest 5.1 docs)
+## Jest and Vitest with TypeScript
 
 Check `package.json` and the lockfile for which runner the project uses. If both or neither appear, ask M.
 
@@ -92,7 +92,7 @@ Check `package.json` and the lockfile for which runner the project uses. If both
 
 **Trap: `vi.mock` is hoisted.** Vitest moves every `vi.mock` call to the top of the file, before the imports. A factory that reads a variable declared in the file sees it uninitialised. Declare such values inside `vi.hoisted(() => ...)` and use its return value in the factory.
 
-## Go testing (verified 2026-12-19 against `go help testflag` and `go doc testing`, Go 1.27)
+## Go testing
 
 | Job | Command |
 | --- | --- |
@@ -116,9 +116,9 @@ Check `package.json` and the lockfile for which runner the project uses. If both
 
 **Trap: cached passes.** A line ending `(cached)` did not run the test in this session, so it cannot back a `VERIFY:` line. Add `-count=1`. A second trap: `t.Setenv` and `t.Chdir` cannot be used in a test that calls `t.Parallel`, or whose parent does, because they change the whole process.
 
-## JUnit 5 and 6 with Spring (verified 2026-12-19 against the JUnit 6.1 user guide and Javadoc, Surefire 3.7, Gradle 9.9, Spring Framework 7.1, and JaCoCo docs)
+## JUnit 5 and 6 with Spring
 
-Check the project's JUnit version in the build file; the ordering classes below appear in both the 5.x and 6.x Javadoc.
+Check which ordering classes the project’s installed test runner supports.
 
 | Job | Maven | Gradle |
 | --- | --- | --- |
@@ -143,7 +143,7 @@ Randomise order in `src/test/resources/junit-platform.properties`:
 
 **Trap: rollback hides work on other threads.** The test transaction is bound to the test's thread. Requests handled by a real server (`webEnvironment = RANDOM_PORT`), `@Async` work, and `REQUIRES_NEW` transactions run outside it, so they commit and are not rolled back. A second trap: each different set of bean overrides is a different context cache key, so mixing `@MockitoBean` sets across classes starts extra contexts and slows the suite. Name the same override field the same way in every class.
 
-## RSpec (verified 2026-12-19 against the RSpec 3.13 docs and the SimpleCov README)
+## RSpec
 
 | Job | Command |
 | --- | --- |

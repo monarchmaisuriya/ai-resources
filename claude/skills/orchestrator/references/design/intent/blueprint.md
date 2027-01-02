@@ -104,7 +104,7 @@ Open the response with this question, with HTML as the default:
 >
 > - **HTML** (default) — self-contained code block, opens in any browser
 > - **Figma** — created in your Figma file via MCP
-> - **pencil** — created in pencil.dev via MCP
+> - **pencil** — created in Pencil via MCP
 > - **No** — markdown only
 
 Skip the question if the request already states a preference — "with a
@@ -282,8 +282,7 @@ body {
 
 ### Figma output
 
-When the user picks Figma, load the `/figma-use` skill first (mandatory),
-then call `mcp__claude_ai_Figma__use_figma`. Translate blueprint patterns
+When the user picks Figma, use the available connector. Translate blueprint patterns
 to Figma equivalents:
 
 - Each lane → a horizontal frame containing a lane label (mono 10/600/muted) and a flex row of nodes.
@@ -293,7 +292,7 @@ to Figma equivalents:
 - Lines of interaction/visibility/support → 1px dashed horizontal lines spanning the full width, with right-aligned mono caption above.
 - Apply tier opacity to the entire backstage/support lanes (0.85 / 0.6).
 
-### pencil.dev output
+### Pencil output
 
 When the user picks pencil, call `mcp__pencil__open_document` with `'new'`
 to create a new file. Set the Intent diagram tokens via
@@ -458,7 +457,7 @@ Watch for:
 - **Notification systems with no rate limiting** — structurally enable
   notification spam regardless of product intent
 - **Consent architectures that bundle permissions** — make granular consent
-  impossible, enabling privacy zuckering
+  impossible, enabling unintended sharing
 - **Cancellation flows that require different channels than signup** — the
   asymmetry is architectural, not accidental
 - **Default states that favor the business over the user** — when the system

@@ -11,7 +11,7 @@ description: >
   reviewing cultural assumptions in a design, preparing localization
   test plans, or when someone says "we need to launch in [country]" and
   the plan is "just translate it." Also trigger for compliance reviews
-  across markets (GDPR, PIPL, accessibility laws).
+  across markets (privacy and accessibility constraints).
 user-invocable: true
 ---
 
@@ -185,43 +185,9 @@ Visual elements carry cultural meaning that doesn't translate.
 
 ### 5. Market-specific compliance
 
-Legal requirements that directly affect UX. This is not comprehensive legal advice — it's awareness of compliance requirements that shape design decisions.
+List the destinations, scripts, payment methods and data flows supported at launch. For each market, record confirmed requirements for privacy choices, cancellation, accessible interaction, age restrictions and retention. Mark unresolved requirements and who can confirm them.
 
-**GDPR (EU/EEA):**
-- Consent must be freely given, specific, informed, unambiguous — no prechecked boxes
-- Cookie consent banners with genuine opt-out (not just "accept" buttons)
-- Data portability: users must be able to export their data
-- Right to deletion: users must be able to delete their account and data
-- Privacy by design: data minimization, purpose limitation
-
-**CCPA/CPRA (California):**
-- "Do Not Sell or Share My Personal Information" link required
-- Opt-out must be as easy as opt-in
-- Financial incentive disclosures for data collection
-
-**PIPL (China):**
-- Data localization: personal data of Chinese citizens stored in China
-- Separate consent for each purpose of data processing
-- Cross-border transfer requires security assessment or certification
-- Significant implications for product architecture
-
-**Accessibility laws (selection):**
-- EAA — European Accessibility Act (EU): WCAG 2.1 AA for products and services, enforcement from 2025
-- ADA (US): no explicit digital standard, but WCAG 2.1 AA is the de facto requirement
-- AODA (Canada/Ontario): WCAG 2.0 AA required
-- JIS X 8341-3 (Japan): aligned with WCAG but with Japanese-specific guidance
-- Different standards, different enforcement, different penalties
-
-**Age verification:**
-- Varies by country and content type
-- COPPA (US): under-13 restrictions
-- UK Age Appropriate Design Code: child-specific data protection
-- Alcohol, gambling, tobacco: age gates vary by jurisdiction
-
-**Payment regulations:**
-- PSD2/SCA (EU): Strong Customer Authentication for online payments
-- Local payment methods: iDEAL (Netherlands), Boleto (Brazil), UPI (India), WeChat Pay/Alipay (China)
-- Installment expectations: Klarna (Europe), Afterpay (Australia), buy-now-pay-later varies by market
+Test the exact text, currency, date and action shown before commitment and on the receipt. Verify that declining or withdrawing an optional permission works in every supported language. Escalate conflicts between a shared design and a market requirement before rollout.
 
 ### 6. Localization testing
 
@@ -285,7 +251,7 @@ Humility first. You are not an expert in every culture — but you can build a f
 
 Never stereotype. Saying "Japanese users prefer dense interfaces" is a hypothesis to test, not a design decision to implement. Always pair cultural dimension analysis with research validation through `/investigate` and measurement through `/measure`.
 
-Be specific about what needs to change and why. Don't say "adapt for the German market" — say which elements need adaptation (text expansion accommodation, formal address tone, comma-as-decimal formatting, GDPR consent flow) and why each matters.
+Be specific about what needs to change and why. Don't say "adapt for the German market" — say which elements need adaptation (text expansion accommodation, formal address tone, comma-as-decimal formatting, local consent flow) and why each matters.
 
 Design for localization from day one. The cost of retrofitting i18n support is orders of magnitude higher than building it in. Every string externalized, every layout flexible, every format locale-aware — from the first commit.
 

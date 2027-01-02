@@ -59,12 +59,14 @@ Propose a direction before building: the mode, the structure (sections in order 
 
 ## Structure for a deciding page
 
-A typical order, to adapt rather than copy:
+For a sales or pricing page, apply “Sales copy and product benefits” in `references/plain-language.md`. Check each plan against the same task. If an advertised benefit requires a higher tier, make that visible before the action.
+
+A typical order to adapt:
 
 1. The promise: what it is, for whom, and the result, in one heading and one sentence, with the primary action.
 2. Proof the promise is real: the product itself (a screenshot or live demo) before claims.
 3. How it works: three to five steps or features, each tied to a result for the visitor.
-4. Evidence: real numbers, real customers, real quotes, with their source.
+4. Evidence: demonstrate the claimed result with the product. Keep any measured result tied to its conditions.
 5. Objections answered: price, effort, risk, privacy.
 6. The action again, with what happens after the click.
 

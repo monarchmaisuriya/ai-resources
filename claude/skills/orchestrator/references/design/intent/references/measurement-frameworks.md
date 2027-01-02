@@ -1,8 +1,8 @@
 # Measurement Frameworks
 
-## HEART Framework
+## Choosing measures
 
-Developed by Kerry Rodden, Hilary Hutchinson, and Xin Fu at Google, the HEART framework provides a structured way to define user-centered metrics at any scale — from a single feature to an entire product.
+Choose the dimensions that reflect the intended benefit and the risks of this feature.
 
 ### The Five Dimensions
 
@@ -36,7 +36,7 @@ What it catches: Whether the product actually works for what users need it to do
 
 What it misses: Efficiency without satisfaction. A user who completes a task but feels frustrated, confused, or disrespected along the way has a different experience than one who completes it smoothly.
 
-### Applying HEART by Feature Type
+### Choosing measures by feature type
 
 | Feature type | Primary dimension | Secondary dimensions |
 |-------------|------------------|---------------------|
@@ -52,7 +52,7 @@ What it misses: Efficiency without satisfaction. A user who completes a task but
 
 ## Goal-Signal-Metric (GSM) Mapping
 
-HEART tells you what dimensions to measure. GSM tells you how to operationalize each dimension into specific, trackable metrics. Developed as part of the HEART framework at Google.
+For each chosen dimension, connect the goal to an observable signal and then to a measurable quantity.
 
 ### The Three Layers
 
@@ -92,8 +92,8 @@ You don't need to be a statistician. You need to know enough to ask the right qu
 **Why it matters:** A test with too few users can't detect real differences. A test that runs too long wastes time testing something that's already conclusive. Sample size determines the reliability of your conclusions.
 
 **Rules of thumb for qualitative research:**
-- Usability testing: 5 users per round (Nielsen). Catches ~85% of major issues. Run multiple rounds, not bigger rounds.
-- Interviews: 12-20 for thematic saturation in a homogeneous group (Guest et al., 2006). More segments = more interviews.
+- Usability testing: start with a small round covering the critical tasks, make corrections and repeat with fresh participants.
+- Interviews: cover relevant segments and continue while new conversations change the decision.
 - Card sorting: 15-20 for open sorts, 30+ for closed sorts with quantitative analysis.
 
 **Rules of thumb for quantitative research:**
@@ -165,13 +165,13 @@ Calculated from: baseline rate, MDE, significance level (typically 0.05), statis
 
 Metrics are not neutral. The choice of what to measure shapes what gets built, and the wrong metrics can incentivize harmful design.
 
-### Goodhart's Law
+### When a target distorts behaviour
 
-"When a measure becomes a target, it ceases to be a good measure." — Charles Goodhart (paraphrased by Marilyn Strathern)
+Check whether improving the target can make the actual task harder.
 
 **In practice:** If you set "time on page" as a KPI, teams will design to maximize time on page — through longer content, more friction, more steps, or autoplay. The metric goes up, but user experience may go down. The metric stopped measuring what you cared about (engagement) and started measuring what you incentivized (stickiness).
 
-**The fix:** Use metric bundles, not single metrics. Pair every engagement metric with a satisfaction or task success metric. If time on page goes up but satisfaction goes down, you've found a Goodhart's Law violation. A metric that goes up while its paired check metric goes down is a signal that the optimization is working against users.
+**The fix.** Pair engagement measures with a task outcome. Investigate cases where the two move in opposite directions.
 
 ### Engagement vs. Wellbeing
 
@@ -179,7 +179,7 @@ The technology industry's default success metric — engagement — is structura
 
 **When engagement aligns with wellbeing:** Productivity tools (more use = more work done), educational products (more use = more learning), health tracking (more use = more health awareness). In these cases, engagement is a reasonable proxy for value.
 
-**When engagement conflicts with wellbeing:** Social media (more use often correlates with worse mental health outcomes, per Haidt & Twenge), entertainment (compulsive consumption doesn't equal enjoyment), news (doomscrolling is engagement without benefit), gaming (session length optimization can be harmful).
+**When engagement conflicts with wellbeing:** Longer sessions can reflect repeated errors or difficulty stopping. Check completion, satisfaction and whether people can leave easily.
 
 **Alternative metrics for wellbeing:**
 - Session satisfaction (post-session survey: "Was that time well spent?")

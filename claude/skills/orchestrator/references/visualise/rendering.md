@@ -25,7 +25,7 @@ These come from `read_me`. Read it again in each session; it is the source, and 
 
 - About 680 px wide; the height fits the content. No nested scroll areas, no `position: fixed`, no full-screen.
 - An HTML fragment only: no `<html>`, `<head>`, or `<body>`. Scripts run after the fragment finishes streaming, so build the controls in script.
-- External scripts only from the CDNs `read_me` allows (for example `cdnjs.cloudflare.com`, `esm.sh`, `cdn.jsdelivr.net`, `unpkg.com`). No local files. The engine is written inline.
+- Keep the engine inline and use only scripts permitted by the active display tool. No local files.
 - Colours through the CSS variables `read_me` names; it must read well in dark mode.
 - Round the numbers you display.
 - `sendPrompt(text)` puts text in M's message box on click. Use it for the Ask buttons ("Reading the widget back"); M decides whether to send.
@@ -89,11 +89,11 @@ States at the edges:
 
 ## Artifact
 
-A private artifact uploads the page, and any code it quotes, to a claude.ai link that only M can see at first. That is the one way code leaves the conversation, so it is never automatic, whatever the artifacts server's own default says.
+A private artifact uploads the page, and any code it quotes, to a private link that only M can see at first. That is the one way code leaves the conversation, so it is never automatic, whatever the artifacts server's own default says.
 
 Ask, in these words, and wait for a yes:
 
-> This picture is too large for an inline widget. Publish it as a private artifact? The page, including the code it quotes from `<repo>`, goes to a claude.ai link that only you can see until you share it.
+> This picture is too large for an inline widget. Publish it as a private artifact? The page, including the code it quotes from `<repo>`, goes to a private link that only you can see until you share it.
 
 On yes: call the `claude-artifacts` `guide` tool with intent `other`, then with topic `pages`, before the first publish of the session, follow its page rules, and give M the link. On no: split into smaller widgets, or use rung 3.
 

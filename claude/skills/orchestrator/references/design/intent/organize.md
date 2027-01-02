@@ -61,7 +61,7 @@ Open the response with this question, with HTML as the default:
 >
 > - **HTML** (default) — self-contained code block, opens in any browser
 > - **Figma** — created in your Figma file via MCP
-> - **pencil** — created in pencil.dev via MCP
+> - **pencil** — created in Pencil via MCP
 > - **No** — markdown only
 
 Skip the question if the request already states a preference — "with a
@@ -263,8 +263,7 @@ body {
 
 ### Figma output
 
-When the user picks Figma, load the `/figma-use` skill first (mandatory),
-then call `mcp__claude_ai_Figma__use_figma`. Translate sitemap patterns
+When the user picks Figma, use the available connector. Translate sitemap patterns
 to Figma equivalents:
 
 - Tab bar → horizontal frame, 64px tall, 8px radius, 1px stroke `#d8d8e4`, filled `#fafafc`. Tabs distributed evenly. Active tab's icon + label in accent indigo.
@@ -274,7 +273,7 @@ to Figma equivalents:
 - `.sitemap-node-action` → same frame, fill `#4338ca`, white text.
 - `.sitemap-children` → indented column, 1px dashed left line `#d8d8e4`, leaves as Sans 10.5/regular/muted lines.
 
-### pencil.dev output
+### Pencil output
 
 When the user picks pencil, call `mcp__pencil__open_document` with `'new'`
 to create a new file. Set the Intent diagram tokens via
@@ -353,7 +352,7 @@ Users find information in two fundamentally different ways, and most products ne
 
 ### 5. Wayfinding design
 
-Wayfinding is the art of helping people orient themselves and navigate through an environment. The principles come from real-world wayfinding research (Passini, Arthur, Mollerup) and translate directly to digital products.
+Check whether people can identify their current location, see the available routes and return after taking a wrong turn.
 
 **Four wayfinding questions users are always asking:**
 1. **Where am I?** (Orientation) — Breadcrumbs, active navigation states, page titles, section headers. Users need constant, ambient confirmation of their location. If they have to think about where they are, the wayfinding is failing.

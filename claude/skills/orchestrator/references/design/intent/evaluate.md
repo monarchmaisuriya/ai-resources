@@ -91,7 +91,7 @@ For the full pattern library and stance, see `storytelling`.
 
 ### 1. Heuristic evaluation
 
-Apply Nielsen's 10 usability heuristics as a structured evaluation framework. For each heuristic, examine the experience systematically, document specific violations with evidence, rate each violation critical, major, minor or cosmetic (defined in the output format below), and give the heuristic a verdict.
+Apply the following checks to each important task. Record the observed barrier, impact and proposed correction.
 
 **Verdict per heuristic, in words:** Holds (no findings, or cosmetic polish only). Strained (the worst finding is minor: friction users recover from). Broken (at least one critical or major finding: it blocks a task, causes harm, or violates regulation). The verdicts guide the anti-pattern verdict and each finding's severity; the report has no table of them. In a finding, name the heuristic in words, never by its number. A verdict is a word, not a number, because adding up your own judgments gives the report a precision it does not have.
 
@@ -161,7 +161,7 @@ Systematically scan the experience against the Intent anti-pattern catalog. This
 
 **Common UX failures.** Mystery meat navigation (unlabeled icons, unclear links). Dead-end pages (no next action). Silent failures (action fails with no notification). Inconsistent mental models. Forced registration before value. Unnecessary data collection.
 
-**Severity classification:** Critical = Causes direct harm, likely violates regulations (GDPR, ADA, FTC guidelines). High = Significant manipulation or user detriment. Medium = Questionable practices, borderline patterns. Low = Minor issues, likely unintentional.
+**Severity classification:** Critical = Causes direct harm or blocks an essential choice. High = Significant manipulation or user detriment. Medium = Questionable practices, borderline patterns. Low = Minor issues, likely unintentional.
 
 ### 4. Task success analysis
 
@@ -215,7 +215,7 @@ Every finding maps to a specific Intent skill. This map is for the reply: the re
 >
 > **The newsletter box is checked by default, below the fold**
 > - **What happens:** The signup form's newsletter box is checked by default, reads "Keep me updated" and sits below the fold.
-> - **Why it matters:** A person who never scrolls to it is subscribed to marketing email without choosing it, a GDPR exposure in EU markets.
+> - **Why it matters:** A person who never scrolls to it is subscribed to marketing email without choosing it.
 > - **Breaks:** prechecked consent, and user control and freedom.
 > - **Change:** Leave the box unchecked and label it as marketing email.
 >

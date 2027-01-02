@@ -151,7 +151,7 @@ Use this mode at the start of any design engagement. Before any skill can do mea
 
 1. **Who are the users?** Not demographics — behaviors, contexts, motivations, constraints. A "25-34 year old professional" tells you nothing. "Someone managing three chronic prescriptions who refills on their phone during a commute" tells you everything.
 2. **What is the product and business context?** What exists today, what's the revenue model, what organizational constraints shape what's possible. A startup building from scratch has different design constraints than an enterprise adding a feature to a 10-year-old platform.
-3. **What are the hard constraints?** Technical (legacy systems, API limitations), regulatory (HIPAA, GDPR, PCI), organizational (no dedicated UX team, engineering-led culture), temporal (shipping in 6 weeks vs. 6 months).
+3. **What are the hard constraints?** Technical (legacy systems, API limitations), regulatory (health information, privacy, payments), organizational (no dedicated UX team, engineering-led culture), temporal (shipping in 6 weeks vs. 6 months).
 4. **What is the ethical stance?** Every product makes ethical choices — explicitly or by default. Context mode makes them explicit. Are we opt-in or opt-out? Do we use engagement metrics or wellbeing metrics? Do we design for vulnerable populations or exclude them? Do we use persuasive patterns or informative ones?
 5. **What does success mean?** For users and the business at once, in words specific enough to tell success from failure. The metrics that read it belong to `/measure`.
 
@@ -250,7 +250,7 @@ Research, test, measure. Opinions — including expert opinions — are hypothes
 
 **In practice:**
 - Research before design. Understand the problem space before proposing solutions. Even lightweight research (5 interviews, a card sort, a tree test) beats designing from assumptions.
-- Test with real users. Usability testing is not optional. Five participants catch 85% of major usability issues (Nielsen & Landauer, 1993). There is no excuse for shipping untested flows.
+- Test important flows with representative users. Record which tasks and groups were covered and what remains unknown.
 - Measure what matters. Metrics should track user success, not just business extraction. Task completion rate tells you more about UX quality than time-on-page.
 - State the claim with its count and its citation. Say in conversation when evidence is directional rather than conclusive. Intellectual honesty about evidence quality is itself a design competency.
 
@@ -308,7 +308,7 @@ Exploiting defaults and pre-selections to extract consent users didn't actively 
 |---------|-------------|----------|
 | **Prechecked Consent** | Pre-selects checkboxes for marketing, data sharing, or terms the user hasn't reviewed. | Critical |
 | **Opt-Out Burden** | Makes opting out require significantly more effort than opting in (multi-page flows, phone calls, postal mail). | Critical |
-| **Privacy Zuckering** | Defaults to maximum data exposure, relying on users not changing settings. Named after Facebook's repeated defaults. | High |
+| **Excessive sharing** | The default exposes more information than the task requires. | High |
 | **Forced Continuity** | Auto-enrolls users in paid subscriptions after free trials without clear warning or easy cancellation. | Critical |
 | **Default to Most Expensive** | Pre-selects the highest-cost tier or option in pricing selectors. | Medium |
 
@@ -413,37 +413,9 @@ Designs and design *processes* that fool the team about user reality. Distinct f
 | **Story-as-Evidence Substitution** | Uses narrative emotional appeal to win stakeholder assent for design decisions that aren't supported by research. The story carries the conviction; the evidence is post-hoc or absent. | High |
 | **Choreography Role-Reduction** | Service blueprints that flatten humans into system roles. The blueprint reads cleanly because nobody is in it — the customer, the agent, the system are all abstractions. Coordination clarity purchased by erasing the people the service exists for. | Medium |
 
-### Regulatory Context
+### Regulatory context
 
-These patterns are not just bad design — many are illegal or becoming illegal in major jurisdictions.
-
-**EU / GDPR (General Data Protection Regulation)**
-- Prechecked consent boxes are explicitly prohibited (Article 7, Recital 32)
-- Consent must be freely given, specific, informed, and unambiguous
-- Withdrawal of consent must be as easy as giving it
-- Dark patterns in cookie consent interfaces are under active enforcement
-
-**California (CPRA / Automated Decision-Making)**
-- Right to opt out of sale/sharing of personal information
-- Symmetry requirement: opt-out must be as easy as opt-in
-- Businesses cannot use dark patterns to subvert consumer rights
-
-**FTC (Federal Trade Commission, United States)**
-- Active enforcement against deceptive design practices
-- Fortnite settlement (2022): $520M for dark patterns targeting children
-- Focus on negative option practices (subscriptions, auto-renewals)
-- "Click to cancel" rule requiring cancellation as easy as enrollment
-
-**COPPA (Children's Online Privacy Protection Act)**
-- Strict limits on data collection from children under 13
-- Verifiable parental consent required
-- No behavioral advertising targeting children
-
-**EU Digital Services Act (DSA)**
-- Explicitly prohibits dark patterns on online platforms
-- Bans interfaces that deceive, manipulate, or materially distort user decisions
-- Specific protections for minors
-- Mandates transparency in recommendation systems
+Identify which requirements apply to this audience, market and product. For consent, renewal, cancellation and data deletion, record how the interface implements each confirmed obligation. Flag uncertain requirements for review. A design critique alone cannot establish compliance.
 
 ---
 
@@ -470,7 +442,7 @@ Ask what the request and the material leave open. An answer goes in the context 
 - Timeline: When does this need to ship?
 - Technical: What systems, APIs, or platforms constrain the design?
 - Organizational: What does the team or the organization rule out? Who approves the work is logged.
-- Regulatory: What legal or compliance requirements apply? (GDPR, HIPAA, COPPA, ADA, PCI, industry-specific.)
+- Regulatory: What legal or compliance requirements apply?
 
 **Ethical stance**
 - What's the product's relationship to user data? (Minimum collection, data-as-product, anonymized analytics.)
@@ -487,7 +459,7 @@ Ask what the request and the material leave open. An answer goes in the context 
 - Existing design system or component library
 - Previous research or usability findings
 - Competitive landscape
-- Known accessibility requirements beyond WCAG baseline
+- Known accessibility requirements beyond the baseline checks
 - Internationalization or localization requirements
 
 ### When context is incomplete
@@ -540,7 +512,7 @@ Use when: Edge case analysis, error recovery design, abuse prevention, resilienc
 
 **"I need to make it accessible"**
 → `/include` — Design for accessibility, inclusive design, assistive technology compatibility.
-Use when: WCAG compliance, screen reader optimization, keyboard navigation, cognitive accessibility.
+Use when: accessibility requirements, screen reader optimization, keyboard navigation, cognitive accessibility.
 
 **"I need to adapt for another platform"**
 → `/transpose` — Translate designs across platforms while preserving intent.
@@ -636,14 +608,14 @@ Intent is backed by eight reference documents containing deep, practitioner-leve
 
 | Document | What it contains |
 |----------|-----------------|
-| **[ethical-design.md](references/ethical-design.md)** | Expanded anti-pattern taxonomy with remediation strategies, regulatory landscape detail (GDPR, FTC, COPPA, California, DSA), design ethics frameworks (Values Sensitive Design, Design Justice, Consequence Scanning), and consent design patterns. |
+| **[ethical-design.md](references/ethical-design.md)** | Remedies for deceptive patterns, checks for affected groups and consent design. |
 | **[research-methods.md](references/research-methods.md)** | Method selection matrix (when to use which research method), bias avoidance, synthesis techniques (affinity mapping, thematic analysis, journey-based synthesis), communicating findings with counts and citations. |
-| **[information-architecture.md](references/information-architecture.md)** | Navigation patterns with trade-offs, taxonomy design, mental model theory, wayfinding principles from Passini and Arthur, search behavior models, card sort and tree test methodology. |
+| **[information-architecture.md](references/information-architecture.md)** | Navigation patterns with trade-offs, taxonomy design, mental model theory, wayfinding principles, search behavior models, card sort and tree test methodology. |
 | **[interaction-patterns.md](references/interaction-patterns.md)** | Form design principles, state machines for UI, validation patterns, feedback loops, progressive disclosure, undo/redo patterns, destructive action safeguards. |
 | **[content-strategy.md](references/content-strategy.md)** | Voice framework methodology, tone matrices, content modeling, microcopy pattern library, terminology governance, readability scoring and plain language principles. |
-| **[accessibility-foundations.md](references/accessibility-foundations.md)** | WCAG 2.2 for designers, assistive technology landscape, screen reader flow design, keyboard navigation design, cognitive accessibility, inclusive design beyond disability. |
-| **[service-design.md](references/service-design.md)** | Service blueprinting methodology (Shostack through modern), frontstage/backstage layers, moment-of-truth analysis, touchpoint mapping, fail point identification, channel orchestration. |
-| **[measurement-frameworks.md](references/measurement-frameworks.md)** | HEART framework, Goal-Signal-Metric mapping, statistical literacy for designers, A/B test design, ethical measurement (Goodhart's law, engagement vs. wellbeing). |
+| **[accessibility-foundations.md](references/accessibility-foundations.md)** | practical accessibility checks, assistive technology landscape, screen reader flow design, keyboard navigation design, cognitive accessibility, inclusive design beyond disability. |
+| **[service-design.md](references/service-design.md)** | Service blueprinting methodology, frontstage/backstage layers, moment-of-truth analysis, touchpoint mapping, fail point identification, channel orchestration. |
+| **[measurement-frameworks.md](references/measurement-frameworks.md)** | UX measurement dimensions, Goal-Signal-Metric mapping, statistical literacy for designers, A/B test design, ethical measurement (misleading targets, engagement vs. wellbeing). |
 
 ---
 

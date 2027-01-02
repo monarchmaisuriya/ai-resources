@@ -65,7 +65,7 @@ Open the response with this question, with HTML as the default:
 >
 > - **HTML** (default) — self-contained code block, opens in any browser
 > - **Figma** — created in your Figma file via MCP
-> - **pencil** — created in pencil.dev via MCP
+> - **pencil** — created in Pencil via MCP
 > - **No** — markdown only
 
 Skip the question if the user's request already states a preference —
@@ -208,8 +208,7 @@ body {
 
 ### Figma output
 
-When the user picks Figma, load the `/figma-use` skill first (mandatory),
-then call `mcp__claude_ai_Figma__use_figma`. Translate flow patterns to
+When the user picks Figma, use the available connector. Translate flow patterns to
 Figma equivalents:
 
 - `.flow-node` → a frame, ~120×72, white fill (#fafafc light / #18182b dark), 1px stroke at `#d8d8e4`, 4px radius, step number on top (Mono 10/600/indigo), label below (Sans 11/600/foreground), optional detail (Sans 10/regular/muted).
@@ -219,7 +218,7 @@ Figma equivalents:
 - `.flow-gate` → vertical 1px hairline + 10px rotated square + label below diamond.
 - Container: padded card-like background `#ffffff` (or `#1f1f36` dark) with 1px `#d8d8e4` border, 8px radius.
 
-### pencil.dev output
+### Pencil output
 
 When the user picks pencil, call `mcp__pencil__open_document` with `'new'`
 to create a new file. Set the Intent diagram tokens via
@@ -416,7 +415,7 @@ Use this structure, cut to the request: sections it did not call for are left ou
 - Accessibility auditing and inclusive design review (partner with `/include`)
 - Visual design, layout, and typography (that's visual design territory)
 
-**When markets conflict:** If different markets have requirements that fundamentally clash (e.g., GDPR consent rules vs. other regions' expectations), document each market's constraints explicitly, design the "core" flow that works everywhere, and flag market-specific deviations as variants. Don't force one market's assumptions onto another — design for the divergence, not around it.
+**When markets conflict:** If different markets have requirements that fundamentally clash (e.g., different consent requirements), document each market's constraints explicitly, design the "core" flow that works everywhere, and flag market-specific deviations as variants. Don't force one market's assumptions onto another — design for the divergence, not around it.
 
 **When complexity escalates:** If a flow requires understanding of backend service dependencies, process handoffs between teams, or failure mode analysis that goes beyond the user-facing experience, flag it and bring in `/blueprint`. A good rule of thumb: if you're designing what the *system* does rather than what the *user* sees, you've crossed the boundary.
 

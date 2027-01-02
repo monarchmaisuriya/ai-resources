@@ -96,7 +96,7 @@ A mental model is the user's internal representation of how a system works. It d
 
 ### Applied Mental Model Theory
 
-**The Design of Everyday Things (1988)** distinguishes three models:
+Compare three views of the same task.
 1. **Design model** — How the designer thinks the system works
 2. **System model** — How the system actually works
 3. **User model** — How the user thinks the system works
@@ -114,7 +114,7 @@ The interface is the bridge between design model and user model. When they align
 
 ## Wayfinding
 
-Romedi Passini and Paul Arthur's "Wayfinding: People, Signs, and Architecture" (1992) established principles for spatial navigation that translate directly to digital environments.
+At each change of screen, check whether the person can locate themselves and predict where the next action leads.
 
 ### Core Wayfinding Principles
 
@@ -126,9 +126,9 @@ Romedi Passini and Paul Arthur's "Wayfinding: People, Signs, and Architecture" (
 
 **Progressive disclosure of the environment:** Don't show the entire map at once. Show what's relevant at each decision point. In physical space: building directories show floors, not individual rooms. In digital space: top-level navigation shows categories, not subcategories. Reveal depth as the user navigates deeper.
 
-### Lynch's Spatial Elements
+### Navigation cues
 
-Kevin Lynch's "The Image of the City" (1960) identified five elements people use to navigate physical space. All five apply to digital products:
+Check how these five cues work across the interface.
 
 1. **Paths** — Routes through the environment. In digital: navigation flows, breadcrumbs, sequential processes.
 2. **Edges** — Boundaries between regions. In digital: section dividers, navigation group boundaries, sidebar edges.
@@ -140,7 +140,7 @@ Kevin Lynch's "The Image of the City" (1960) identified five elements people use
 
 ## Search Behavior Models
 
-Not all search is the same. Marcia Bates' research and Gary Marchionini's framework identify fundamentally different search behaviors that require different design responses.
+Match the search interface to what the person knows at the start of the task.
 
 ### Known-Item Search
 

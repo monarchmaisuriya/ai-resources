@@ -30,5 +30,3 @@ Example. Starting with 80 teams, 18 new, 4 returning and 12 lost gives 90. A rep
 - Separate software acceptance from the decision to expand. Name who decides, when evidence will be mature, the outcome that warrants expansion and the harm that stops it. If results are incomplete, keep the decision open and name the missing observation. Label proposed thresholds and unknown owners explicitly.
 
 Example. A bulk editor may pass every save test while doubling manual corrections. Compare time per accepted record with the previous workflow and check corrections after the next reconciliation. A faster save alone cannot justify expansion.
-
-Adapted from [Founder Decisions](https://github.com/smukh/founder-decisions/tree/0f69c2c990bb06f19bf8ea086c135ce56667bad8), especially its product brief, first users, product-market fit and growth guides.

@@ -42,9 +42,9 @@ Measure works alongside the full Intent skill system:
 
 ## Core capabilities
 
-### 1. Metric selection: HEART framework
+### 1. Metric selection
 
-Google's HEART framework provides a structured approach to selecting UX metrics. Apply it per feature, not globally — different features need different metrics.
+Choose the dimensions relevant to this feature and the task people want to complete.
 
 **Happiness — subjective satisfaction:**
 - NPS (Net Promoter Score): likelihood to recommend, 0-10 scale. Blunt but useful for trending.
@@ -185,8 +185,8 @@ Numbers tell you WHAT happened. Qualitative tells you WHY. Neither alone is suff
 
 Metrics shape behavior — of teams, of products, and of users. Measure carefully.
 
-**Goodhart's Law:**
-"When a measure becomes a target, it ceases to be a good measure." This is not a theoretical concern. When teams are incentivized on time-on-site, they build infinite scroll and autoplay. When they're incentivized on signups, they build deceptive registration walls. When they're incentivized on engagement, they build notification spam. The metric didn't fail — the metric became the goal instead of a proxy for the goal.
+**When the target displaces the goal**
+A team rewarded for longer visits can increase the number of screens in a task. Check whether the change helps people finish their work.
 
 **Engagement does not equal value:**
 High engagement can signal addiction, not satisfaction. A user who checks their phone 200 times a day is engaged. They may also be anxious, distracted, and unhappy. Include satisfaction metrics alongside engagement metrics. If engagement rises but satisfaction falls, you're building a slot machine, not a useful product.
@@ -220,7 +220,7 @@ Measurement is not only downstream of strategy. It can also reopen strategy when
 - **Audience contradiction.** Segment analysis reveals the primary audience using the product is not the audience strategy assumed.
 - **Feature validation failure.** Adoption metrics show a supposedly core feature is unused while a supposedly peripheral feature is heavily used.
 - **Solution-fit failure.** The drop-off is not in the flow you optimized — it's before the flow. Users aren't reaching the product the way strategy assumed.
-- **Goodhart's Law triggered.** The primary metric improved, the counter-metric deteriorated, and qualitative research confirms users are worse off.
+- **Target improved at user expense.** The primary metric improved, the counter-metric deteriorated, and qualitative research confirms users are worse off.
 - **Opportunity miscount.** Measured willingness-to-pay, usage frequency, or reach is an order of magnitude below the strategic estimate.
 
 ### Not triggers — common false positives

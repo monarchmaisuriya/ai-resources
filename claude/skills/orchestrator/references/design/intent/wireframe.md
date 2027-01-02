@@ -83,27 +83,22 @@ More fidelity is not more progress. Four failure modes to name and refuse:
 
 ## Wireframe language
 
-Every artifact this skill produces is built from a shared visual vocabulary with **three layers that never blend**. A viewer must never mistake chrome for proposal, or notes for content. The language is carried by this skill's reference files — they are the law, and their code comments are the rationale:
-
-- `references/design-system.css` — the wireframe content kit: tokens, palette, components, states
-- `references/viewer.css` — the container chrome: stage, frames, plates, views
-- `references/viewer.js` — the container behavior: view toggle, grid scaling, slideshow, notes, theme, prototype navigation
-- `references/styleguide.html` — the kit rendered as a browsable styleguide (open it to *see* the system)
+Keep three layers visually distinct. Use the container for navigation, the content kit for the proposed interface and the annotation layer for reviewer notes.
 
 The language is identical across all three output modes — a wireframe looks like the same wireframe whether it renders in HTML, Figma, or pencil.
 
 ### Layer 1 — Container (presentation chrome)
 
-The stage every artifact sits on (source of truth: `references/viewer.css`). One vignette or a six-screen wireflow renders on the same chrome:
+The stage every artifact sits on. One vignette or a six-screen wireflow renders on the same chrome:
 
 - **Backdrop:** the Intent website's own neutrals — the container reads as a page from the same design system as the site. The chrome follows the site's language: cool-tinted tokens, the same absolute 4px grid as the kit, and the site's typography: General Sans for the board title and section headings, Hanken Grotesk for everything else (brand fonts referenced by name with system fallbacks, never loaded from a CDN — self-containment wins over font fidelity). Chrome text is sentence case. No monospace, and no tracked uppercase eyebrow labels. The chrome stays **monochrome**: indigo belongs to the wireframes' accent and the annotation layer, never to chrome. The board header is the title alone, an `h1` at display size. No line beneath it describes the board, its devices, their sizes or the scale they are drawn at; the screens show that.
 - **Frame:** each wireframe sits in its own hairline-bordered card. A mid-fi frame's **title plate** — the screen's name — floats *above* the card as a separate chrome caption, the way a canvas tool labels its frames. No rung word on the plate: the artifact's filename and stage already say it's a wireframe. The plate is never visually attached to the wireframe: no shared border, no shared background — a screen header inside the wireframe must never be mistakable for chrome, and vice versa. The plate is small chrome-ink text above the card, outside it, and never styled like anything inside wireframe content. Lo-fi frames carry no plate — the vignette's own idea caption (title, description) is their label.
-- **Sections:** frames group under user-defined section headers — "Onboarding flow", "Checkout flow", "Round 2 explorations" — named at generation time. Section headers are chrome: General Sans headings over a hairline rule. Long multi-section boards may add the sticky **section index** sidebar (the site's 180px-rail convention; it's in `viewer.css`).
+- **Sections:** frames group under user-defined section headers — "Onboarding flow", "Checkout flow", "Round 2 explorations" — named at generation time. Section headers are chrome: General Sans headings over a hairline rule. Long multi-section boards may add the sticky **section index** sidebar (the site's 180px-rail convention).
 - **One rung per artifact.** Idea boards and full-page wireframes belong to different project stages — divergent exploration vs resolved structure — and never share a page. Lo-fi ships as its own artifact (`wireframes-<topic>-thumbnails.html`); full-page wireframes and prototypes ship as another (`wireframes-<topic>.html`). Rejected candidates stay on the idea board — the board itself, captions and all, is the decision record. **Idea boards carry no notes rail and no decision note: the caption is the annotation, and the board stays a clean grid.**
 - **View modes (HTML):** the container is a viewer; a segmented control of view icons in its chrome switches views:
   - **Grid** (default): an overview of every wireframe, grouped by section. In a lo-fi artifact vignettes flow several per row. In a wireframe artifact each full-page frame is a tile of one size, its title above and the whole frame scaled down to fit inside it, never up, as many tiles per row as fit and one per row on a phone. Grid shows no annotation: no markers, no notes rail and no notes switches. Clicking a tile, or Enter on its title, opens that frame in slides.
-  - **Notes**: one notes rail for the whole board, grouped by section and then by screen, beside the active frame in slides; grid and prototype show no notes. The reviewer controls it from icons in the header beside the theme toggle, styled like it: a sidebar toggle, last in the row above the rail, collapses the rail while the markers stay on the screens, and a notes switch removes the rail and every marker, leaving the screens alone. Both choices persist like the theme. A marker scrolls the open rail to its note and tints it; with the rail collapsed, it opens its note in place beside the marker. Below 900px there is no rail and no sidebar toggle: a marker opens its note in place, and the notes switch still shows or hides the markers. viewer.js builds both switches and the rail's title, so a board without notes shows none of them. Every icon button names itself in a tooltip on hover and keyboard focus.
-  - **Slideshow** — a fixed stage, not a long page: the page stops scrolling and the active frame centers and scales *down* to fit the viewport whole (plate included, never scaled up), with the notes rail as a bounded column beside it. The frame **page-centers** when its width stays clear of the rail (viewer.js decides); the stage stays bare — the frame is the only thing on it. Prev/next controls, keyboard arrows (a quiet sentence-case hint in the navigator row says so), position indicator, section-aware order; the navigator row sits between header and stage and doubles as the section header line — section name and position grouped on the left as one wayfinding phrase, controls on the right; the plate carries only the screen's name. **Bounds are real:** the sequence never wraps — prev disables at the first frame, next at the last; the ends of a flow are information. The stage for design reviews — a frame must never run off the bottom of the screen.
+  - **Notes**: one notes rail for the whole board, grouped by section and then by screen, beside the active frame in slides; grid and prototype show no notes. The reviewer controls it from icons in the header beside the theme toggle, styled like it: a sidebar toggle, last in the row above the rail, collapses the rail while the markers stay on the screens, and a notes switch removes the rail and every marker, leaving the screens alone. Both choices persist like the theme. A marker scrolls the open rail to its note and tints it; with the rail collapsed, it opens its note in place beside the marker. Below 900px there is no rail and no sidebar toggle: a marker opens its note in place, and the notes switch still shows or hides the markers. The inline script builds both switches and the rail's title, so a board without notes shows none of them. Every icon button names itself in a tooltip on hover and keyboard focus.
+  - **Slideshow** — a fixed stage, not a long page: the page stops scrolling and the active frame centers and scales *down* to fit the viewport whole (plate included, never scaled up), with the notes rail as a bounded column beside it. The frame **page-centers** when its width stays clear of the rail (the inline script decides); the stage stays bare — the frame is the only thing on it. Prev/next controls, keyboard arrows (a quiet sentence-case hint in the navigator row says so), position indicator, section-aware order; the navigator row sits between header and stage and doubles as the section header line — section name and position grouped on the left as one wayfinding phrase, controls on the right; the plate carries only the screen's name. **Bounds are real:** the sequence never wraps — prev disables at the first frame, next at the last; the ends of a flow are information. The stage for design reviews — a frame must never run off the bottom of the screen.
   - **The reviewer's place is never lost.** Clicking a tile in grid opens *that* frame in slides; leaving slides restores the grid scroll position; the current view + frame mirror into `location.hash` (`#slides-2`, `#proto-1`) so any review state is linkable — "look at slide 2" is a URL, not directions.
   - **Theme** — a light ⇄ dark toggle. Precedence: the reviewer's own last choice (localStorage) wins, then an authored `data-theme` on `<body>` (a presenter's choice survives the room's OS), then the OS preference. The half-tone swatch leads with the current mode — it reads as state. It is an icon button, named by its tooltip. Both ramps ship in every HTML artifact. The toggle ships in a standalone artifact; when the artifact is made for a host app that sets the look (the request says so, or the host's instructions do), omit the toggle control and pin `data-theme` on `<body>` to the theme the host names. Visually distinct from the view icons — it's a mode switch on the stage, not a way of looking at the frames: a borderless control, separated from the view group. Figma and pencil artifacts are single-theme — the ask-first step records which.
   - **Prototype** (only when requested) — one screen at a time on the same fitted stage, annotations hidden, and the wireframes themselves interactive: activating a trigger element (the real button, the real row — click, or Tab + Enter/Space) navigates to the screen it leads to, following the flow logic. **Navigation is flow-shaped, not document-shaped:** ←/prev steps back through *visited* screens, Restart returns to the flow's entry, and sequential paging (next, the linear position) hides — arrows that walk document order would let a reviewer traverse paths the flow never connects. Only the wired triggers are tabbable; the mock's unwired controls leave the tab order, and a dead tap flashes a hairline "nothing here" acknowledgment. Hovered triggers show the same hairline ring — wired controls distinguish themselves from decoration. The view instructs itself: the navigator row carries a one-line sentence-case hint — the demo moment must never be an unlabeled room.
@@ -114,7 +109,7 @@ The stage every artifact sits on (source of truth: `references/viewer.css`). One
 
 ### Layer 2 — Wireframe content (the kit)
 
-Source of truth: `references/design-system.css`. Wireframe content uses its variables and classes, and nothing else.
+Define reusable variables and classes from the palette and components below. Apply them consistently across screens.
 
 **The palette** — a five-role grayscale ramp, one working accent, one semantic exception:
 
@@ -182,7 +177,7 @@ Open with this question, with HTML as the default:
 >
 > - **HTML** (default) — self-contained file per fidelity stage: grid/slideshow viewer, optional click-through prototype
 > - **Figma** — frames and sections in your Figma file via MCP
-> - **pencil** — frames in pencil.dev via MCP
+> - **pencil** — frames in Pencil via MCP
 > - **No** — markdown structure spec only
 
 Skip the question if the request already states a preference — "in figma", "in pencil", "html", "just describe it", "no wireframes" preempt the prompt. If the user says yes without naming a format, default to HTML. Ask for section names if sets aren't already implied by the flow ("Should I group these as Onboarding / Checkout, or differently?").
@@ -193,21 +188,12 @@ If the user picks **Figma or pencil**, also ask: **light or dark wireframes?** T
 
 Write **one self-contained file per rung** — `wireframes-<topic>-thumbnails.html` for the lo-fi idea board, `wireframes-<topic>.html` for full-page wireframes and prototypes — to the working directory and open it. Never mix rungs in one file: they serve different project stages. No external `<link>`, `<script src>`, fonts, or images — inline `<style>` and inline `<script>` only.
 
-**Embed the system verbatim.** Read these three files from this skill's `references/` directory and paste their full contents into the artifact — never retype them, never improvise replacements, never trim "unused" parts (the next iteration uses them):
-
-1. `references/design-system.css` → into `<style>`, first
-2. `references/viewer.css` → into the same `<style>`, after it
-3. `references/viewer.js` → into `<script>` before `</body>`
-
-(If your platform has inlined these reference files below this document, embed that copy.) After the two stylesheets, add per-artifact layout CSS — screen-specific grids, zone sizing, marker positions — using kit tokens for every value. Raw pixels are a violation; so is restyling a kit class.
+**Build the viewer inline.** In one `<style>` block, define the content kit first, then the container styles, then screen-specific grids, zone sizes and marker positions using the shared variables. Before `</body>`, add an inline script for view changes, scaling, navigation, notes and theme controls. Test each control offline.
 
 **Structure template** — fill with real screens:
 
 ```html
-<!-- in <head>: a data-URI favicon (no 404 noise in the console) —
-     the annotation marker is the mark:
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%234338ca'/%3E%3C/svg%3E">
--->
+<link rel="icon" href="data:,">
 <!-- data-theme pins the authored theme; OMIT it to follow the viewer's
      OS preference. A pinned theme survives the presentation room. -->
 <body data-view="grid" data-theme="light">
@@ -217,14 +203,14 @@ Write **one self-contained file per rung** — `wireframes-<topic>-thumbnails.ht
     </div>
     <div class="board-controls">
       <nav class="view-toggle" aria-label="View">
-        <!-- icon buttons: viewer.css draws each icon and shows the
+        <!-- icon buttons: the inline CSS draws each icon and shows the
              aria-label as its tooltip on hover and focus -->
         <button data-setview="grid" aria-pressed="true" aria-label="Grid"></button>
         <button data-setview="slides" aria-pressed="false" aria-label="Slides"></button>
         <!-- Include ONLY when a prototype was requested: -->
         <button data-setview="proto" aria-pressed="false" aria-label="Prototype"></button>
       </nav>
-      <!-- viewer.js adds the notes switch here, and the sidebar toggle
+      <!-- the inline script adds the notes switch here, and the sidebar toggle
            last, when the board has notes; it names every switch for
            its tooltip -->
       <!-- Omit for a host app that sets the look; pin data-theme on <body> instead -->
@@ -255,7 +241,7 @@ Write **one self-contained file per rung** — `wireframes-<topic>-thumbnails.ht
     <div class="frame-grid">
 
       <!-- mid-fi frame: plate above (an h3 — screen readers jump frame
-           to frame by heading; viewer.js makes it the click-to-open-in-
+           to frame by heading; the inline script makes it the click-to-open-in-
            slides handle), complete interactive screen inside. The inline
            width is the real device width; grid scales from it -->
       <article class="frame" id="scr-[slug]" style="width: [VIEWPORT]px">
@@ -293,7 +279,7 @@ Write **one self-contained file per rung** — `wireframes-<topic>-thumbnails.ht
 
   </main>
   <!-- MID-FI ONLY: idea boards carry no rail; the board stays a clean grid.
-       One rail for the whole board, after the main column. viewer.js
+       One rail for the whole board, after the main column. The inline script
        builds its title and collapse control. -->
   <aside class="note-rail">
     <!-- one block per board section; data-section matches the section's -->
@@ -317,7 +303,7 @@ Write **one self-contained file per rung** — `wireframes-<topic>-thumbnails.ht
 - Don't invent class names — the kit's vocabulary is the language, and the reference CSS is its law. If a screen needs something the kit lacks, compose it from kit primitives and tokens; if it's genuinely new, that's a design-system change, not an artifact improvisation.
 - Every dimension in per-artifact CSS and inline styles comes from tokens (`--sp-*`, `--h-*`, `--ic-*`, `--r-*`, `--t-*`). Viewport widths are the exception: frames render at real device widths — 1440 (desktop), 768 (tablet), 390 (mobile); vignette frames at ~360px.
 - Light + dark ship together; the chrome's Theme toggle flips both. Initial theme: the reviewer's saved choice, then an authored `data-theme` on `<body>`, then the OS. Don't strip either ramp. For a host app that sets the look, omit the toggle control and pin `data-theme` to the host's theme; both ramps still ship.
-- A mid-fi board carries one notes rail, after `.board-main` inside `.board-body`, never one per section. Don't author the notes switch, the sidebar toggle or the rail's title; viewer.js builds them.
+- A mid-fi board carries one notes rail, after `.board-main` inside `.board-body`, never one per section. Don't author the notes switch, the sidebar toggle or the rail's title; the inline script builds them.
 - Include the Prototype view button and `data-go` attributes ONLY when the user asked for a prototype. `data-go` goes on the actual trigger element — the prototype IS the wireframe, not an overlay on it.
 - Real labels, real content. No lorem ipsum, anywhere, ever.
 - Text wraps inside its container. The CSS and inline styles a wireframe adds put no `white-space: nowrap` on text that can grow and no fixed width or height on an element that holds text; kit classes keep their own sizes, and a status or ruling mark uses `.stamp`.
@@ -326,7 +312,7 @@ Write **one self-contained file per rung** — `wireframes-<topic>-thumbnails.ht
 
 ### Figma output
 
-When the user picks Figma, confirm light or dark (per Ask first), load the `/figma-use` skill first (mandatory), then call `mcp__claude_ai_Figma__use_figma`. Translate the language using the chosen theme's column of the palette throughout:
+When the user picks Figma, confirm light or dark and use the available connector. Apply the chosen theme’s palette throughout.
 
 - Container sections → Figma sections named per user-defined groups; title plates → small sentence-case sans text labels above each mid-fi frame (chrome ink `#65657a` light / `#8888a8` dark).
 - Each screen → a frame at real viewport width, fill = the chosen theme's canvas, 1px stroke = the chrome border (`#d8d8e4` light / `#2a2a44` dark). Lo-fi vignettes → a surface-filled panel with the fragment centered and the idea caption below.
@@ -416,7 +402,7 @@ The deliverable is the board, in the file named under HTML output or in Figma or
 **You own:**
 - Structural layout of individual screens at lo-fi and mid-fi
 - The fidelity ladder and choosing the right rung for the decision at hand
-- The wireframe language: container chrome, content kit, annotation layer — and its reference files
+- The wireframe language, including container chrome, content kit and annotation layer
 - Wireflows and click-through prototypes assembled from defined flow logic
 - Structural hierarchy, zoning, density, and layout pattern selection
 - Annotation of structural decisions and open questions

@@ -23,6 +23,8 @@ A collection of reusable instructions, skills, and working playbooks for AI-assi
 
 For decisions about what to build next, the [product decision guide](claude/skills/orchestrator/references/product-decisions.md) connects feature requests with observed use, checks survey and growth figures, and separates passing software tests from evidence for a wider rollout.
 
+For [sales copy and product benefits](claude/skills/orchestrator/references/plain-language.md#sales-copy-and-product-benefits), describe what changes for the reader, keep conditions beside the promise and match the next step to the actual offer.
+
 ## Working playbooks
 
 | Playbook | Purpose |

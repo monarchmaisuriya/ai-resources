@@ -9,7 +9,7 @@ Ask M, in one batch, only what the repo does not answer, then write:
 - **Users:** who they are, what they know, where and on what device they use it.
 - **Purpose:** the jobs the product does for them, most important first.
 - **Constraints:** brand, platform, legal or regulatory needs, performance budgets.
-- **Accessibility target:** WCAG 2.2 level AA unless M names another.
+- **Accessibility target:** the checks in `references/design/craft.md` plus any stricter project requirements.
 - **Tone:** how the product speaks, with two or three example lines.
 - **Out of scope:** what the product deliberately does not do.
 

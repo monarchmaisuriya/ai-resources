@@ -124,7 +124,7 @@ Plain and complete, longer than the dense version:
 - After: "Checkout timeouts stopped after the pool grew from 20 to 50 connections [verified: `db.py:14`; checkout error rate 3.1% -> 0% over 2 hours on the API error dashboard]. Limits: the slow report query that filled the pool [verified: `pg_stat_activity` showed it holding all 20] is unchanged, so a larger report could fill 50 too [unverified: run the report on a full month of data]. Rejected: a query timeout, because the report is allowed to run long."
 
 - Before: "Migration is safe to run."
-- After: "The migration is safe to run during traffic: it adds a nullable column, which Postgres 16 does without rewriting the table [verified: `migrations/0042.sql:3`, postgresql.org/docs/16/sql-altertable.html]. It is not safe to roll back after new rows use the column, because the down step drops it [verified: `migrations/0042.sql:9`]. Verify: `SELECT count(*) FROM orders WHERE gift_note IS NOT NULL` before any rollback."
+- After: "The migration adds a nullable column [verified: `migrations/0042.sql:3`]. Lock duration is unknown [unverified: time the change on a production-sized copy]. Rolling back drops saved notes [verified: `migrations/0042.sql:9`]. Check `SELECT count(*) FROM orders WHERE gift_note IS NOT NULL` before rollback."
 
 ### Cut
 
@@ -198,12 +198,29 @@ Shape: context (the forces, with numbers), decision (one sentence), options cons
 - Before: "After much discussion, the team felt Postgres was the better fit."
 - After: "Decision: store events in Postgres. Reason: the expected volume is 2 million rows a month, well inside one node. Rejected: a separate event store, because it adds a second backup and failover path."
 
+### Sales copy and product benefits
+
+Start with the decision the reader needs to make. For a product page, show the task and the outcome. For a buyer comparing plans, name the difference that affects their workflow and the cost or limit that could change their choice. For a follow-up, answer the outstanding concern before proposing a next step.
+
+1. Turn each feature into a specific action and consequence. Name the work it saves or the mistake it prevents. If the benefit depends on a setup step, plan or permission, keep that condition beside the promise.
+2. Match the strength of the claim to the evidence. A working demo can show a capability. A claim about time saved needs a comparable baseline, task and measurement window. If those are missing, describe the capability directly. Never invent savings, deadlines, endorsements or demand.
+3. Choose one next action that matches the reader’s readiness. State what happens after it, including any charge, renewal or commitment. Check that the headline, button, destination and follow-up agree.
+
+Example for a product that previews duplicate rows before import and requires manual confirmation:
+
+- Before: “Eliminate costly errors instantly. Start now.”
+- After: “Review duplicate rows before importing your file. You choose which rows to keep. Preview import.”
+
+For a short message, keep the same promise, eligibility, price and deadline as the full offer. Cut secondary features first. If an essential condition will not fit, narrow the promise. When drafting an email, write the message for review and leave sending to the approved workflow.
+
+Check the revision by asking what the reader can do, what remains their responsibility and what happens next. If the button actually starts the import, fix the mismatch before using this copy.
+
 ### README quickstart
 
 Shape: one sentence on what it does, prerequisites with versions, copy-paste commands in order, and the output that proves it worked. Concepts come after the first success.
 
 - Before: "To get started, you'll need to configure your environment appropriately."
-- After: "Needs Node 20 or later. Run `npm install` then `npm run dev`. Expect `Listening on http://localhost:3000`."
+- After: "Needs Node 20 or later. Run `npm install` then `npm run dev`. Expect `Listening on localhost:3000`."
 
 ### Code comment and docstring
 
@@ -231,7 +248,7 @@ Shape: an event name a search can match, then key-value fields with units. One e
 Shape: grouped by what the reader must do: breaking changes and the action they need first, then new features, then fixes. Each line describes the effect on the user, not the internal change.
 
 - Before: "Bumped serializer; refactored date handling."
-- After: "Breaking: dates in API responses are now ISO 8601 with a time zone (`2026-03-01T10:00:00Z`). Update parsers that expect `03/01/2026`."
+- After: "Breaking: API timestamps now include the date, time and zone (`2026-03-01T10:00:00Z`). Update parsers that expect `03/01/2026`."
 
 ### Slack message or status update
 
