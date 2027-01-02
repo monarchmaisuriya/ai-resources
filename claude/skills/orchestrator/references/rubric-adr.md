@@ -21,7 +21,7 @@ An ADR is an Architecture Decision Record: a durable record of one architectural
 8. **Dependency and system fit:** The decision respects existing boundaries or explicitly changes them. Related ADRs are linked. Contradictions and superseded decisions are handled.
 9. **Delivery and transition:** Migration, compatibility, rollout, observability, rollback, and decommissioning are covered when the decision changes a live system.
 10. **Reversibility:** The ADR states whether the decision is reversible, the cost of reversal, lock-in risks, and the signals that would trigger reconsideration.
-11. **Lifecycle integrity:** Status, date, owners, approvers, supersedes/superseded-by links, and review conditions match reality. Proposed work is not written as accepted fact.
+11. **Lifecycle integrity:** Status, date, owners, approvers, supersedes/superseded-by links, and review conditions match reality. Proposed work is not written as accepted fact. Check claims of agreement against recorded decisions. Multiple endorsements can establish approval while relying on the same untested assumption.
 12. **Reads on the first pass:** A reader new to the topic understands each section on the first read. Sentences carry one idea and about 25 words at most; terms specific to this system are defined where they first appear; an example comes before an abstract rule. Flag each dense passage with a plain rewrite.
 
 Reject an ADR that merely documents a preference. A valid ADR makes the decision and its consequences understandable to someone who was not in the discussion.

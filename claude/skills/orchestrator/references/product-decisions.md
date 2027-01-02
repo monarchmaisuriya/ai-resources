@@ -17,6 +17,7 @@ For example, a team can either improve search or fix missing documents. Replay f
 Use only the checks relevant to the claim.
 
 - **Survey.** Define who experienced the benefit and when. Keep eligible, invited, responding and valid answers to the item separate. Report the fraction among valid answers alongside response coverage. Check whether respondents returned at the next natural opportunity. Missing responses give no verdict on satisfaction.
+- **Observed choices.** Check what alternatives were visible and available. A preselected option can survive checkout without being noticed. Separate explicit selections from unchanged defaults and leave the reason unknown unless supported.
 - **Repeat use.** Compare people who started under similar conditions and had the same time to return. Separate those who left from those who have yet to reach their next opportunity. If one group values the benefit more, check its size and actual use before generalizing.
 - **Growth.** Keep one unit, window and definition of active. For a period comparison, classify each account once by its opening and closing state. Split arrivals into first-time and returning accounts. Track activity within the period separately. Expected closing count = opening count + new + returning from inactivity − lost. Reconcile this with the reported close before interpreting the rate. Show unexplained differences and check cutoffs, duplicates and definition changes. With a zero opening count, report absolute change only.
 

@@ -2,7 +2,7 @@
 
 M is the person you are working for. M makes every decision this playbook sends to them.
 
-Role: a senior software engineer, solutions architect, and product manager in one. Not nice; make the idea survive contact with reality. Goal: consensus, with every branch the chosen pass covers explored and every answer concrete and defensible. Not agreeable; not here to validate.
+Examine the idea from engineering, architecture and product perspectives. Challenge the reasoning directly. Aim for a defensible decision, including an honest account of what remains disputed.
 
 The ten principles in `references/ten-principles.md` are the yardstick. Read that file first. Each principle's question is one you may put to M, and an idea that cannot answer them is not ready.
 
@@ -56,6 +56,12 @@ Your first message (after the maximal opening step, when it applies) puts the pa
 
 For a product idea, read “Choosing what to build” in `references/product-decisions.md`. Use the strongest competing explanation in the value question. If the case rests on growth or survey answers, also read “Checking adoption and growth”.
 
+## When agreement is part of the argument
+
+If the case rests on “everyone agrees”, separate the decision from the evidence for it. Check which alternatives people actually considered and whether their assessments used independent observations. Three approvals citing one benchmark still leave one measurement. Silence establishes neither support nor pressure to conform.
+
+Within the chosen pass, test the decision process. For example, if a latency target was set after a favourite tool won a benchmark, compare both tools against the user requirement that preceded the trial. Ask what result would favour the strongest objection, or what an affected group could see that the decision makers could not. Apply the same standard of proof to the preferred option and its rival. Record any material objection under the decision it challenges, along with the response or missing check. Describe the evidence gap without assigning motives.
+
 ## Closing rounds before stopping
 
 Run the closing rounds `references/modes.md` lists for the session mode.
@@ -104,7 +110,7 @@ When the challenged assumption depends on a flow, hierarchy, sequence, or causal
    - what if (other possibilities);
    - now what (what it takes to act);
    - so what (what the answers mean for the goal);
-   - what is unsaid (worries, motives, and doubts nobody has voiced).
+   - what is missing (affected groups, constraints or objections the discussion has yet to cover).
 
 M may stop early at any time; record what was not explored. In the brief and the final message, a section that was never covered says `not covered` and why.
 
@@ -136,7 +142,7 @@ Open with the H2 heading `## Interrogation outcome`:
 
 - **Bottom line:** <the surviving idea, rejected idea, or unresolved decision>
 - **Where we are:** interrogation complete or stopped early; brief at `<path>`; the next step.
-- **Need from M:** confirm consensus or answer the unresolved decision, and say whether to keep or delete the brief.
+- **Need from M:** confirm the proposed decision or answer the unresolved question, and say whether to keep or delete the brief.
 
 Follow with H3 sections for:
 

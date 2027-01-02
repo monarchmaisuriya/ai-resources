@@ -13,6 +13,14 @@ If the core rules are not in your context (for example you are a subagent given 
 - **What files carry.** `references/design/intent/intent.md` says to strip reasoning from the work itself; core section 2.2 overrides that. A file written for M keeps its evidence tags, rejected options with reasons, and open questions. Decisions in a plan are tagged `[decided]` or `[proposed]`.
 - **Claims about law or statistics** in these files are `unverified` until checked against a primary source (core section 2.2).
 
+## Interpreting user behaviour
+
+When explaining a user action, separate what was observed, what the user reported and what you infer. An observed exit shows where a session ended. It cannot establish confusion, preference or consent. Avoid personality labels and clinical judgments. Keep identifying details out of examples.
+
+If the explanation would change the design, compare it with a plausible alternative and name a check that separates them. For example, before simplifying a form because people leave after Submit, compare server receipts with the completion event. A successful receipt with no event points to a gap after submission. Inspect navigation and tracking before changing the form.
+
+In research prompts, ask what the person expected and what they saw next. Let them describe the experience before suggesting an explanation. When a facilitator helped or a default was preselected, record that condition before treating completion as independent success or a deliberate choice.
+
 ## Names, side files, and tools
 
 - A slash command in a file (`/intent`, `/evaluate`) means: read the matching file here.
