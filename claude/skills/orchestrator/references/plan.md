@@ -30,6 +30,14 @@ Every plan is written against the ten principles in `references/ten-principles.m
 
    Make the offer as option C of the run question in the briefing. Name the git steps it needs: a commit of the skeleton and of the shared files, when there are any, one commit per part on its own temporary branch, and a merge of each part into the work branch. Give the exact name of the work branch and of each part's branch (`<work branch>-<short part name>`). M's yes to option C approves those steps for this plan only. `references/build.md`, "Running a wave", says how to run it.
 
+## When work keeps stalling
+
+Identify the last observable step and what prevents the next one. If a decision is missing, isolate the smallest question that changes the work. If access is missing, name the dependency and continue independent work. If the first step is too large, select a reversible action that produces something checkable. Avoid guessing why a person is stuck.
+
+For repeated polishing, agree on observable finish conditions before another pass. Separate required correctness, safety and acceptance checks from optional refinements. Use a short work interval to get a first result, then check it against those conditions. A time limit triggers review, never automatic acceptance.
+
+For example, replace “finish the migration guide” with “run the first command in a clean workspace and record its expected output.” Continue through the remaining required steps. Once the walkthrough passes and the warnings are accurate, leave cosmetic rewrites for a separate request.
+
 ## Light plan or full plan
 
 Size the plan to the cost of being wrong (principle 5).

@@ -22,6 +22,8 @@ For example, if a command was renamed in one part and the alias removed in anoth
 
 Fold results into the existing report. State any remaining mismatch and its consequence. Skip unchanged records. Do not create a session archive, copy private notes into the repository, or treat this check as permission to sync a board, commit or publish.
 
+When repeated revisions are blocking delivery, record which finish conditions already pass, the first unmet condition and the smallest action that could satisfy it. On return, recheck what changed before reopening completed work. See “When work keeps stalling” in `references/plan.md`.
+
 ## Pause and resume
 
 When pausing, give the smallest useful continuation in the existing handoff. For a lesson, use the lesson notes and continuation rules in `references/explain.md`.
