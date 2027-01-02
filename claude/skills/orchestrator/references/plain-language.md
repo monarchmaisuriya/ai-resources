@@ -233,6 +233,8 @@ Example. A team needs a faster monthly close. A demo used one clean file, but th
 
 When reviewing a pitch, strip away titles, popularity claims and urgency. Identify what still supports the recommendation. If the case depends on a deadline, state what actually changes when it passes. If a peer example matters, explain how that peer’s situation compares with the reader’s.
 
+For product messaging across channels, use “Maintaining a product marketing brief” in `references/product-decisions.md`. Derive voice from approved examples. Pick concrete patterns such as how the team names the task and explains a limitation. Keep those terms in onboarding and recovery messages, even when the tone changes from welcoming to direct.
+
 ### Sales copy and product benefits
 
 Start with the decision the reader needs to make. For a product page, show the task and the outcome. For a buyer comparing plans, name the difference that affects their workflow and the cost or limit that could change their choice. For a follow-up, answer the outstanding concern before proposing a next step.
