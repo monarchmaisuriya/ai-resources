@@ -22,6 +22,7 @@ A plan is executable when another engineer can follow it without inventing requi
 9. **Feasibility and precision:** Named files and contracts exist or are clearly marked as new. Unknowns have owners and resolution steps. Estimates or assumptions are not presented as facts.
 10. **Decision readiness:** Open choices that materially alter the implementation are surfaced before execution. The plan does not decide critical tradeoffs for M.
 11. **User and outcome:** The plan names who it is for, what they are trying to do, what they use today, one success metric, one guardrail metric (a number that must not get worse), and the date the result will be checked.
+    - For a product pilot, use “Testing a pilot” in `references/product-decisions.md`. Check whether the proposed evidence can distinguish independent use from success that depends on staff help, and whether delayed harm is observable before expansion.
 12. **Quality targets and tradeoffs:** Non-functional needs (speed, reliability, security, cost) are written as measurable scenarios. Each option says which quality it gives up. A change that crosses a trust boundary has a threat model.
 
 13. **Cost and scope:** The plan states the effort and the time budget, what gets cut first, the risk, the blast radius, and whether the change can be undone. The plan's size fits that cost: a light plan is a short plan for a cheap, easily undone change, and a full plan is everything else. A full plan chosen because the Status line names maximal session mode fits its cost.

@@ -12,6 +12,8 @@ Explore options is mandatory before any plan file when the work is complex, too 
 
 > This looks complex. Starting with research (approaches and tradeoffs): a fresh reader checks the brief, I send you a briefing, you pick, and then comes a written plan. Starting now unless you stop me.
 
+For a product decision, read the relevant sections of `references/product-decisions.md` before weighing options. Use “Choosing what to build” for feature priorities, “Checking adoption and growth” for demand claims and “Testing a pilot” for trial design or expansion.
+
 ## Size it first
 
 Match the effort to what the answer feeds (principle 5).
