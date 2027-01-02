@@ -24,7 +24,6 @@ A plan is executable when another engineer can follow it without inventing requi
    - For a delivery forecast, trace one delayed dependency to the release date. Check for double-booked reviewers, wait time omitted from the schedule and parallel work that requires the same person.
 10. **Decision readiness:** Open choices that materially alter the implementation are surfaced before execution. The plan does not decide critical tradeoffs for M.
 11. **User and outcome:** The plan names who it is for, what they are trying to do, what they use today, one success metric, one guardrail metric (a number that must not get worse), and the date the result will be checked.
-    - For a sales workflow, trace a repeat request and an opt-out received while a message is queued. Check that there is one owner, no duplicate outreach and no dispatch after withdrawal.
     - For a market launch, trace one buyer through the offer, payment, setup and support. Flag conflicting terms, unowned handoffs or a launch volume that exceeds the available budget or staff hours.
     - For a product pilot, use “Testing a pilot” in `references/product-decisions.md`. Check whether the proposed evidence can distinguish independent use from success that depends on staff help, and whether delayed harm is observable before expansion.
     - For behavioural prompts, apply “Check prompts and incentives” in `references/design/behavior.md`. Check that success measures the intended user outcome and that declining remains possible.

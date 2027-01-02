@@ -12,16 +12,6 @@ For a feature recommendation, name the smallest change worth shipping, the compe
 
 For example, a team can either improve search or fix missing documents. Replay failed searches against the index as it was at the time. If the documents were absent, ranking could never have returned them. If they were present but buried, investigate ranking. Keep both counts if both failures occur.
 
-## Diagnosing a sales handoff
-
-Trace one buying account from campaign response to a useful result. Record the offer it saw, the need it expressed, permission to follow up, the next owner and the expected response time. A download alone establishes neither buying intent nor permission for a sales call.
-
-1. Agree on what moves an account forward. For example, a buyer requests a demo for a supported use case, sales accepts the request, the demo takes place and the buyer decides. Record rejected, deferred and unanswered requests separately. Return a reason to the campaign owner when the offer attracts people the product cannot serve.
-2. Count distinct accounts at each step for the same entry period. Keep repeat contacts and multiple campaigns attached to one account. Report pending decisions separately and compare groups with equal time to respond. Do not assign the full sale to every touch or infer causation from the last click.
-3. Find the first avoidable loss. Check routing and response delays before changing the pitch. If meetings happen but buyers decline, compare the promise with the demonstration and record the reason in the buyer’s terms. Test one change against a comparable group and check paid use, cancellations and unwanted contact.
-
-Example. Of 40 demo requests from distinct accounts, 30 fit the offer. Of those, 18 reached a rep and 12 have no owner. Six of the 18 booked. Report both 6/18 among routed accounts and 6/30 among eligible accounts at the same cutoff. Fix assignment first. The missing 12 tell us nothing about the pitch.
-
 ## Checking adoption and growth
 
 Use only the checks relevant to the claim. For a claim about where users drop out or why they rarely adopt a feature, read “Define the opportunity” and “Choose a change” in `references/design/behavior.md`.

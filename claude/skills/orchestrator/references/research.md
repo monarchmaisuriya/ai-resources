@@ -12,7 +12,7 @@ Explore options is mandatory before any plan file when the work is complex, too 
 
 > This looks complex. Starting with research (approaches and tradeoffs): a fresh reader checks the brief, I send you a briefing, you pick, and then comes a written plan. Starting now unless you stop me.
 
-For a product decision, read the relevant sections of `references/product-decisions.md` before weighing options. Use “Estimating reachable demand” for market sizing and user research, “Choosing what to build” for feature priorities, “Choosing a go-to-market strategy” for audience, offer and channel decisions, “Diagnosing a sales handoff” for stalled campaigns, “Checking adoption and growth” for demand claims and “Testing a pilot” for trial design or expansion.
+For a product decision, read the relevant sections of `references/product-decisions.md` before weighing options. Use “Estimating reachable demand” for market sizing and user research, “Choosing what to build” for feature priorities, “Choosing a go-to-market strategy” for audience, offer and channel decisions, “Checking adoption and growth” for demand claims and “Testing a pilot” for trial design or expansion.
 
 For competitor research, use “Profiling a competitor” in `references/product-decisions.md`. Use find out for a factual profile and explore options when choosing a response.
 
