@@ -64,6 +64,14 @@ For a deeper profile, keep one dated record per product. Use the same fields for
 
 On refresh, compare like-for-like records. Preserve the prior observation, date the change and flag affected comparisons for review. If a feature disappears from the pricing grid, check whether it moved tiers, changed names or was withdrawn before revising the verdict. Recheck volatile terms before reuse. Keep private notes out of public copy.
 
+## Maintaining a product marketing brief
+
+For repeated messaging work, reuse the current brief or summarize it inside the requested deliverable. Record the audience, buying trigger, current alternative, distinguishing capability and outcome in one paragraph. Separate the user’s task from the buyer’s reason to pay. Label an intended audience as a hypothesis until observed behavior supports it.
+
+For each material promise, record which tier can deliver it, setup conditions, what demonstrates it, the strongest objection and the date checked. Distinguish released behavior from plans. When positioning changes, identify the old claim, the new scope and affected pages, demos and sales replies. Keep unresolved contradictions visible and withhold the disputed promise.
+
+Example. Scheduled exports become available on the team plan while existing individual accounts keep them. Separate new purchases from grandfathered accounts. Check the pricing grid, upgrade prompt and renewal email against both cases before claiming that everyone must upgrade.
+
 ## Choosing a go-to-market strategy
 
 Start with one decision. Which customers should get which offer first, how will they reach it, and what would justify another round? For an existing product, distinguish a new buyer from an upgrade or a switch between plans. Describe what would happen without the launch.

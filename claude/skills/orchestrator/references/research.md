@@ -16,6 +16,8 @@ For a product decision, read the relevant sections of `references/product-decisi
 
 For competitor research, use “Profiling a competitor” in `references/product-decisions.md`. Use find out for a factual profile and explore options when choosing a response.
 
+For product positioning, use “Maintaining a product marketing brief” in `references/product-decisions.md`. Check the buyer, alternative and distinguishing claim before recommending new copy.
+
 ## Size it first
 
 Match the effort to what the answer feeds (principle 5).
