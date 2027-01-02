@@ -47,6 +47,7 @@ Lanes chain:
 - Build and Diagnose write their own tests (Build by its short form of cover mode, Diagnose by its Verify phase), and open the `test` playbook for the full rules; use the `test` playbook directly when M asks for tests, an audit, or a run.
 - Diagnose -> Plan when the fix is big.
 - A request to clean up, simplify, or restructure code without changing what it does -> Plan, by the Clean-up pass in `references/code-shape.md`, then Build. When M asks only for findings, it is Review, by steps 1 to 3 of that pass. A one-line clean-up that is easy to undo stays in Answer.
+- For prototypes, use Design to compare screens or interactions and Research to try competing rules or data models. A trial already covered by an approved plan stays in Build. See `references/prototype.md` in the orchestrator skill.
 - Design -> Plan -> Build when the design work changes code. Plan, Build, and Review read the `design` playbook themselves when their work touches a user interface.
 - A phrase from the Explain row means Explain. Any other explanation that fits one reply stays in Answer. When it is unclear whether it fits, answer in one reply and offer a lesson in one line.
 - When unsure otherwise, pick the heavier lane.

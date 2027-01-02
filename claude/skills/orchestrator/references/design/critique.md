@@ -20,11 +20,21 @@ Use this for step 3 of the critique. Write the walk down as a numbered list; eac
 1. **Set the start.** Name the entry point (a link, a notification, a search) and what the person knows at that moment.
 2. **Set the goal.** One finished outcome, such as "invoice sent to the client", not "uses invoices".
 3. **For each step, ask four questions.** Will the person know what to do here? Will they see the control that does it? Will they connect the control's label to their goal? After acting, will they see that it worked?
-4. **Mark every "no".** Each one is a finding. Note the screen, the element, and what the person would most likely do instead.
+4. **Mark every "no".** Record the screen and the element. Separate what you observed from what a person might do next. Treat predictions as hypotheses and name a check that would distinguish them.
 5. **Branch at each likely mistake.** Follow one wrong path per step: a wrong click, an invalid value, a lost connection. Check that the way back exists and keeps the work.
-6. **Repeat as a returning user.** Count the steps and clicks. A returning user who repeats the full first-time path is a fast-path finding.
+6. **Repeat as a returning user.** Count the steps and clicks. Identify repeated work that can safely be skipped. Keep checks that protect consent, accuracy or recovery when the risk remains.
 7. **Repeat with the keyboard alone and at 200% zoom.** Note any step that becomes impossible.
 8. **Record the end state.** What confirms success, and what the person can do next.
+
+## Finding the cause of friction
+
+For a consequential stall, locate the first point where the task breaks. Use the distinction to pick a remedy.
+
+- **Finding the action.** Check what competes for attention and whether the control is visible at the relevant screen size and reachable by keyboard.
+- **Understanding the choice.** Check whether the label, consequences, cost and information needed to decide are available together. Ask what the person expects before revealing the result.
+- **Acting and recovering.** Check pending, rejected and uncertain outcomes. After a timeout, can someone tell whether the action took effect and recover without submitting twice?
+
+For example, repeated taps on Save could mean delayed feedback. First check whether the taps sent multiple requests and whether the interface showed a pending state. A clearer label will not fix missing feedback. Verify a proposed change against the failed step and check for new errors or loss of control. Avoid inferring a mental state from clicks or predicting a conversion gain from a design principle.
 
 ## Worked example
 

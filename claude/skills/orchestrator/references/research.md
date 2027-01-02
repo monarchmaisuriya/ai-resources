@@ -114,6 +114,7 @@ Extra steps for this mode (steps 1 and 2 come before any searching):
    - Include keeping things as they are when that is a real option. **Recommend one** with a one-line reason grounded in the research.
    - Every other approach raised along the way goes under Dropped approaches with the evidence that ruled it out; none silently disappears.
    - Include one option that delivers similar user impact for much less effort.
+   - When a proposed interaction, rule or data model needs a working example, read `references/prototype.md`. Record the trial in Method.
    - When the options are unfamiliar, run small measured trials of several before recommending one, with a fixed end to the trial phase.
 6. **Stop for M's pick.** Once M picks, the next step is a written plan. Never write code from an options table alone.
 
