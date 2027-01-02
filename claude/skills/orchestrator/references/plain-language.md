@@ -254,6 +254,16 @@ Check the revision by asking what the reader can do, what remains their responsi
 
 For a sales team comparing two products, compress “Competitor comparisons” in `references/design/pages.md` into a question that reveals the buyer’s constraint, a demonstrable difference, a case where the alternative wins and a next check. Leave internal assumptions out of customer-facing copy.
 
+### Use cases and customer stories
+
+Establish whether the request is for a documented customer result or a hypothetical walkthrough. For a real case, verify the account, scope of permission and approved wording before using names, quotes or figures. Keep the draft private until cleared for the intended audience and channel. If evidence is missing, identify the gap. Never merge separate experiences into one apparent customer.
+
+Follow one task from the trigger through the old workaround, the change, the difficult step and the observed result. Include setup, manual review and failures that affected the result. Compare the same unit of work and time window. If staffing or volume changed too, explain why the product’s contribution remains uncertain.
+
+Illustrative walkthrough. A coordinator used to retype every row. With import preview, the coordinator checks flagged rows and approves the batch. A rejected row still needs correction. This illustrates what changed. A time-saving claim would require measuring the full task, including corrections.
+
+For an operator, lead with the changed step. For a buyer, lead with the verified outcome and cost. For a technical reviewer, show the failure and recovery path. Keep the same baseline, limitations and degree of certainty in each version. Recheck permission and accuracy when repurposing a story.
+
 ### README quickstart
 
 Shape: one sentence on what it does, prerequisites with versions, copy-paste commands in order, and the output that proves it worked. Concepts come after the first success.

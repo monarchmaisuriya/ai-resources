@@ -8,6 +8,8 @@ Name the outcome the user needs. Separate the rule, examples that illustrate it 
 
 Find two cases where changing one fact should change the result. For example, when two seats remain and someone requests three, should the system reserve two or reject the whole request? Both policies can pass an ordinary booking test. Check existing decisions first. If they leave this open, surface the choice before turning either answer into an assertion.
 
+When turning a customer story into examples, separate the promised behavior from the reported business result. For an import preview, check that a rejected row is identified and cannot silently enter the approved batch. Track time saved separately. Confirm that the proposed rule is part of the contract before automating it.
+
 ## Write the examples
 
 Use the project's own terms. Given establishes only the relevant starting facts. When names one action or event. Then states the outcome a caller can observe. Include a second observable consequence when it distinguishes a correct result from a partial failure. Describe clicks or storage details only when they are part of the contract.

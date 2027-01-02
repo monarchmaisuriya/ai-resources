@@ -131,6 +131,8 @@ If the project doesn't have enough evidence to support the pattern honestly, sur
 
 Defer to research before composing fiction.
 
+For a customer result, use “Use cases and customer stories” in `references/plain-language.md`. Keep hypothetical product walkthroughs clearly labeled and separate from accounts of real outcomes.
+
 ## Multi-pattern situations
 
 If the user's project clearly needs more than one pattern (e.g., a journey AND a presentation about it), sequence them:
