@@ -6,6 +6,8 @@ The ten principles in `references/ten-principles.md` apply to tests as much as t
 
 A test earns its place by failing when the behavior breaks. Every test answers two questions before it is written: which behavior, and what would make this test fail. A green run that was never red proves only that the assertion holds in the current state; it says nothing about the code.
 
+For BDD scenarios or executable acceptance examples, read `references/acceptance-examples.md`. A draft alone needs no test run.
+
 ## Pick the mode
 
 | The ask | Mode |
@@ -112,6 +114,7 @@ Audit reports; it never leaves a change in the code or the tests. The mutant pro
 
 1. **Name the proving commands:** the new tests by node id, the affected module's suite, then the full suite (state the runtime; if unknown, ask M, or run it under a 10-minute timeout; a run the timeout cuts off is `DID NOT RUN (timed out after 10 minutes)`). When the full suite takes longer than about 10 minutes, tell M its runtime and ask whether to run it now or leave it to CI, and record M's answer.
 2. **Run each**; read the exit code and the runner's summary line. Never reuse an earlier run. Never accept a subagent's "tests pass" without its evidence line.
+   - For scenario suites, reconcile the selected examples with the cases that actually ran. List any expected row that was missing, skipped or pending under Gaps. Only executed assertions count as proof.
 3. **Print one `VERIFY:` line per command.**
 4. **Any failure stops the work**: the raw error, your theory, the proposed next step, then wait for M. Failures you did not cause are still reported by name; "pre-existing" is a fact to report, not a reason to omit.
 

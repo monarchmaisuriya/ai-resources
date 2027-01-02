@@ -63,6 +63,7 @@ This playbook expects a plan file with a Status line, parts made of checkbox tas
 Every behavior the part adds or changes gets a test, written before the code that makes it pass. The steps below are the short form of cover mode in `references/test.md`; read that file in full when a test needs a level or test-double choice, or when a test turns out flaky.
 
 1. **List first.** A table with one row per behavior (behavior, test name, seen failing?, passing?) from the plan's acceptance criteria, plus its sad paths: empty, invalid, zero, maximum, duplicate, unauthorized, concurrent, timeout, failed dependency. Show M the list and wait for M's OK before writing tests, unless M said to run without pausing.
+   - When criteria use scenario outlines, count each example row separately and follow “Automate and verify” in `references/acceptance-examples.md`.
 2. **Red.** Write one test and run it. It must fail for the stated reason; quote the failure message. A test that passes at once proves nothing yet: say so, and show it can fail by breaking the code it covers for one run, seeing it fail, and restoring the code exactly.
 3. **Green.** The smallest change that passes it and every earlier test.
 4. **Refactor** only after green, as its own step.

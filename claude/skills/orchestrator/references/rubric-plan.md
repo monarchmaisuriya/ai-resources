@@ -19,6 +19,7 @@ A plan is executable when another engineer can follow it without inventing requi
 6. **Completeness:** The plan covers code, data, configuration, migrations, observability, documentation, rollout, and cleanup when each applies.
 7. **Failure and recovery:** Empty and invalid inputs, auth, retries, timeouts, partial failure, concurrency, rollback, compatibility, and recovery are handled or explicitly n/a.
 8. **Verification:** Every task has an observable done condition. Tests and operational checks prove behavior, not merely file creation.
+   - For a rule with multiple plausible interpretations, use “Discover the rule” in `references/acceptance-examples.md`. Check whether a wrong implementation could satisfy all listed examples and name the smallest missing case.
 9. **Feasibility and precision:** Named files and contracts exist or are clearly marked as new. Unknowns have owners and resolution steps. Estimates or assumptions are not presented as facts.
 10. **Decision readiness:** Open choices that materially alter the implementation are surfaced before execution. The plan does not decide critical tradeoffs for M.
 11. **User and outcome:** The plan names who it is for, what they are trying to do, what they use today, one success metric, one guardrail metric (a number that must not get worse), and the date the result will be checked.
