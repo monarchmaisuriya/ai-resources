@@ -28,6 +28,8 @@ Use this for step 3 of the critique. Write the walk down as a numbered list; eac
 
 ## Finding the cause of friction
 
+When the question concerns adoption, drop-off or a proposed nudge, use `references/design/behavior.md` to check who had the opportunity to act and how to measure the outcome.
+
 For a consequential stall, locate the first point where the task breaks. Use the distinction to pick a remedy.
 
 - **Finding the action.** Check what competes for attention and whether the control is visible at the relevant screen size and reachable by keyboard.

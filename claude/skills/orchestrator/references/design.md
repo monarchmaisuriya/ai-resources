@@ -28,11 +28,12 @@ Design work that changes code is never done from this playbook alone. It chains:
 | The quality floor for any interface edit, and for an HTML visual made for M | `references/design/craft.md` |
 | A prototype or comparison of interface alternatives | `references/prototype.md` |
 | A new page (landing, marketing, new app screen) or a new visual direction; page modes (deciding, doing a task, reading) | `references/design/pages.md` |
+| Behavioural design, onboarding drop-off, nudges, reminders or repeat use | `references/design/behavior.md` |
 | A critique or audit of an existing interface; interface copy (labels, errors, empty states) | `references/design/critique.md` |
 | A project's `PRODUCT.md` or `DESIGN.md`; turning repeated styles into tokens and components | `references/design/project-files.md` |
 | Native iOS or Android screens, a native audit, moving a design between sizes or platforms | `references/design/native.md` |
 | UX reasoning: the problem, research, flows, navigation, states and edge cases, ethics, measurement, handoff | `references/design/intent/intent.md`, which routes to one file per discipline |
 | Every state a screen needs and edge cases, in depth | `references/design/intent/fortify.md` |
 | An accessibility audit, in depth | `references/design/intent/include.md`, then `references/design/intent/references/accessibility-foundations.md` |
-| Deceptive patterns to refuse, with severities | the anti-pattern catalog in `references/design/intent/intent.md`, then `references/design/intent/references/ethical-design.md` |
+| Ethics audit or deceptive patterns to refuse, with severities | the anti-pattern catalog in `references/design/intent/intent.md`, then `references/design/intent/references/ethical-design.md` |
 | A heuristic review, in depth | `references/design/intent/evaluate.md` |

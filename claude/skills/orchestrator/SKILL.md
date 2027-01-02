@@ -6,7 +6,7 @@ description: >-
   or team decisions, preparing handoffs, resuming interrupted work,
   prioritizing features, assessing adoption and pilots, weighing evidence,
   researching options, prototyping interfaces or logic, auditing user flows,
-  planning features or refactors,
+  investigating user drop-off, designing nudges, planning features or refactors,
   implementing approved plans, diagnosing failures or slow code, writing or
   auditing tests, reviewing removals, changes or decisions, security audits,
   and interface design or critique. Also use for plain-language rewrites and
