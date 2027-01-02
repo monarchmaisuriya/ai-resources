@@ -56,13 +56,14 @@ Two checks before keeping a double:
 
 A stub of a third-party API is a claim about that API. The claim goes stale when the provider changes. Keep it honest with one of these, strongest first:
 
-1. **One suite, two targets.** Write the provider-facing tests once against our client interface. Run them against the fake on every build. Run the same tests against the provider's sandbox or test mode in a scheduled job M approves, with test keys only. When the sandbox run fails and the fake run passes, the fake is wrong.
+1. **One suite, two targets.** Write the provider-facing tests once against our client interface. Run them against the fake on every build. Run the same tests against the provider's sandbox or test mode in a scheduled job M approves, subject to the safeguards below. If the results differ, check job setup and the provider contract before changing the fake.
 2. **Schema check.** When the provider publishes a machine-readable schema (an OpenAPI file, for example), validate the fake's canned responses against the pinned schema version in a test.
-3. **Recorded responses.** Record real sandbox responses once, store them beside the tests with the provider's API version in the file name, and re-record when that version changes.
+3. **Recorded responses.** Keep only explicitly allowed, sanitized response fields beside the tests. Exclude headers, credentials and echoed secrets before any logging or storage. If safe filtering is unavailable, skip recording and report the gap. Refresh fixtures when the provider API version changes.
 
 Rules for any of the three:
 
-- The sandbox run uses test keys from the project's example config, never a live key, and never a production account (`references/test.md`). If no sandbox exists, say so and add the gap to the report; do not point the suite at the live API.
+- Keep examples placeholder-only. Before binding credentials, the job must verify approval, the sandbox endpoint and a test account. Never use a live destination or credential. If the endpoint is live or might be production, stop all work immediately and report it. Otherwise, if approval, sandbox access or credentials are missing, make no external call. Report the gap and continue isolated local fake tests.
+- Only the approved isolated job may supply a scoped sandbox credential directly to the test process from protected storage. Never fetch or display its value in the agent, chat, arguments, logs, traces or fixtures. Never ask for the value. Disable raw request and response capture.
 - Pin the provider's API version in the client, so the contract the fake copies is a fixed one.
 - Name the contract test in the test list row's note, or write `nothing found` and add it to Gaps, as for services we own.
 

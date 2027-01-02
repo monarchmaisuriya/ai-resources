@@ -32,7 +32,7 @@ The playbook is read-only for what it explains: no edits, no branch switch, no c
 
 1. **Look at the notes** (see The notes). An unfinished lesson on the same topic is offered first.
 2. **Name the kind of topic:** a change (branch, pull request, commit range), a ticket, code (file, class, function, flow), an idea, or a whole project. Ask only when the target is unclear or missing, after saying what you looked up.
-3. **Study before teaching.** Read the code, its callers, its tests, the repository's docs, and the linked ticket or pull request, with read-only commands and tools. Read the version the topic is about (`git show <commit>:<path>`, `git grep <pattern> <commit>`), not whatever is checked out. Stop when a source states the goal, or when you know that no source does.
+3. **Study before teaching.** Apply the opening rule in `references/protocol/evidence.md` before opening a ticket or pull request. Read the code, its callers, its tests, the repository's docs, and the linked ticket or pull request, with read-only commands and tools. Read the version the topic is about (`git show <commit>:<path>`, `git grep <pattern> <commit>`), not whatever is checked out. Stop when a source states the goal, or when you know that no source does.
 4. **For a change,** place every changed file in one of three groups: a flow, shared groundwork, or mechanical (renames, generated files). Name the mechanical group in one line. Leave no file out silently.
 5. **For a ticket nobody has started,** teach the need and the area as it works today. Leave the solution to M.
 

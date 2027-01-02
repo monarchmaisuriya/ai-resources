@@ -17,7 +17,7 @@ description: >-
 
 # Orchestrator
 
-This file is an index. It holds no rules of its own beyond the seven below. Every working rule lives in a playbook or in a file listed below.
+Before the first external read, load the opening rule in `references/protocol/evidence.md` if it is not already in context. This applies even to direct answers and standalone use. If unavailable, stop before reading outside material.
 
 ## How to use it
 

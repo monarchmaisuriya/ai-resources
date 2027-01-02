@@ -1,7 +1,8 @@
-"""Compare the staged protocol with v1.13.0. Run from the repository root."""
+"""Verify safeguards against v1.14.0 and the original split against v1.13.0. Run from the repository root."""
 from functools import lru_cache
 from itertools import product
 from pathlib import Path
+from hashlib import sha256
 import re
 import subprocess
 
@@ -20,7 +21,49 @@ def original(file):
     return subprocess.check_output(["git", "show", f"v1.13.0:{file}"])
 
 
-def check_content():
+# Reviewed replacements in v1.14.0 coordinates: first line, old count, new count.
+# Pin the replacement bytes so a change within an approved line also fails.
+SAFEGUARDS = {
+    INDEX: ([(20, 1, 1)],
+        "61af7d4b7b5c756baf0f615141a0bd4b7800c5949d014f4d8d85d97c84446e6f"),
+    REF / "autonomous.md": ([(159, 1, 1)],
+        "f65984e11ce7ab394df9632ae801be4dc1e84afed94fea39bbdd213ebadbc085"),
+    REF / "build.md": ([(91, 1, 1), (137, 1, 1), (149, 1, 1)],
+        "0ab06812c784e74403c95329dfa07b35776b9e17961bb8274b6f5d1fe17c99f2"),
+    REF / "doubles-and-fixtures.md": ([(59, 1, 1), (61, 1, 1), (65, 1, 2)],
+        "9bdc80a8cb4459fdfac2c987b0908b9cd91f6b5b17b77702c935f4769c802297"),
+    REF / "explain.md": ([(35, 1, 1)],
+        "60ed42378ebc0a87480fb4730effcfc18e385e01f58150ed995226bdd1bb97ea"),
+    MODES: ([(142, 1, 1)],
+        "96996c022d589fcf74be839d0fb18abfaa052100773223b0b1c40514fe84bd22"),
+    REF / "protocol/evidence.md": ([(3, 0, 2)],
+        "3818809eb9eb162f03758b5b54e9025052638f15b21739de5581f1c853d5af0f"),
+    REF / "protocol/git.md": ([(24, 1, 2)],
+        "697c0bf73c3fd0beecbc5003b663ee60855113ad664540e3105af28c6c13a17b"),
+    REF / "test.md": ([(33, 1, 1)],
+        "274819c46808101504b7d26deaa8cf35a10de23661c7ce0e92f1214fb79ca57f"),
+}
+
+
+def check_safeguards():
+    restored = {}
+    for path, (spans, digest) in SAFEGUARDS.items():
+        baseline = subprocess.check_output(["git", "show", f"v1.14.0:{path}"])
+        old = baseline.splitlines(keepends=True)
+        lines = path.read_bytes().splitlines(keepends=True)
+        edits = sha256()
+        for first, removed, added in spans:
+            start = first - 1
+            edits.update(b"".join(lines[start:start + added]))
+            lines[start:start + added] = old[start:start + removed]
+        if edits.hexdigest() != digest or b"".join(lines) != baseline:
+            raise ValueError(f"{path}: unexpected edit relative to v1.14.0")
+        restored[path] = baseline
+    print("Verified safeguard guides:", len(restored))
+    return restored
+
+
+def check_content(restored):
     # Only these lines changed their routing, location or loading instructions.
     exceptions = {CORE: {132, 234, 316, 386}, INDEX: {29, 30, 48, 74},
                   MODES: set(), WRITING: {3}}
@@ -54,6 +97,7 @@ def check_content():
                 if line not in stream:
                     raise ValueError(f"{path}: missing or reordered {line[:58]}")
     actual = {path: path.read_text() for path in expected}
+    actual.update({path: data.decode() for path, data in restored.items() if path in expected})
     verify(actual)
     # Negative control. The removed clause still exists elsewhere in this copy.
     git, reply = REF / "protocol/git.md", REF / "protocol/reply.md"
@@ -71,8 +115,8 @@ def check_content():
         ["git", "ls-tree", "-r", "--name-only", "v1.13.0", "claude"], text=True)
     unchanged = set(map(Path, prior_files.splitlines())) - exceptions.keys()
     for file in unchanged:
-        assert file.read_bytes() == original(file), file
-    print("Other unmodified files:", len(unchanged))
+        assert restored.get(file, file.read_bytes()) == original(file), file
+    print("Other historical files checked:", len(unchanged))
 
 
 def check_links():
@@ -155,7 +199,7 @@ def workload():
 
 
 if __name__ == "__main__":
-    check_content()
+    check_content(check_safeguards())
     check_links()
     check_read_groups()
     workload()
