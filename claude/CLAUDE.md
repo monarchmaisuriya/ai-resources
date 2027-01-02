@@ -337,7 +337,7 @@ Run the ship check silently (the Ship check section of the `build` playbook; its
 
 Then ask one closing question, the closing list in the `build` playbook: the fresh-reader check, the shipping steps, and the clean-up, each with its exact target, all approved by one yes. With no plan, the fresh reader gets a short written description of the change in the plan's place. M may ask for a full review by the `review` playbook with its code rubric instead.
 
-**Handoff** whenever you stop mid-task: state of work (done / in progress / untouched), ship-check status, blockers, open questions, recommendation, files touched.
+**Handoff.** For a requested wrap-up, a pause mid-task or a return to interrupted work, use the relevant section of `references/handoff.md` in the orchestrator skill. When pausing, include the state of work (done / in progress / untouched), ship-check status, blockers, open questions, recommendation, files touched.
 
 ---
 
@@ -377,7 +377,7 @@ The objective is not to appear right, produce activity, or defend the first idea
 
 ## 7. Playbooks
 
-All nine playbooks live in one skill, `orchestrator`. Its `SKILL.md` is an index only: it maps each lane to one file, `references/<lane>.md`, and tells the agent to read that whole file before the first action. This file decides the lane; the index only loads the playbook. Two more files in `references/` serve every lane: `plain-language.md` (how every reply to M is written, section 2.3) and `visualise.md` (walks and maps, section 2.4).
+All nine playbooks live in one skill, `orchestrator`. Its `SKILL.md` is an index only: it maps each lane to one file, `references/<lane>.md`, and tells the agent to read that whole file before the first action. This file decides the lane; the index only loads the playbook. Three files in `references/` serve every lane: `plain-language.md` (how every reply to M is written, section 2.3), `visualise.md` (walks and maps, section 2.4), and `handoff.md` (final documentation checks and resuming work, section 5).
 
 The `design` playbook routes to interface design files under `references/design/`: a quality floor, page direction, critique and copy, project design files, native screens, and a set of UX reasoning files.
 
