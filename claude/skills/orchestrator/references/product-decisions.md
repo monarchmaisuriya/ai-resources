@@ -14,7 +14,7 @@ For example, a team can either improve search or fix missing documents. Replay f
 
 ## Checking adoption and growth
 
-Use only the checks relevant to the claim.
+Use only the checks relevant to the claim. For a claim about where users drop out or why they rarely adopt a feature, read “Define the opportunity” and “Choose a change” in `references/design/behavior.md`.
 
 - **Survey.** Define who experienced the benefit and when. Keep eligible, invited, responding and valid answers to the item separate. Report the fraction among valid answers alongside response coverage. Check whether respondents returned at the next natural opportunity. Missing responses give no verdict on satisfaction.
 - **Observed choices.** Check what alternatives were visible and available. A preselected option can survive checkout without being noticed. Separate explicit selections from unchanged defaults and leave the reason unknown unless supported.
