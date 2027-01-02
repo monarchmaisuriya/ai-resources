@@ -21,6 +21,7 @@ A plan is executable when another engineer can follow it without inventing requi
 8. **Verification:** Every task has an observable done condition. Tests and operational checks prove behavior, not merely file creation.
    - For a rule with multiple plausible interpretations, use “Discover the rule” in `references/acceptance-examples.md`. Check whether a wrong implementation could satisfy all listed examples and name the smallest missing case.
 9. **Feasibility and precision:** Named files and contracts exist or are clearly marked as new. Unknowns have owners and resolution steps. Estimates or assumptions are not presented as facts.
+   - For a delivery forecast, trace one delayed dependency to the release date. Check for double-booked reviewers, wait time omitted from the schedule and parallel work that requires the same person.
 10. **Decision readiness:** Open choices that materially alter the implementation are surfaced before execution. The plan does not decide critical tradeoffs for M.
 11. **User and outcome:** The plan names who it is for, what they are trying to do, what they use today, one success metric, one guardrail metric (a number that must not get worse), and the date the result will be checked.
     - For a sales workflow, trace a repeat request and an opt-out received while a message is queued. Check that there is one owner, no duplicate outreach and no dispatch after withdrawal.
