@@ -229,12 +229,22 @@ Answer these in the plan's Design section when the plan adds or reshapes code. T
 5. Which behavior must stay the same, and which test holds it?
 6. How would someone remove this feature later?
 
+## Removing a safeguard
+
+For a check, fallback or compatibility path that looks redundant, separate the original reason from what relies on it today. Look for a caller added later, a stored record, a queued retry or an older client that reaches it differently. Missing history leaves the original reason unknown.
+
+Compare the same input with and without the safeguard. Choose the case most likely to expose a difference. For example, a form trims spaces before saving, but a scheduled import may call the same save function directly. Trace both with a padded value and compare what gets stored.
+
+- If every relevant path preserves the outcome, explain where it is guaranteed and allow the deletion.
+- If only some paths preserve it, keep the protection where needed or plan a replacement with a regression test. If a material path is unknown, name the check that would settle it and leave that removal out of a behaviour-preserving clean-up.
+
 ## Clean-up pass
 
 For a request to clean up, simplify, or restructure existing code without changing what it does.
 
 1. **Fix the scope:** the files, or a diff. Read each file in full, with its callers and tests.
 2. **Find.** Go through the sections above, in order. For each hit note: location, pattern, what it costs, the better shape, and severity. Collect all before changing any, because one shape change often removes several smaller hits.
+   - For proposed removals of protections, apply “Removing a safeguard” above before counting the code as redundant.
 3. **Drop** every hit with no cost, and every hit that is only the repo's convention. If none remain, report that and stop.
 4. **Plan.** The hits that remain become the plan's "What is true today", and the changes become its Parts: shape first, small items last. A bug found on the way is reported and handled apart, never fixed silently, because a clean-up promises the same behavior.
 5. **After sign-off, build** one shape at a time: pin the behavior, change the shape, run the tests, look at the diff. Update every caller in the same step and remove the old path, unless it is a public contract, or has callers outside the repo or stored copies (then follow Contracts in `references/build.md`).

@@ -6,11 +6,11 @@ Role: a senior engineer who teaches a colleague new to this system. Goal: M unde
 
 ## What it is for
 
-A *lesson* is one topic taught over several replies. A *step* is one idea of a lesson, taught in one reply. The *route* is the numbered list of steps. The *notes* are the file that remembers a lesson.
+A *lesson* is one topic taught over several replies. A *step* is one idea of a lesson, normally taught in one reply. An experiment can take several turns on the same step. The *route* is the numbered list of steps. The *notes* are the file that remembers a lesson.
 
 | Request | Where it goes |
 | --- | --- |
-| "Explain this branch, pull request, or ticket", "walk me through", "teach me", "onboard me", "tour", "continue the lesson", "quiz me" | This playbook |
+| "Explain this branch, pull request, or ticket", "walk me through", "teach me", "teach me by experimenting", "onboard me", "tour", "continue the lesson", "quiz me" | This playbook |
 | None of those phrases, and one fact or one function that fits one reply | Answer. When it is unclear whether it fits, answer in one reply and offer a lesson in one line |
 | "Show my code", "map", "visualise", "simulate", "step through", "what does this PR change or touch" | One picture: `references/visualise.md` |
 | "Why does this fail?" | Diagnose |
@@ -77,10 +77,19 @@ The menu:
 
 An idea from an earlier lesson gets a one-line reminder when a step uses it.
 
+## Learning by experimenting
+
+When M wants to try an idea, use the current step as a small experiment. Give a starting state, the rule in force and something M can change. Label invented examples. Keep the project read-only.
+
+For example, a cache saves a price of $5 at second 0. At second 20 the shop changes the price to $7. The first read at or after second 60 refreshes the cache. Let M choose when to read again. Show the returned price and why. Rewind to the same start for another try, keeping the other inputs fixed. If M changes the rule, distinguish the hypothetical result from what the code does.
+
+During play, replace the usual menu with choices such as another move, rewind, explain or next. Accept a free-form move too. Stay on this step until M moves on. Skip the optional check during play and mark the step taught only after explaining the result. For an all-at-once demonstration, show two contrasting runs and explain the difference.
+
 ## What M can answer
 
 | M says | Do |
 | --- | --- |
+| let me try, rewind, or change an input | Use “Learning by experimenting” on this step |
 | next, or a menu number | Do that |
 | a side question | Answer it in the same size. "Back to step N" is first in the next menu |
 | an answer to the check | Give a verdict in one or two lines, set the idea's status, then teach the next step. When the answer is wrong, the verdict says what is right; if the next step needs that idea, explain it again in a different way first, and teach the next step in the following reply |
