@@ -88,7 +88,7 @@ Only when M chose it at sign-off. You are the lead.
 4. **When a merge conflicts,** a wave condition was false. Run `git merge --abort` and stop (core rule 2).
 5. **When a subagent reports a failure or a question,** stop and tell M, as "After sign-off" rules 4 and 5 say. The one exception is a subagent that could not reach the start commit: build that part yourself, in order. **When a subagent ends early without a report,** check its part against the done conditions and finish it yourself. Never start a replacement.
 6. **Update the plan file yourself** after each merge. A later wave starts from the commit that holds all merged parts.
-7. **Put each part's worktree and branch on the closing list.** A tool may lock the worktrees it makes; run `git worktree unlock <path>` before removing one.
+7. **Put each part's worktree and branch on the closing list.** Apply `references/protocol/git.md` to each part. Never unlock a worktree to make cleanup proceed.
 
 ## Ship check (run before the done report; show it to M only when a line fails)
 
@@ -134,7 +134,7 @@ For a final ship, `Need from M` asks one question: the closing list. It is a num
 
 1. The fresh-reader check of the diff (below). A yes also approves fixing what it finds.
 2. The shipping steps named on the plan's Closing steps line, or asked for by M in this task: commit, push, pull request, merge, tag, release, install, fast-forward. When there are none, add one line under the table: `Not listed: commit, push, or merge, because none was asked for.`
-3. Clean-up of what this task made: worktrees, branches, scratch files, backups, the research brief, and the plan file. Give each full path, and name anything uncommitted, unmerged, or ignored by git that a removal would delete (`git status --short --ignored`; `git worktree remove` deletes ignored files without a warning). For a file git does not track, write "not in git, cannot be recovered". When git tracks the plan or brief, put its deletion before the commit step.
+3. Clean-up of what this task made: worktrees, branches, scratch files, backups, the research brief, and the plan file. Give each full path, and name anything uncommitted, unmerged, or ignored by git that a removal would delete using a path-only inventory. For worktrees follow `references/protocol/git.md` before listing and again before removal. Report blocked items separately. Approval of the list cannot override a blocked removal. For a file git does not track, write "not in git, cannot be recovered". When git tracks the plan or brief, put its deletion before the commit step.
    - Never list the removal of the only copy of the work. List a worktree only when an earlier step, or one already done, commits its changes to a branch that stays or is merged. List a branch only when its commits are merged by then. Otherwise keep it, and say so and why under the table.
 
 End with: `Run steps 1 to <N>? Reply "yes" for all, or name the steps to leave out.`
@@ -146,7 +146,7 @@ How one yes works:
 - Run the steps in order and check each result before the next. When a step fails, stop there, run none of the rest, and tell M what ran, what failed, and what is left.
 - After the fresh-reader check, go on only when every blocking and must-verify finding is fixed and the ship check passes again. Stop, and show M what changed, when a blocking finding was fixed, a finding is contested, or a fix changes the plan's Design or Decision. After that stop, send the list again with the steps that did not run, and wait for a new yes.
 - Merge only when the pull request's required checks have passed. Wait while they run; when the repo has none, say so in the merge row. Fast-forward only to the commit this list made; if the remote branch has moved further, stop.
-- Before each deletion, look at the target again, ignored files included. If it holds anything the list did not name, stop.
+- Before each deletion, look at the target again, ignored files included. If the inventory changed, failed or includes an unexpected path, stop. Keep dependent branches when worktree removal is blocked.
 - Delete a backup only after the install it protects has been checked.
 - A step that writes to production is never on the list (core rule 13). Before listing a push, merge, tag, or release, check whether it starts a production deploy: read the CI and deploy config, the README, and the deployments and webhooks the git host shows. A repo with no deploy config is not proof, because a hosting service can deploy from its own settings. When it does deploy, or a sign of a deploy stays unexplained, or you cannot read the git host's records, leave it off and give M the command instead.
 
