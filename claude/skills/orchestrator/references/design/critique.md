@@ -38,6 +38,8 @@ For a consequential stall, locate the first point where the task breaks. Use the
 
 For example, repeated taps on Save could mean delayed feedback. First check whether the taps sent multiple requests and whether the interface showed a pending state. A clearer label will not fix missing feedback. Verify a proposed change against the failed step and check for new errors or loss of control. Avoid inferring a mental state from clicks or predicting a conversion gain from a design principle.
 
+For progress tracking or personalised suggestions, revisit the same task after a break or a change of preference. Use the corresponding section of `references/design/behavior.md`. Compare the saved state, what the screen promises and the next action available by keyboard.
+
 ## Worked example
 
 A short critique of a "Delete workspace" settings screen, to show the shape of a finding and of the report.

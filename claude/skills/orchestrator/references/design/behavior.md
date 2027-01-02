@@ -29,6 +29,22 @@ Name the benefit in terms the recipient would recognize. Explain the consequence
 
 For recurring prompts, specify the event, frequency limit, expiry and controls for changing or stopping them. Distinguish snooze from opt-out. Recheck eligibility before dispatch so queued reminders respect completion and changed preferences. Keep private details off shared surfaces.
 
+## Progress and returning after a break
+
+Define what counts as one completed action, the period it belongs to and when a target change takes effect. Keep completed work separate from the current target and any streak. Show pending work separately when confirmation can fail. When the total is unknown, show what has been completed without inventing a percentage.
+
+Walk through a missed period, a pause and a return. Let the person see what was saved, choose the next useful action and adjust or stop an optional goal. Keep earned progress visible even when a streak ends. Give a clear stopping point when the goal is met.
+
+For example, a reader finishes three chapters against a weekly target of five. Lowering this week's target to three changes the display from “3 of 5” to “3 of 3”. The completion count stays at three. If the change starts next week, this week's display stays at “3 of 5”. Track target changes separately so a higher goal attainment rate cannot be mistaken for more reading.
+
+## Personalised suggestions
+
+Identify the signal behind a suggestion and the scope of the preference it affects. A recent action can inform a suggestion. Keep inferred interests separate from saved choices. Give explicit settings priority. Explain the suggestion in plain language using facts the person can inspect, and provide a way to correct it or return to a predictable default.
+
+- **Check control.** Distinguish dismissing one suggestion, hiding a topic and disabling personalisation. Specify what persists after a reload and whether it applies to one device or the account. Avoid revealing private activity in shared views.
+- **Check timing.** If the person changes a preference while results are loading, apply the current choice before showing them. Keep the focused item stable during a refresh. If it disappears, move focus to a predictable neighbour or the list heading and announce the change.
+- **Check the result.** Compare task success against a non-personalised view. Look for extra corrections, hidden alternatives or repeated dismissals. A click on the first item alone cannot establish a preference.
+
 ## Decide what would count as success
 
 Write one testable prediction linking the change to the barrier, the intended outcome, a comparison group and a time window. Include a harm measure and a condition for stopping. Label proposed thresholds. For an experiment, compare groups as assigned even if the change affects who sees or clicks a prompt.
