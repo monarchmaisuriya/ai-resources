@@ -1,6 +1,14 @@
 ---
 name: orchestrator
-description: Index of M's nine working playbooks. Loads the playbook that fits the request, plus the plain-language guide. Explain - "explain this branch", "walk me through", "teach me", "onboard me", "tour of this project", "continue the lesson", "quiz me". Interrogate - "poke holes", "challenge my idea", "is this a good idea", "what am I missing". Research - "research", "look into", "which library", "compare X and Y", "how do others", "explore options". Plan - "plan this", work touching several files, a new feature, a refactor, "clean up this code", "over-engineered", a migration. Build - "implement", "go", "build it", "ship it", only after M approved a plan. Diagnose - "bug", "error", "broken", "failing", "slow", "why does", a pasted stack trace. Test - "write tests", "cover this", "is this tested", "audit the tests", "run the tests", a flaky test. Review - "review this", a plan, research brief, decision record, diff or PR, "security audit". Design - "design this page", "landing page", "redesign", "critique the UI", "audit the UI", "polish", "accessibility", "empty state", "user flow", "microcopy", "dark patterns". Also the shared files every lane uses: plain language - how every reply to M is written, and "make this clearer", "simplify this", "plain English", "too dense", "rewrite for a newcomer", "check the readability", or writing a document for others; walks and maps - "visualise", "simulate", "step through", "what happens when", "map", "how is X built", "what depends on", "what does this PR change or touch".
+description: >-
+  Route M's software work to the relevant playbook. Use for step-by-step lessons,
+  onboarding and project tours, challenging an idea, researching options, planning
+  features or refactors, implementing approved plans, diagnosing failures or slow
+  code, writing or auditing tests, reviewing changes or decisions, security audits,
+  and interface design or critique. Also use for plain-language rewrites and
+  visual explanations of code. "Show my code", "how does this app fit together"
+  and dependency questions call for a map. "What happens when" and "simulate"
+  call for a walk. Compare structure or behaviour for a PR, branch or commit.
 ---
 
 # Orchestrator
@@ -15,7 +23,7 @@ This file is an index. It holds no rules of its own beyond the seven below. Ever
 4. Every path in a playbook is relative to this folder (the folder that holds this file). When a playbook hands a file to a subagent, turn the path into an absolute one, and tell the subagent the absolute path of this folder as the base for every `references/` path it will meet.
 5. Before the first playbook of a session, read `references/modes.md` in full and settle the session mode and the execution mode as it says. In autonomous execution mode, its rules 8 to 15 decide when a playbook's "wait for M" applies. A subagent skips this rule.
 6. When a playbook says "core section" followed by a number, it means that section of M's core rules (`CLAUDE.md` in Claude Code, `AGENTS.md` in Codex: the same file, which the agent tool loads every session). If that file is not in your context, say so in your reply, and draw any diagram as ASCII in a code fence.
-7. Two files serve every lane and are not playbooks. A request for a walk or a map ("visualise", "simulate", "step through", "map", "what does this PR change or touch") reads `references/visualise.md` and stays in the Answer lane unless it needs another. `references/plain-language.md` is read before the first substantive reply of every session, because it shapes how every reply to M is written (a subagent reads it too; its reader is the agent that called it); a request to clarify or check a text uses its last sections.
+7. Two files serve every lane and are not playbooks. A request for a walk or a map ("show my code", "visualise", "simulate", "step through", "map", "what does this PR change or touch") reads `references/visualise.md` and stays in the Answer lane unless it needs another. `references/plain-language.md` is read before the first substantive reply of every session, because it shapes how every reply to M is written (a subagent reads it too; its reader is the agent that called it); a request to clarify or check a text uses its last sections.
 
 ## Playbooks
 

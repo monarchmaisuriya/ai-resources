@@ -63,12 +63,13 @@ Every widget uses this layout, top to bottom, in both views. A walk shows behavi
 4. **Controls.** Each group has 4 or fewer choices.
    - Walk, main: Back and Next, with Next as the one primary button. The left and right arrow keys do the same.
    - Walk, secondary, set apart: the scenario picker and, in a comparison only, Jump to the difference (`references/visualise/compare.md`). Starting over is the scenario picker or a "Start over" button in the detail card at the last step. Play is added only when the question needs it (`references/visualise/models.md`, "Controls").
-   - Map: Clear selection; the Escape key does the same. The level is named in the level line only. Another level is a new question, asked through the Ask button (`references/visualise/maps.md`).
+   - Map: Clear selection and Escape restore the overview. For a traced action, offer a labelled toggle such as "Trace Save note". Mark matching rows in the list with text too. Keep the trace visible while inspecting a part. On lower rungs, name the action and list the relevant connections below the box list.
+   - For a long map list, let M filter rows by part, arrow label or cited file. Match locally against the same records the card uses. Keep the diagram intact, show a clear way to reset an empty result and let a matching row select the same card as the diagram. The level is named in the level line only. Another level is a new question, asked through the Ask button (`references/visualise/maps.md`).
 5. **List.** Folded by default, in a `<details>` element named "Steps so far (n of total)" for a walk or "List view" for a map, so it does not repeat the picture on screen. Walk: every step reached, one row each: step number, short title, tag word. Map: every box and arrow, one row each: name, tag word, and in a diff map its mark. Each map row is a button that selects its item. The current step or selected box is marked with the word `current` or `selected`, never by colour alone.
 6. **Outcome.** Walk only. Shown in the detail card at step 0 as where the run ends ("Ends: before the PR, reply at 20.7 s; after, the same"), so the reader knows what to watch for, and again at the last step. With the Predict toggle on, it shows at the last step only.
 7. **Legend.** One line, only when colour, a mark, or a line style carries meaning, and it names each one ("dashed arrow: inferred"), including every marker drawn on the picture, such as a time-limit line.
 8. **Accessibility.** Use the pre-styled controls from `read_me`, and never shrink one below 24 by 24 CSS px. Colour only through the `read_me` variables, never as the only signal. Text under 14 px uses `--text-secondary`, never `--text-muted`, to keep 4.5:1 contrast. Every click target, in HTML or SVG, is at least 24 by 24 CSS px at the 680 px width. Keyboard focus looks different from selection (for example a dashed outline for focus, a solid accent border for selection), so a keyboard user can tell where they are from what is chosen. Announce changes with `aria-live` on the position line and the plain sentence only, not on the evidence. Keep the screen-reader heading `read_me` asks for. An icon inside a button gets `aria-hidden`; an icon-only button gets `aria-label`.
-9. **Self-check before rendering.** With the question line covered, could a newcomer say within 10 seconds what changed and why (walk), or what the main parts are and how they connect (map)? If not, cut until they could. For a map, also: is every box at the named level? A function or class on a container map is a defect: group it or remove it. Then check rules 1 to 8 by reading the widget code, and say in the chat text that these checks were done by reading, not by viewing.
+9. **Self-check before rendering.** With the question line covered, could a newcomer say within 10 seconds what changed and why (walk), or what the main parts are and how they connect (map)? If not, cut until they could. For a map, also: is every box at the named level? A function or class on a container map is a defect: group it or remove it. Check rules 1 to 8 in the widget code. When a preview is available, try keyboard selection, reset and any trace or file filter at narrow width. Say which checks were run and which relied on reading alone.
 
 States at the edges:
 
@@ -132,10 +133,13 @@ view: map   level: containers   question: what runs the order flow
 box        | what it does               | tag        | evidence
 api        | takes orders over HTTP     | verified   | deploy/api.yaml:3
 worker     | sends confirmation emails  | verified   | deploy/worker.yaml:3
-orders-db  | stores orders              | inferred   | DATABASE_URL in .env.example:4
+orders-db  | stores orders              | verified   | deploy/database.yaml:4
+mail-queue | holds confirmation jobs    | verified   | deploy/queue.yaml:5
 arrows
-api -> orders-db   writes orders   verified     src/api/orders.ts:22
-api -> worker      queues a job    unverified   check: find the queue publish call
+api -> orders-db      writes orders   verified   src/api/orders.ts:22
+api -> mail-queue     publishes job   verified   src/api/orders.ts:26
+worker -> mail-queue  polls for jobs  verified   src/worker/mail.ts:9
+Trace "Place order" shows the write, publish and poll. Email delivery is unverified. Check the worker’s send result.
 ```
 
 In a diff map, add a mark column (`changed`, `new`, `removed`). Below the list, list the assumptions and every `unverified` check, as for the step table.

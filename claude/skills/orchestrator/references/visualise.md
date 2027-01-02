@@ -22,8 +22,11 @@ It is read-only. It never edits the code it shows and never runs anything agains
 Stop means: words to M, then wait.
 
 1. **Understand the question.** Restate what is to be shown and what M wants to learn. Name the input: files, a flow, a PR number, a commit, a branch, or a description.
+   - For "show my code" with one clear project, start with a map of its main parts. Use containers for independently running pieces or components for a single program. If M asks to see specific source lines, show those directly. A project tour follows `references/explain.md`.
    - Stop when the target or the question is ambiguous. Ask one batched message (core section 2.6).
 2. **Read the source.** Read the code on the path, its callers, its config, and its tests. Read-only commands only: `cat`, `grep`, `git log`, `git show`, `git diff`, `gh pr view`, `gh pr diff`, `gh repo view`, `git merge-base`, and `git fetch`. Never switch M's branch or check out a PR in M's working tree.
+   - For a broad map, start with tracked paths (`git ls-files`), workspace manifests and startup commands. Follow routes, event registrations or exported entry points into the code that handles them. Skip generated output and vendored dependencies unless they are the subject. Name the areas covered and any major gaps.
+   - Leave real environment files, credentials and private keys unopened. Use templates and config readers to identify services. Keep sensitive values, private addresses and personal data out of the model, widget, chat and Ask payloads. Use synthetic examples and repository-relative paths inside the widget.
    - Re-read after the branch or the files change (core section 2.2, "Evidence goes stale").
 3. **List what exists.** Components, entry points, states, transitions, events, data shapes, external calls, timers, retries, and concurrency points. Give each one an evidence tag (core section 2.2):
    - `verified`: read in the code, with `file:line`.
