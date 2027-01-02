@@ -35,6 +35,7 @@ Use the shared criteria above, then add the matching method checks:
 | Research type | Required method checks |
 | --- | --- |
 | Documentation or fact lookup | Exact version, publication date, primary source, quoted support, and applicability to the current system. |
+| Go-to-market strategy | Apply “Choosing a go-to-market strategy” in `references/product-decisions.md`. Check why this group would switch, whether the channel reaches the buyer and whether the ranking holds after counting staff time, duplicate accounts and delayed payments. |
 | Product demand or growth | Apply “Checking adoption and growth” in `references/product-decisions.md`. Check denominators, comparable observation windows and unexplained differences when relevant. |
 | Option comparison | Same decision drivers and constraints applied to every option; comparable evidence depth; status quo included when viable. |
 | Vendor or product evaluation | Vendor claims separated from independent evidence; pricing and limits dated; lock-in, exit path, support, security, and operational ownership covered. |

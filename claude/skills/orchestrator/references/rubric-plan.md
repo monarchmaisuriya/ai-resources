@@ -23,6 +23,7 @@ A plan is executable when another engineer can follow it without inventing requi
 9. **Feasibility and precision:** Named files and contracts exist or are clearly marked as new. Unknowns have owners and resolution steps. Estimates or assumptions are not presented as facts.
 10. **Decision readiness:** Open choices that materially alter the implementation are surfaced before execution. The plan does not decide critical tradeoffs for M.
 11. **User and outcome:** The plan names who it is for, what they are trying to do, what they use today, one success metric, one guardrail metric (a number that must not get worse), and the date the result will be checked.
+    - For a market launch, trace one buyer through the offer, payment, setup and support. Flag conflicting terms, unowned handoffs or a launch volume that exceeds the available budget or staff hours.
     - For a product pilot, use “Testing a pilot” in `references/product-decisions.md`. Check whether the proposed evidence can distinguish independent use from success that depends on staff help, and whether delayed harm is observable before expansion.
     - For behavioural prompts, apply “Check prompts and incentives” in `references/design/behavior.md`. Check that success measures the intended user outcome and that declining remains possible.
     - For editable goals, check that a target edit cannot count as completed work. For personalisation, check that an inferred preference cannot silently replace an explicit choice.

@@ -23,6 +23,18 @@ Use only the checks relevant to the claim. For a claim about where users drop ou
 
 Example. Starting with 80 teams, 18 new, 4 returning and 12 lost gives 90. A reported 93 leaves 3 unexplained. The movements imply 12.5% growth. The dashboard implies 16.25%. Neither establishes that existing teams stayed longer.
 
+## Choosing a go-to-market strategy
+
+Start with one decision. Which customers should get which offer first, how will they reach it, and what would justify another round? For an existing product, distinguish a new buyer from an upgrade or a switch between plans. Describe what would happen without the launch.
+
+1. **Pick the first group.** Compare the most promising groups on the urgency of the task, the cost of switching, access to the buyer and the ability to deliver. Name the event that makes a customer look for a change, who uses the product, who pays and who can block adoption. Say which group to defer and why.
+2. **Define the offer.** Show how the customer completes one task today and what the product changes. Specify what the price covers, the billing unit, limits and setup work. Give the strongest reason to stay with the current method and a demonstration that would address it. Label untested pricing as a proposal. A trial signup alone says little about willingness to pay.
+3. **Choose a route.** Compare self-service, direct sales or a partner where each is plausible. Trace one customer from first contact to a useful result and payment. Who reaches the buyer, answers questions, handles setup and owns renewals? Check sales time, partner fees and support capacity before recommending a route. If a partner and direct sales both touch an account, count the customer once and record both interactions.
+4. **Bound the first launch.** Name the owner, audience size, spending limit, support hours and review date. Walk through the offer, checkout and first task before opening access. Check that the demo, pricing page and support replies agree. Identify who can pause enrollment and how existing customers will be supported during a pause. A plan grants no permission to spend, publish or contact anyone.
+5. **Decide what to do next.** Use “Testing a pilot” for expansion and stop conditions. Track eligible accounts, signups, first useful results, payments and returns over comparable windows. Adapt the order to the buying process. If people sign up but stall at setup, inspect that step before buying more traffic. If payment or return data is still immature, give the next review date.
+
+**Example.** Two channels each cost $600 including staff time. After the same 30 days, channel A has 60 signups and 3 new paying accounts. Channel B has 20 signups and 5 new paying accounts. A costs $10 per signup versus $30 for B, but $200 per payer versus $120. If B needs two onboarding hours per payer and only six hours remain, cap the next batch at three new payers or test a shorter setup. Check repeat use and margin before expanding. With no payers, report spend and zero conversions and leave cost per payer undefined.
+
 ## Testing a pilot
 
 - Define the smallest useful result in the user's terms. Compare the current method and the proposed one on the same representative tasks, including a hard failure. Measure through acceptance, including setup, manual review, retries and corrections. If the case depends on a future vendor improvement, also test today's capability.
